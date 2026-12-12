@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEPRAEA Beach Pro — Parte 1: Player Real & Recorte de Jogo</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cepraea: {
+              purple: '#71267B',
+              purpleDark: '#4A1552',
+              lime: '#C9F22F',
+              emerald: '#0B6B57',
+              surface: '#12131A',
+              card: '#1A1C26',
+              border: '#2A2D3D'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <header class="border-b border-cepraea-border bg-cepraea-surface/95 sticky top-0 z-30 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cepraea-purple to-cepraea-emerald flex items-center justify-center border border-cepraea-lime/40 font-extrabold text-cepraea-lime text-lg">
+          CP
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg text-white">CEPRAEA BEACH PRO</h1>
+            <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded-full bg-cepraea-purple/40 border border-cepraea-purple text-cepraea-lime font-semibold">Parte 1 • Ingestão & Recorte</span>
+          </div>
+          <p class="text-xs text-gray-400">Player Real (Local + YouTube) e Marcação de Intervalos de Jogo</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden">
+        <button id="btnImportJson" type="button" class="px-3 py-1.5 rounded-lg bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-semibold text-gray-200">
+          Importar .JSON
+        </button>
+        <button id="btnExportJson" type="button" class="px-3 py-1.5 rounded-lg bg-cepraea-emerald hover:brightness-110 text-xs font-bold text-white">
+          Exportar .JSON
+        </button>
+        <button id="btnClearAll" type="button" class="px-3 py-1.5 rounded-lg bg-red-950/70 hover:bg-red-900 border border-red-800 text-xs font-semibold text-red-200">
+          Limpar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 flex flex-col gap-5">
+
+    <!-- 1. Ingestão -->
+    <section class="bg-cepraea-card border border-cepraea-border rounded-2xl p-4 shadow-lg">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-cepraea-lime">1. Ingestão de Mídia (VideoSource)</h2>
+        <span class="text-xs text-gray-400 font-mono">Offline-First • Zero APIs Pagas</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-cepraea-surface p-3 rounded-xl border border-cepraea-border flex flex-col gap-2">
+          <label for="inputYoutubeUrl" class="text-xs font-semibold text-gray-300">Link do YouTube (ex.: transmissão completa)</label>
+          <div class="flex gap-2">
+            <input id="inputYoutubeUrl" type="text" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 bg-cepraea-card border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cepraea-lime">
+            <button id="btnAddYoutube" type="button" class="px-3 py-1.5 rounded-lg bg-cepraea-purple hover:bg-cepraea-purpleDark text-white font-semibold text-xs shrink-0">
+              Carregar URL
+            </button>
+          </div>
+        </div>
+
+        <div id="dropZoneLocal" class="bg-cepraea-surface p-3 rounded-xl border border-dashed border-cepraea-purple hover:border-cepraea-lime transition flex flex-col justify-between gap-2 cursor-pointer">
+          <span class="text-xs font-semibold text-gray-300">Arquivos Locais (.mp4, .mov, .webm)</span>
+          <div class="flex items-center justify-between gap-2">
+            <input id="inputLocalFiles" type="file" accept="video/*" multiple class="hidden">
+            <span class="text-[11px] text-gray-400 truncate">Arraste 1 a 3 vídeos do celular ou clique</span>
+            <button id="btnTriggerLocalFile" type="button" class="px-3 py-1.5 rounded-lg bg-cepraea-emerald hover:brightness-110 text-white font-semibold text-xs shrink-0">
+              Selecionar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motor Local -> Google Drive (G:\) -->
+      <div class="mt-3 bg-cepraea-surface p-3 rounded-xl border border-cepraea-border flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-cepraea-lime">Salvar vídeo do YouTube direto no Google Drive (Link único)</span>
+            <p class="text-[11px] text-gray-400">Baixa o vídeo inteiro ou apenas os jogos do CEPRAEA de uma live longa e salva na sua pasta do Drive.</p>
+          </div>
+          <span id="localEngineBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-cepraea-card border border-cepraea-border text-gray-300">
+            Verificando motor local...
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div>
+            <label for="inputDriveDir" class="block text-[11px] text-gray-400 mb-1">Pasta do Google Drive no Windows</label>
+            <input id="inputDriveDir" type="text" value="G:\Meu Drive\CEPRAEA\Videos" class="w-full bg-cepraea-card border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs font-mono text-white">
+          </div>
+          <div>
+            <label for="ytDownloadMode" class="block text-[11px] text-gray-400 mb-1">O que este link do YouTube contém?</label>
+            <select id="ytDownloadMode" class="w-full bg-cepraea-card border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <option value="full">Só o jogo do CEPRAEA (baixar vídeo completo)</option>
+              <option value="single">1 jogo do CEPRAEA em live longa (baixar só o trecho)</option>
+              <option value="multi">Vários jogos do CEPRAEA na mesma live (fila automática)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="ytQueueDraftControls" class="hidden bg-cepraea-card/70 p-2.5 rounded-lg border border-cepraea-border flex flex-col gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+            <input id="dlStartHMS" type="text" placeholder="Início (00:15:00)" class="bg-cepraea-surface border border-cepraea-border rounded-lg px-2 py-1.5 text-xs font-mono text-white">
+            <input id="dlEndHMS" type="text" placeholder="Fim (00:55:00)" class="bg-cepraea-surface border border-cepraea-border rounded-lg px-2 py-1.5 text-xs font-mono text-white">
+            <select id="dlGamePeriodo" class="bg-cepraea-surface border border-cepraea-border rounded-lg px-2 py-1.5 text-xs text-white">
+              <option value="JOGO_COMPLETO">Jogo Completo</option>
+              <option value="SET_1">1º Set</option>
+              <option value="SET_2">2º Set</option>
+              <option value="SHOOT_OUT">Shoot-out</option>
+            </select>
+            <input id="dlGameAdv" type="text" placeholder="Adversário" class="bg-cepraea-surface border border-cepraea-border rounded-lg px-2 py-1.5 text-xs text-white">
+            <input id="dlGameComp" type="text" placeholder="Competição" class="bg-cepraea-surface border border-cepraea-border rounded-lg px-2 py-1.5 text-xs text-white">
+            <button id="btnAddToQueue" type="button" class="px-2.5 py-1.5 rounded-lg bg-cepraea-purple hover:bg-cepraea-purpleDark text-white font-semibold text-xs">
+              + Adicionar Jogo
+            </button>
+          </div>
+          <div id="draftQueueList" class="flex flex-col gap-1 text-xs"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] text-gray-400">Cole o link do YouTube uma única vez acima e clique para enfileirar no Drive.</span>
+          <button id="btnStartDriveDownloads" type="button" class="px-3.5 py-1.5 rounded-lg bg-cepraea-lime text-black font-bold text-xs hover:brightness-110">
+            Baixar para o Google Drive (G:\)
+          </button>
+        </div>
+
+        <div id="downloadQueueList" class="flex flex-col gap-1.5"></div>
+      </div>
+
+      <div class="mt-3 pt-3 border-t border-cepraea-border">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-semibold text-gray-400">Fontes carregadas (<span id="countFontes">0</span>):</span>
+          <span id="activeSourceLabel" class="text-xs font-mono text-cepraea-lime truncate max-w-md">Nenhuma fonte selecionada</span>
+        </div>
+        <div id="sourcesListContainer" class="flex flex-wrap gap-2"></div>
+      </div>
+    </section>
+
+    <!-- 2. Player Unificado -->
+    <section class="bg-cepraea-card border border-cepraea-border rounded-2xl overflow-hidden shadow-lg">
+      <div class="relative bg-black aspect-video w-full flex items-center justify-center overflow-hidden">
+        <video id="html5VideoPlayer" class="w-full h-full object-contain hidden" playsinline></video>
+        <div id="youtubePlayerWrapper" class="w-full h-full hidden">
+          <div id="youtubePlayerMount" class="w-full h-full"></div>
+        </div>
+
+        <div id="simulatedVideoOverlay" class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#161224] via-[#0f131d] to-[#0a1917]">
+          <div class="px-3 py-1 rounded-full bg-cepraea-purple/30 border border-cepraea-purple text-cepraea-lime text-xs font-mono mb-2" id="overlaySourceBadge">
+            AGUARDANDO VÍDEO LOCAL OU LINK DO YOUTUBE
+          </div>
+          <p class="text-xs text-gray-400 max-w-md mb-4" id="overlaySourceDesc">
+            Carregue um arquivo .mp4/.mov do celular ou cole uma URL do YouTube acima para iniciar a reprodução real.
+          </p>
+          <div class="font-mono text-4xl sm:text-5xl font-extrabold tracking-widest text-white bg-black/50 px-6 py-3 rounded-2xl border border-cepraea-border" id="bigClockDisplay">
+            00:00:00.0
+          </div>
+          <div class="mt-3 flex items-center gap-3 text-xs text-gray-300 font-mono">
+            <span>Segundos: <strong id="bigSecondsDisplay" class="text-cepraea-lime">0.0s</strong></span>
+            <span>•</span>
+            <span>Velocidade: <strong id="bigRateDisplay" class="text-white">1.0x</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3.5 bg-cepraea-surface border-t border-cepraea-border flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <span id="currentTimeFormatted" class="font-mono text-xs font-bold text-cepraea-lime w-20">00:00:00</span>
+          <input id="timelineSlider" type="range" min="0" max="7200" step="0.1" value="0" class="flex-1 accent-cepraea-lime h-2 bg-cepraea-card rounded-lg cursor-pointer">
+          <span id="durationFormatted" class="font-mono text-xs text-gray-400 w-20 text-right">02:00:00</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="btnPlayPause" type="button" class="px-3.5 py-2 rounded-xl bg-cepraea-lime text-black font-bold text-xs flex items-center gap-1.5 hover:brightness-110">
+              <span id="playPauseText">▶ Play</span>
+              <span class="kbd-badge !bg-black/20 !text-black !border-black/30">Espaço</span>
+            </button>
+            <button id="btnSeekBack5" type="button" class="px-2.5 py-2 rounded-xl bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-mono text-gray-200">-5s <span class="kbd-badge">J</span></button>
+            <button id="btnSeekBack1" type="button" class="px-2.5 py-2 rounded-xl bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-mono text-gray-200">-1s <span class="kbd-badge">←</span></button>
+            <button id="btnSeekFwd1" type="button" class="px-2.5 py-2 rounded-xl bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-mono text-gray-200">+1s <span class="kbd-badge">→</span></button>
+            <button id="btnSeekFwd5" type="button" class="px-2.5 py-2 rounded-xl bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-mono text-gray-200">+5s <span class="kbd-badge">L</span></button>
+            <button id="btnFrameBack" type="button" class="px-2 py-2 rounded-xl bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-mono text-gray-300">-1f</button>
+            <button id="btnFrameFwd" type="button" class="px-2 py-2 rounded-xl bg-cepraea-card hover:bg-cepraea-border border border-cepraea-border text-xs font-mono text-gray-300">+1f</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="flex items-center bg-cepraea-card border border-cepraea-border rounded-xl px-2 py-1 gap-1.5">
+              <label for="inputJumpTime" class="text-[11px] text-gray-400 font-mono">Ir para:</label>
+              <input id="inputJumpTime" type="text" placeholder="00:42:15" value="00:00:00" class="w-20 bg-transparent text-xs font-mono text-white focus:outline-none">
+              <button id="btnJumpTime" type="button" class="px-2 py-0.5 rounded bg-cepraea-purple text-white text-[11px] font-semibold">Ir</button>
+            </div>
+            <select id="selectPlaybackRate" aria-label="Velocidade" class="bg-cepraea-card border border-cepraea-border rounded-xl px-2.5 py-1.5 text-xs font-mono text-gray-200">
+              <option value="0.25">0.25x</option>
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Recorte do Intervalo de Jogo -->
+    <section class="bg-cepraea-card border border-cepraea-border rounded-2xl p-4 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-cepraea-lime">2. Recorte de Jogo na Fonte (MatchSourceInterval)</h2>
+        <span class="text-xs text-gray-400">Atalhos: <span class="kbd-badge">[</span> Início • <span class="kbd-badge">]</span> Fim</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-3">
+        <div>
+          <label for="selectIntervalPeriodo" class="block text-[11px] text-gray-400 mb-1">Período</label>
+          <select id="selectIntervalPeriodo" class="w-full bg-cepraea-surface border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs text-white">
+            <option value="JOGO_COMPLETO">JOGO_COMPLETO</option>
+            <option value="SET_1">SET_1 (1º Set)</option>
+            <option value="SET_2">SET_2 (2º Set)</option>
+            <option value="GOLDEN_GOAL">GOLDEN_GOAL</option>
+            <option value="SHOOT_OUT">SHOOT_OUT</option>
+          </select>
+        </div>
+        <div>
+          <label for="inputIntervalAdversario" class="block text-[11px] text-gray-400 mb-1">Adversário</label>
+          <input id="inputIntervalAdversario" type="text" value="Adversário" class="w-full bg-cepraea-surface border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs text-white">
+        </div>
+        <div class="sm:col-span-2">
+          <label for="inputIntervalCompeticao" class="block text-[11px] text-gray-400 mb-1">Competição</label>
+          <input id="inputIntervalCompeticao" type="text" value="Circuito Carioca — Praia de Icaraí" class="w-full bg-cepraea-surface border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs text-white">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center mb-4">
+        <button id="btnMarkGameStart" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl bg-cepraea-surface hover:bg-cepraea-border border border-cepraea-border text-xs font-semibold text-white">
+          <span>Marcar Início Jogo</span>
+          <span id="labelGameStartSec" class="font-mono text-cepraea-lime">0s (00:00:00)</span>
+        </button>
+        <button id="btnMarkGameEnd" type="button" class="flex items-center justify-between px-3 py-2 rounded-xl bg-cepraea-surface hover:bg-cepraea-border border border-cepraea-border text-xs font-semibold text-white">
+          <span>Marcar Fim Jogo</span>
+          <span id="labelGameEndSec" class="font-mono text-cepraea-lime">600s (00:10:00)</span>
+        </button>
+        <button id="btnSaveIntervaloJogo" type="button" class="px-4 py-2 rounded-xl bg-cepraea-emerald hover:brightness-110 text-white font-bold text-xs shadow">
+          Salvar Intervalo de Jogo
+        </button>
+      </div>
+
+      <div>
+        <h3 class="text-xs font-semibold text-gray-400 mb-2">Intervalos Salvos (<span id="countIntervalos">0</span>):</h3>
+        <div id="intervalosListContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

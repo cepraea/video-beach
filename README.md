@@ -8,20 +8,25 @@ Projeto estruturado para abertura direta no **VS Code** e evolução por partes 
 - `src/`: Aplicação web local (`index.html`, `styles.css` e módulos JS em `src/js/`).
 - `tests/`: Testes determinísticos executáveis via Node.js (`node --test`).
 
-## Como Abrir e Usar no VS Code (Motor Local -> Google Drive G:\)
-1. Descompacte esta pasta e abra no **VS Code** (*File > Open Folder...*).
-2. Para baixar vídeos do YouTube direto para o Google Drive (1 jogo ou vários jogos de uma mesma live), instale uma única vez no Windows:
-   ```powershell
-   winget install yt-dlp ffmpeg
-   ```
-3. Inicie o **Motor Local** no terminal integrado do VS Code (`Ctrl + '`):
+## Como Abrir e Usar no VS Code (WSL:Ubuntu -> Google Drive G:\)
+1. Descompacte esta pasta e abra no **VS Code (WSL: Ubuntu)** (*File > Open Folder...*).
+2. No terminal do VS Code (`Ctrl + '`), confira o que já está instalado:
    ```bash
-   python server.py
+   which ffmpeg yt-dlp
    ```
-   O navegador abrirá automaticamente em `http://127.0.0.1:8765/` com suporte a fila de downloads salvando em `G:\Meu Drive\CEPRAEA\Videos` e streaming local dos arquivos do Drive.
+   Se faltar algum deles no Ubuntu/WSL, instale uma única vez:
+   ```bash
+   sudo apt update && sudo apt install -y ffmpeg yt-dlp
+   ```
+   *(Se o `yt-dlp` do `apt` estiver desatualizado para algum link novo do YouTube, atualize com `pipx install yt-dlp` ou `python3 -m pip install -U yt-dlp`.)*
+3. Inicie o **Motor Local** no terminal do VS Code:
+   ```bash
+   python3 server.py
+   ```
+   - No WSL, o sistema abre automaticamente no **Google Chrome normal do Windows** em `http://127.0.0.1:8765/`.
+   - Caminhos como `G:\Meu Drive\CEPRAEA\Videos` são convertidos automaticamente para `/mnt/g/Meu Drive/CEPRAEA/Videos`.
 4. Para rodar todos os testes automatizados:
    ```bash
    node --test tests/parte1.test.mjs
-   python -m unittest tests/test_server.py -v
+   python3 -m unittest tests/test_server.py -v
    ```
-# video-beach
