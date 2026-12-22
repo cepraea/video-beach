@@ -13,8 +13,9 @@
 
 ## 3. Escopo Atual (Parte 1 — Ingestão & Recorte de Jogo)
 
-- Ler `docs/SPEC_PARTE1_INGESTAO.md` e `docs/DATA_CONTRACTS.md` antes de editar qualquer arquivo em `src/`.
+- Ler `[SPEC_PARTE1_INGESTÃO](/docs/SPEC_PARTE1_INGESTAO.md)` e `[DATA_CONTRACTS](/docs/DATA_CONTRACTS.md)` antes de editar qualquer arquivo em `src/`.
 - Não implementar funcionalidades das Partes 2 ou 3 antes de validar a Parte 1 com Davi.
+- [Epecificação Completa](/docs/SPEC_VIDEO.md)
 
 ## 4. Verificação Obrigatória
 
