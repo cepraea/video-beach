@@ -1,1 +1,6 @@
 __pycache__/
+.obsidian/
+.claude/
+.taskplane/
+.draft/
+logs.md

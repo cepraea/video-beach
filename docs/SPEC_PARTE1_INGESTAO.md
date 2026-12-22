@@ -14,9 +14,3 @@ Alinhado à especificação `v1.0.0` (ISO/IEC/IEEE 29148:2018).
    - Associar o período (`SET_1`, `SET_2`, `GOLDEN_GOAL`, `SHOOT_OUT`, `JOGO_COMPLETO`), adversário e competição.
 4. **Persistência e Backup Local:**
    - Gravação automática em `IndexedDB` local e botões de Exportar/Importar `.json`.
-
-```bash
-davis@Serrmenho:~/video-beach$ which ffmpeg yt-dlp
-/usr/bin/ffmpeg
-/home/davis/.local/bin/yt-dlp
-```

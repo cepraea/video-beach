@@ -1,6 +1,7 @@
 # Contratos de Dados — Parte 1
 
 ## VideoSource
+
 ```json
 {
   "id": "uuid-v4",
@@ -14,6 +15,7 @@
 ```
 
 ## MatchSourceInterval
+
 ```json
 {
   "id": "uuid-v4",
