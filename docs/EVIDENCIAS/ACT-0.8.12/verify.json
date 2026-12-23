@@ -1,0 +1,17 @@
+{
+  "act": "ACT-0.8.12",
+  "command": [
+    "npm",
+    "test"
+  ],
+  "duration_ms": 6628,
+  "exit_code": 0,
+  "expected": "success",
+  "matched": true,
+  "observed": "success",
+  "revision": "109095694f3cc5b567b9108c0a2c3eb6b6d8e781",
+  "schema_version": "1.0.0",
+  "stage": "verify",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "1bc6cb96b4c152bb90c26963b2176fb3bff687a0e594319808b075cbe44cec62"
+}

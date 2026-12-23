@@ -1,0 +1,10 @@
+
+> cepraea-video-analise@0.1.0 test
+> node scripts/verificar_projeto.mjs
+
+[OK] parte1_obrigatorio
+[OK] node_completo
+[OK] python_completo
+[OK] plano
+[OK] rastreabilidade_gerada
+[OK] rastreabilidade

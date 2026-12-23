@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "documento": "PLAN-001",
+  "requisitos_automacao": [
+    {
+      "id": "REQ-AUT-001",
+      "necessidade": "Toda ação do plano deve ter modo de execução determinístico e verificável.",
+      "origem": "Solicitação do usuário de operacionalização por scripts",
+      "acoes": ["ACT-0.8.1", "ACT-0.8.12"]
+    },
+    {
+      "id": "REQ-AUT-002",
+      "necessidade": "Execuções repetitivas devem usar scripts sem dependências pagas e sem shell implícito.",
+      "origem": "Redução de tokens e de interpretação da IA",
+      "acoes": ["ACT-0.8.2", "ACT-0.8.11"]
+    },
+    {
+      "id": "REQ-AUT-003",
+      "necessidade": "Cada script e função deve possuir justificativa, teste e evidência bidirecional.",
+      "origem": "Exigência de evidência verificável por script",
+      "acoes": ["ACT-0.8.3", "ACT-0.8.4", "ACT-0.8.12"]
+    },
+    {
+      "id": "REQ-AUT-004",
+      "necessidade": "Scripts não podem aprovar decisões humanas nem escrever fora de destinos declarados.",
+      "origem": "Autoridade definida em CLAUDE.md e segurança operacional",
+      "acoes": ["ACT-0.8.5", "ACT-0.8.9"]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G14",
+      "descricao": "O plano não classificava todas as ações por modo de execução nem rastreava scripts como artefatos de primeira classe.",
+      "evidencias": ["EV-21"],
+      "acoes": ["ACT-0.8.1", "ACT-0.8.12"]
+    }
+  ],
+  "evidencias": [
+    {
+      "id": "EV-21",
+      "descricao": "Ausência inicial de /scripts e de classificação executável para as ações do plano.",
+      "reproducao": "node scripts/verificar_plano.mjs --json",
+      "acoes": ["ACT-0.8.1", "ACT-0.8.12"]
+    }
+  ],
+  "politica_modos": {
+    "modo_padrao": "ASSISTIDA",
+    "automaticas": [
+      "0.1.1", "0.1.2", "0.1.3", "0.3.4", "0.5.1",
+      "1.1.4", "1.2.4", "1.15.1", "1.15.3", "3.3.4", "3.6.2", "3.6.3",
+      "4.*.c", "5.*.c", "6.*.c"
+    ],
+    "humanas": [
+      "0.6.1", "1.4.6", "1.11.0", "1.12.0", "1.12.1", "1.12.5", "1.14.0", "1.15.4",
+      "2.1.2", "2.3.3", "2.4.1", "2.4.2", "2.4.5", "2.5.3",
+      "3.1.1", "3.2.1", "3.3.5", "3.4.1", "3.5.1", "3.6.1",
+      "4.*.d", "5.*.d", "6.*.d"
+    ],
+    "condicionais": [
+      "1.12.3", "1.12.4", "2.2.1", "2.2.2", "2.2.3", "3.6.4", "3.8.1", "3.8.2"
+    ]
+  },
+  "scripts": [
+    {
+      "id": "SCR-PLAN",
+      "arquivo": "scripts/verificar_plano.mjs",
+      "necessidade": "Validar estrutura, referências e cobertura operacional do plano sem greps descartáveis.",
+      "funcoes": ["extractPlanActions", "classifyAction", "verifyPlan"],
+      "acoes": ["0.0.*", "0.6.*", "0.7.*", "0.8.*", "6.4.c"],
+      "testes": ["TST-AUT-01"],
+      "evidencias": ["EV-21"]
+    },
+    {
+      "id": "SCR-TRACE-GEN",
+      "arquivo": "scripts/gerar_rastreabilidade.mjs",
+      "necessidade": "Gerar visualização humana sem duplicar a fonte canônica.",
+      "funcoes": ["renderTraceability", "checkOrWriteTraceability"],
+      "acoes": ["0.2.*", "0.4.*", "0.8.3", "1.15.2", "2.4.3", "6.4.c"],
+      "testes": ["TST-AUT-02"],
+      "evidencias": ["EV-21"]
+    },
+    {
+      "id": "SCR-TRACE-CHECK",
+      "arquivo": "scripts/verificar_rastreabilidade.mjs",
+      "necessidade": "Detectar relações órfãs e funções sem teste ou evidência.",
+      "funcoes": ["verifyTraceability"],
+      "acoes": ["0.3.*", "0.8.4", "1.15.3", "3.5.2", "6.4.c"],
+      "testes": ["TST-AUT-03"],
+      "evidencias": ["EV-21"]
+    },
+    {
+      "id": "SCR-EVIDENCE",
+      "arquivo": "scripts/executar_com_evidencia.mjs",
+      "necessidade": "Executar comandos e registrar saída, revisão e hash de forma uniforme.",
+      "funcoes": ["executeWithEvidence"],
+      "acoes": ["0.8.5", "1.*", "2.2.*", "3.8.1", "4.*.c", "5.*.c", "6.*.c"],
+      "testes": ["TST-AUT-04"],
+      "evidencias": ["EV-21"]
+    },
+    {
+      "id": "SCR-BASELINE",
+      "arquivo": "scripts/coletar_baseline.mjs",
+      "necessidade": "Capturar o estado real sem fixar HEAD ou árvore histórica como oráculo futuro.",
+      "funcoes": ["collectBaseline"],
+      "acoes": ["0.1.1", "0.1.2", "0.8.6"],
+      "testes": ["TST-AUT-05"],
+      "evidencias": ["EV-01", "EV-20", "EV-21"]
+    },
+    {
+      "id": "SCR-EV",
+      "arquivo": "scripts/reproduzir_evidencias.mjs",
+      "necessidade": "Reproduzir fatos do repositório com sondas normalizadas e seguras.",
+      "funcoes": ["listEvidenceIds", "runEvidenceProbe"],
+      "acoes": ["0.1.3", "0.8.7", "1.1.4", "1.2.4", "1.15.1"],
+      "testes": ["TST-AUT-06"],
+      "evidencias": ["EV-01", "EV-21"]
+    },
+    {
+      "id": "SCR-PROJECT",
+      "arquivo": "scripts/verificar_projeto.mjs",
+      "necessidade": "Executar em ordem a verificação obrigatória e as verificações ampliadas.",
+      "funcoes": ["verifyProject"],
+      "acoes": ["0.5.1", "0.8.8", "1.*", "2.2.*", "4.*.c", "5.*.c", "6.3.c"],
+      "testes": ["TST-AUT-07"],
+      "evidencias": ["EV-01", "EV-21"]
+    },
+    {
+      "id": "SCR-UAT",
+      "arquivo": "scripts/validar_uat.mjs",
+      "necessidade": "Verificar completude do UAT sem aprová-lo em nome da autoridade humana.",
+      "funcoes": ["validateUatDocument"],
+      "acoes": ["0.8.9", "1.4.6", "1.12.5", "2.3.*", "2.4.*", "4.*.d", "5.*.d", "6.*.d"],
+      "testes": ["TST-AUT-08"],
+      "evidencias": ["EV-21"]
+    },
+    {
+      "id": "SCR-GHERKIN",
+      "arquivo": "scripts/sincronizar_gherkin.mjs",
+      "necessidade": "Evitar transcrição divergente dos cenários normativos.",
+      "funcoes": ["extractGherkin", "synchronizeGherkin"],
+      "acoes": ["0.8.10", "3.6.2", "3.6.3"],
+      "testes": ["TST-AUT-09"],
+      "evidencias": ["EV-16", "EV-21"]
+    },
+    {
+      "id": "SCR-METRICS",
+      "arquivo": "scripts/medir_requisitos.mjs",
+      "necessidade": "Calcular métricas e integridade por algoritmo explícito e reproduzível.",
+      "funcoes": ["measureLatency", "measureStorage", "measureIntegrity"],
+      "acoes": ["0.8.11", "3.3.1", "3.3.4", "4.8.c", "6.1.c", "6.2.c"],
+      "testes": ["TST-AUT-10"],
+      "evidencias": ["EV-21"]
+    }
+  ],
+  "testes_automacao": [
+    { "id": "TST-AUT-01", "arquivo": "tests/scripts.test.mjs", "alvo": "verificar_plano.mjs" },
+    { "id": "TST-AUT-02", "arquivo": "tests/scripts.test.mjs", "alvo": "gerar_rastreabilidade.mjs" },
+    { "id": "TST-AUT-03", "arquivo": "tests/scripts.test.mjs", "alvo": "verificar_rastreabilidade.mjs" },
+    { "id": "TST-AUT-04", "arquivo": "tests/scripts.test.mjs", "alvo": "executar_com_evidencia.mjs" },
+    { "id": "TST-AUT-05", "arquivo": "tests/scripts.test.mjs", "alvo": "coletar_baseline.mjs" },
+    { "id": "TST-AUT-06", "arquivo": "tests/scripts.test.mjs", "alvo": "reproduzir_evidencias.mjs" },
+    { "id": "TST-AUT-07", "arquivo": "tests/scripts.test.mjs", "alvo": "verificar_projeto.mjs" },
+    { "id": "TST-AUT-08", "arquivo": "tests/scripts.test.mjs", "alvo": "validar_uat.mjs" },
+    { "id": "TST-AUT-09", "arquivo": "tests/scripts.test.mjs", "alvo": "sincronizar_gherkin.mjs" },
+    { "id": "TST-AUT-10", "arquivo": "tests/scripts.test.mjs", "alvo": "medir_requisitos.mjs" }
+  ],
+  "scripts_condicionais": [
+    {
+      "arquivo": "scripts/gerar_css.mjs",
+      "gate": "DEC-04",
+      "estado": "NAO_CRIAR_ANTES_DA_DECISAO"
+    },
+    {
+      "arquivo": "scripts/migrar_parte1_v2.mjs",
+      "gate": "DATA_CONTRACTS_V2 aprovado",
+      "estado": "NAO_CRIAR_ANTES_DO_CONTRATO"
+    }
+  ]
+}

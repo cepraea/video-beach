@@ -1,0 +1,18 @@
+{
+  "act": "ACT-0.8.12",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none"
+  ],
+  "duration_ms": 2240,
+  "exit_code": 0,
+  "expected": "success",
+  "matched": true,
+  "observed": "success",
+  "revision": "109095694f3cc5b567b9108c0a2c3eb6b6d8e781",
+  "schema_version": "1.0.0",
+  "stage": "green",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e95bc3b8046bedca170bc3c9921ecaf75baf7adcf446661622adfc4ddf5c687b"
+}

@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/parte1.test.mjs"
+    "test": "node scripts/verificar_projeto.mjs",
+    "test:parte1": "node --test tests/parte1.test.mjs",
+    "check:plan": "node scripts/verificar_plano.mjs",
+    "check:trace": "node scripts/gerar_rastreabilidade.mjs --check && node scripts/verificar_rastreabilidade.mjs"
   }
 }

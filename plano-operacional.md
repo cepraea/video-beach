@@ -2,11 +2,11 @@
 id_documento: "PLAN-001"
 titulo: "Planejamento operacional v2 — Sistema de Análise Audiovisual (CEPRAEA)"
 tipo: "Plano operacional"
-versao: "1.1.0"
+versao: "1.2.0"
 estado: "EM_REVISAO"
 responsavel: "Davi Sermenho"
 criado_em: "2026-12-22"
-atualizado_em: "2026-12-22T12:40:47-03:00"
+atualizado_em: "2026-12-22T15:30:00-03:00"
 escopo: "Fases 0–6: rastreabilidade, endurecimento e UAT da Parte 1; sistema futuro condicionado ao gate F2."
 objetivo: "Executar, verificar e validar o sistema de análise de vídeo com cada ação rastreável: norma → evidência → teste → commit."
 descricao: "Decompõe SPEC_VIDEO em tarefas atômicas com escopo, contexto, critérios de aceitação, verificação e validação, sem alterar contratos nem antecipar as Partes 2 e 3."
@@ -36,9 +36,9 @@ relacoes:
     - "AGENTS.md — só com aprovação de Davi (ACT-0.6)"
     - "docs/DATA_CONTRACTS.md — somente se Davi aprovar o diff de ACT-2.5"
   cria:
-    - "docs/RASTREABILIDADE.md, docs/CATALOGO_PENDENCIAS.md, docs/UAT_PARTE1.md"
+    - "docs/RASTREABILIDADE.json, docs/RASTREABILIDADE.md, docs/CATALOGO_PENDENCIAS.md, docs/UAT_PARTE1.md"
     - "docs/EVIDENCIAS/ — REGISTRO.md, ADRs e logs red/green por ação"
-    - "scripts/verificar_rastreabilidade.mjs, scripts/reproduzir_evidencias.sh"
+    - "scripts/ — verificadores do plano/projeto/rastreabilidade, execução com evidência, baseline, sondas, UAT, Gherkin e métricas"
     - "src/js/render.js, src/tailwind.css, tests/{rastreabilidade,storage,offline}.test.mjs, tests/helpers/fake-idb.mjs"
 ---
 
@@ -53,7 +53,7 @@ relacoes:
   - (b) não alterar `docs/DATA_CONTRACTS.md` nem adicionar dependências sem autorização ([§1](/CLAUDE.md));
   - (c) `node --test tests/parte1.test.mjs` a 100% após qualquer alteração ([§4](/CLAUDE.md)).
 
-Estrutura: **Fase 0** (rastreabilidade e baseline) → **Fase 1** (endurecer a Parte 1) → **Fase 2** (UAT da Parte 1 com Davi) → **Fases 3–6** (sistema futuro, só após o gate F2). Nada foi executado; as evidências da §2 foram coletadas por comandos de leitura/execução sem alterar o repositório (HEAD `0ce9f50`, árvore com `CLAUDE.md` modificado — ver EV-20).
+Estrutura: **Fase 0** (rastreabilidade, automação, baseline e governança) → **Fase 1** (endurecer a Parte 1) → **Fase 2** (UAT da Parte 1 com Davi) → **Fases 3–6** (sistema futuro, só após o gate F2). A observação original de EV-20 ocorreu antes do commit `1090956`; o estado corrente deve ser sempre coletado por `scripts/coletar_baseline.mjs`, sem fixar um `HEAD` histórico como oráculo futuro.
 
 ## 1. Método: como o plano é auditável
 
@@ -67,7 +67,8 @@ Decisão de Davi (DEC-nn)                ─┘                                 
 
 - **Ida (por quê → o quê):** REQ/EV/DEC → GAP → ACT → TST → função → evidência (matriz §4).
 - **Volta (o quê → por quê):** commit (`ACT-1.6.2 | GAP-G1 | TST-U07 | …`) → entrada no `REGISTRO.md` → ACT → GAP/EV/REQ (matriz reversa §5).
-- **Impedimento de órfãos (ACT-0.3):** `scripts/verificar_rastreabilidade.mjs` falha se: ACT sem origem; GAP sem ACT; REQ do escopo da fase sem ACT/TST; TST sem função-alvo; ACT `DONE` sem commit contendo seu ID, sem log red/green ou sem entrada no registro. O verificador roda em `npm test`; **nenhuma ação de código começa antes de ele estar verde** (gate F0).
+- **Fonte canônica:** `docs/RASTREABILIDADE.json` contém relações e modos de execução; `docs/RASTREABILIDADE.md` é gerado por script e não é editado manualmente.
+- **Impedimento de órfãos (ACT-0.3):** `scripts/verificar_rastreabilidade.mjs` falha se: ACT automática sem script; script sem necessidade/ACT; função rastreada ausente; teste ou evidência desconhecidos; GAP sem ACT/evidência. O verificador roda em `npm test`; **nenhuma ação de código começa antes de ele estar verde** (gate F0).
 
 ### 1.2 Ficha-padrão de tarefa atômica (todos os campos são obrigatórios)
 
@@ -85,12 +86,40 @@ Decisão de Davi (DEC-nn)                ─┘                                 
 
 1. **Sensibilidade (red antes de green):** o teste é executado *antes* da correção e DEVE falhar pelo motivo descrito (log em `docs/EVIDENCIAS/<ACT>/red.log`). Se passar antes da correção, o teste é inválido (não detecta o defeito) e a ação não avança.
 2. **Suficiência (green):** após a correção, o mesmo teste passa (`green.log`) e a suíte completa continua 100%.
-3. **Controle negativo:** para correções críticas (G1, G4, G5), reverter temporariamente a correção e confirmar que o teste volta a falhar (registrar no log).
+3. **Controle de sensibilidade:** o `red.log` registra revisão, comando, código de saída e hashes. Não se reverte código na árvore de trabalho; a falha anterior vinculada ao hash é a evidência de que o teste detectava o defeito.
 4. **Leitura do resultado:** FALHA = comportamento atual diverge do oráculo (cita-se a asserção); PASSA = oráculo satisfeito *naquele conjunto de entradas*; não prova ausência de outros defeitos — por isso cada TST lista os casos-limite.
 
 ### 1.4 Definição de DONE (global)
 
-(1) todos os CA atendidos; (2) `red.log` e `green.log` anexados; (3) suíte completa 100% (`npm test`); (4) commit com `ACT-id | GAP-id | TST-id` e rodapé de atribuição; (5) entrada no `docs/EVIDENCIAS/REGISTRO.md` (o que foi feito, como, por quê, comandos, saída resumida, executor humano/agente); (6) verificador de rastreabilidade verde; (7) Val registrada quando exigida.
+O perfil de evidência depende da natureza da ação: **código/script** exige red, green, suíte e manifesto; **documento** exige verificação estrutural e revisão; **decisão/UAT** exige registro e aprovação humana; **medição** exige dados brutos, algoritmo, resultado e hashes. Em todos os perfis: (1) CA atendidos; (2) commit com ACT/GAP/TST quando aplicável; (3) registro de evidência; (4) rastreabilidade verde; (5) Val registrada quando exigida.
+
+### 1.5 Operacionalização por scripts
+
+Requisitos locais: **REQ-AUT-001** (toda ação classificada), **REQ-AUT-002** (execução repetitiva por script sem dependência paga), **REQ-AUT-003** (script/função com justificativa, teste e evidência bidirecional) e **REQ-AUT-004** (nenhum script aprova decisões humanas ou escreve fora dos destinos declarados).
+
+Modos, resolvidos deterministicamente por `docs/RASTREABILIDADE.json`:
+
+- **AUTOMATICA:** o script executa e verifica integralmente.
+- **ASSISTIDA:** humano/agente produz a mudança; script verifica e registra. É o modo padrão.
+- **HUMANA:** decisão, UAT, assinatura ou julgamento visual que não pode ser delegado ao script.
+- **CONDICIONAL:** bloqueada por decisão, contrato ou stack ainda não aprovada.
+
+Todos os IDs explícitos das Fases 0–3 e as ações das Fases 4–6, expandidas como `.a/.b/.c/.d`, são classificados por `node scripts/verificar_plano.mjs`. Nas Fases 4–6: `.a` e `.b` são ASSISTIDAS, `.c` é AUTOMATICA e `.d` é HUMANA, salvo bloqueio condicional explícito.
+
+| Finalidade | Comando | Resultado e efeito |
+| --- | --- | --- |
+| Verificar plano | `node scripts/verificar_plano.mjs` | exit 0; somente leitura |
+| Gerar/verificar visão da rastreabilidade | `node scripts/gerar_rastreabilidade.mjs --write` / `--check` | escreve somente `docs/RASTREABILIDADE.md` com `--write` |
+| Verificar ida/volta | `node scripts/verificar_rastreabilidade.mjs` | exit 0; somente leitura |
+| Executar com evidência | `node scripts/executar_com_evidencia.mjs --act ACT-x.y.z --stage red\|green\|verify --expect success\|failure --write -- comando args...` | grava somente em `docs/EVIDENCIAS/ACT-x.y.z/` |
+| Coletar baseline | `node scripts/coletar_baseline.mjs --write` | snapshot atual, sem exigir HEAD fixo |
+| Reproduzir EV | `node scripts/reproduzir_evidencias.mjs --ev EV-04 --stage before\|after --act ACT-x.y.z --write` | sonda segura; EV-04 usa sentinela temporária |
+| Verificar projeto | `node scripts/verificar_projeto.mjs` ou `npm test` | executa primeiro o comando obrigatório da Parte 1 |
+| Validar estrutura do UAT | `node scripts/validar_uat.mjs --file docs/UAT_PARTE1.md` | não autentica nem concede aceite |
+| Sincronizar Gherkin | `node scripts/sincronizar_gherkin.mjs --check\|--write` | criação condicionada à Fase 3; fonte = SPEC §4.1 |
+| Medir requisitos | `node scripts/medir_requisitos.mjs latency\|storage\|integrity ...` | JSON objetivo com limites e hashes |
+
+`scripts/gerar_css.mjs` permanece bloqueado por DEC-04; `scripts/migrar_parte1_v2.mjs`, pela aprovação do contrato V2. Não criar stubs que antecipem essas decisões.
 
 ## 2. Evidências coletadas (necessidade das ações)
 
@@ -98,10 +127,10 @@ Cada EV pode ser reproduzido na raiz do repositório.
 
 | EV | Comando reprodutor | Resultado observado | Conclusão e ação sustentada |
 | :---: | --- | --- | --- |
-| EV-01 | `node --test tests/parte1.test.mjs` ; `python3 -m unittest tests/test_server.py -v` | JS 4/4 pass; Python 4/4 OK (`-I` falha por import — artefato do flag, não do repo) | Baseline verde → ACT-0.1; só `utils.js` e a fila do `server.py` são cobertos (nenhum import de `storage.js`/`app.js` em `parte1.test.mjs`) → ACT-1.9, 1.10 |
+| EV-01 | `node --test tests/parte1.test.mjs` ; `python3 -m unittest tests/test_server.py -v` | ambos exit 0; no Node 24 o primeiro comando reporta o arquivo isolado como 1 subteste, embora o arquivo contenha 4 casos | Baseline verde → ACT-0.1; avaliar sucesso por exit code, sem fixar texto de contagem |
 | EV-02 | `node -e "import('./src/js/utils.js').then(u=>console.log(u.validateInterval(100,1300)))"` | `{"valid":true,"duration":1200}` (aceita fim > duração) | SC-INT-001 exige rejeição quando duração = 1200 → GAP-G1 → ACT-1.6 |
 | EV-03 | `grep -n "7200\|duracao_total_segundos" src/js/app.js` | `app.js:21,58,71` usam 7200; `:249` grava 7200 (YouTube), `:281` grava 600 (local), `:768` grava 0 | Duração fictícia é persistida e usada para limitar seek → GAP-G1 → ACT-1.7 |
-| EV-04 | servidor in-process + `GET /api/video?path=/etc/passwd` | HTTP 200, corpo `root:x:0:0:…` (1424 B) | Leitura arbitrária de arquivo local → GAP-G4 → ACT-1.1 |
+| EV-04 | servidor in-process + `GET /api/video?path=<sentinela-temporária-fora-da-allowlist>` | HTTP 200 e conteúdo sentinela exposto | Leitura arbitrária de arquivo local demonstrada sem acessar arquivo sensível → GAP-G4 → ACT-1.1 |
 | EV-05 | mesmo servidor, `Range: bytes=abc-` | `ValueError: invalid literal for int()` em `server.py:378`; conexão encerrada sem resposta | Erro não tratado → GAP-G4 → ACT-1.2 |
 | EV-06 | `Range: bytes=500-600` em arquivo de 100 B | HTTP 206, corpo vazio (length = −400 calculado em `:383`) | Range inválido deveria ser 416 → ACT-1.2 |
 | EV-07 | `POST /api/downloads` com corpo `{nao-json` | `JSONDecodeError` em `server.py:286`; conexão encerrada | Deveria ser 400 → ACT-1.3 |
@@ -116,8 +145,9 @@ Cada EV pode ser reproduzido na raiz do repositório.
 | EV-16 | `git ls-files \| grep -c "\.feature$"` ; `git ls-files \| grep -c pycache` | 0 e 0 | Aceite Gherkin não executável (GAP-G11 → ACT-3.6); `__pycache__` não é rastreado (nada a remover) |
 | EV-17 | leitura SPEC_VIDEO §4.2 | 15 linhas de matriz: 8 “Não implementado”, 2 “Não medido”, 1 “Restrição vigente; teste de hash pendente”, 4 “Parcial” | Define quais REQ entram em cada fase → matriz §4 |
 | EV-18 | `grep -n "accept=\|dataTransfer" src/index.html src/js/app.js` ; leitura `app.js:261-296,497-502,398` | input local usa `accept="video/*"` (`index.html:87`); o drop-zone (`app.js:497-502`) chama `addLocalFileSources` sem filtrar tipo/extensão; texto da UI cita só `.mp4/.mov` (`app.js:398`) | Parte 1 §1 define `.mp4/.mov/.webm`; AVI/MKV/`.txt` viram fonte → GAP-G12 → ACT-1.14 |
-| EV-19 | `grep -c "^  Cenário:" docs/SPEC_VIDEO.md` ; `grep -n "^### 4.2\|^### 5.2" docs/SPEC_VIDEO.md` ; `node --test tests/` ; `node --test "tests/*.test.mjs"` | 15 cenários (não 16); §4.2 = matriz, §5.2 = política de execução e impacto; `node --test tests/` ✖ (`test at tests:1:1`); com glob: 4/4 | Correções F-04/F-05/F-06 → GAP-G13 → ACT-0.0 |
-| EV-20 | `git status --short` ; `git diff --stat CLAUDE.md` | ` M CLAUDE.md` (links de SPEC_PARTE1/DATA_CONTRACTS e `[Epecificação Completa]` não commitados) | Baseline não é árvore limpa; ACT-0.6 não pode sobrescrever a edição de Davi → GAP-G10 → ACT-0.1.1, ACT-0.6.1 |
+| EV-19 | `node scripts/reproduzir_evidencias.mjs --ev EV-19` | 15 cenários; §4.2 = matriz; §5.2 = política de execução e impacto | Correções F-04/F-05/F-06 → GAP-G13 → ACT-0.0 |
+| EV-20 | `git show --stat 1090956` ; `git status --short` | a modificação observada originalmente em `CLAUDE.md` foi incorporada por Davi no commit `1090956`; o estado atual deve ser coletado, não presumido | Evidência histórica preservada; ACT-0.6.1 verifica o estado corrente sem sobrescrever trabalho |
+| EV-21 | `node scripts/verificar_plano.mjs --json` | antes da operacionalização não existiam scripts nem classificação executável de todas as ações | GAP-G14 → ACT-0.8.1–0.8.12 |
 
 ## 3. Lacunas (GAP) e decisões pendentes
 
@@ -136,6 +166,7 @@ Cada EV pode ser reproduzido na raiz do repositório.
 | G11 | Cenários Gherkin não materializados | 16 | SPEC §4.1 (15 cenários) |
 | G12 | Arquivo local sem filtro de formato (input `video/*`; drop sem filtro) | 18 | Parte 1 §1 (`.mp4/.mov/.webm`); SPEC_VIDEO §1.5.1 (AVI condicionado) |
 | G13 | Este plano continha referências e comandos incorretos (F-01…F-15) | 19, 20 | Conformidade do plano com o repositório |
+| G14 | Ações sem modo operacional por script e scripts sem rastreabilidade como artefatos de primeira classe | 21 | REQ-AUT-001…004 |
 
 **Decisões de Davi (bloqueantes):**
 
@@ -157,6 +188,7 @@ Cada EV pode ser reproduzido na raiz do repositório.
 | CLAUDE.md §4 | G10 | 01, 19 | 0.5 | TST-B02 | `npm test` (script) |
 | CLAUDE.md §1/§3 | G10 | 15, 20 | 0.6 | TST-R07 | `verificarRastreabilidade()` |
 | SPEC §1.7 (LIM-02, TAX pendentes) | G10 | 17 | 0.7 | — (Val) | — |
+| REQ-AUT-001…004 | G14 | 21 | 0.8 | TST-AUT-01…10 | funções exportadas em `scripts/` |
 | DEC-REQ-01 (RNF-SEG-001) | G4 | 04 | 1.1 | TST-S01–S04 | `resolve_allowed_video_path()` / `_serve_video_range` (`server.py:363`) |
 | DEC-REQ-01 | G4 | 05, 06 | 1.2 | TST-S05–S08 | `parse_range_header()` (novo) / `_serve_video_range` |
 | DEC-REQ-01 | G4 | 07 | 1.3 | TST-S09–S10 | `_read_json` (`server.py:283`) |
@@ -188,6 +220,7 @@ Cada EV pode ser reproduzido na raiz do repositório.
 | 0.5 | `npm test` unificado | G10 | 01, 19 | CLAUDE.md §4 | `ACT-0.5.1 \| TST-B02` |
 | 0.6 | Governança docs | G10 | 15, 20 | CLAUDE.md §1/§3 | `ACT-0.6.n \| TST-R07` |
 | 0.7 | Catálogo de pendências | G10 | 17 | SPEC LIM-02, DEC-PEND-01..03 | `ACT-0.7.n` |
+| 0.8 | Operacionalização determinística | G14 | 21 | REQ-AUT-001…004 | `ACT-0.8.n \| GAP-G14 \| TST-AUT-nn` |
 | 1.1 | Allowlist `/api/video` | G4 | 04 | DEC-REQ-01 | `ACT-1.1.n \| GAP-G4 \| TST-S01..S04` |
 | 1.2 | Range seguro | G4 | 05, 06 | DEC-REQ-01 | `ACT-1.2.n \| TST-S05..S08` |
 | 1.3 | Corpo JSON válido | G4 | 07 | DEC-REQ-01 | `ACT-1.3.n \| TST-S09..S10` |
@@ -216,31 +249,43 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | --- | --- | --- | --- | --- | --- |
 | **0.0.1** | Editar frontmatter do plano | G13 / F-01 | YAML válido; chaves = convenção SPEC_VIDEO; sem campo vazio | `python3 -c "import yaml…"` (PyYAML 6.0.1 disponível) | Davi lê |
 | **0.0.2** | Corrigir links, referências à SPEC, contagens e comandos incorretos no corpo | G13 / F-02…F-10, F-13, F-14 | nenhum dos trechos incorretos listados em F-02…F-14 permanece fora desta linha | `grep -nE "ver §8\|16 cenários\|node --test tests/ &&\|index.html:9-27\|U04b\|U16b\|plano anterior" plano-operacional.md \| grep -v '\*\*0.0.2\*\*'` vazio | — |
-| **0.0.3** | Inserir G12/G13, EV-18…20, DEC-06; renumerar 1.14/1.15 | F-11, EV-20 | todo ID novo aparece em §2, §3, §4 e §5 | script `node` descartável cruza IDs (ida = volta) | — |
-| **0.1.1** | `docs/EVIDENCIAS/ACT-0.1/baseline-estado.log`: `git rev-parse HEAD`, `git status --short`, `git diff --stat` e hash do `git diff CLAUDE.md`, versões node/python/ffmpeg/yt-dlp | EV-01, EV-20 | contém `0ce9f50` e ` M CLAUDE.md` | reexecução idêntica | n/a |
-| **0.1.2** | `baseline-testes.log`: saída de `node --test "tests/*.test.mjs"` e `python3 -m unittest tests/test_server.py -v` | EV-01 | “pass 4/fail 0” e “Ran 4 … OK” | exit 0 nos dois | n/a |
-| **0.1.3** | `scripts/reproduzir_evidencias.sh`: reexecuta EV-02…EV-18 (servidor *in-process* efêmero em porta 0, `PYTHONDONTWRITEBYTECODE=1`) e grava saída | §1.3 exige comparação “antes/depois” | 1 bloco por EV; só leitura (não escreve fora de `docs/EVIDENCIAS/`) | rodar 2× → saídas iguais (determinismo); contém `"valid":true` (EV-02) e HTTP 200 com `root:` (EV-04) | n/a |
-| **0.2.1** | `docs/RASTREABILIDADE.md`: esqueleto com schema JSON (campos obrigatórios por tipo) | F-07 | blocos ```` ```json ````; `JSON.parse` ok | `node -e` parse | n/a |
-| **0.2.2** | Transcrever `gaps` (G1–G13) | §3 | 13 entradas, cada uma com ≥1 `acoes` e ≥1 `evidencias` | verificador (0.3) | n/a |
-| **0.2.3** | Transcrever `evidencias` (EV-01…20) com comando e saída esperada | §2 | 20 entradas | verificador | n/a |
+| **0.0.3** | Inserir G12–G14, EV-18…21, DEC-06; renumerar 1.14/1.15 | F-11, EV-20, EV-21 | todo ID novo aparece em §2, §3, §4 e §5 | `node scripts/verificar_plano.mjs` | — |
+| **0.1.1** | `docs/EVIDENCIAS/ACT-0.1/baseline.json`: HEAD/status corrente e versões node/python/ffmpeg/yt-dlp | EV-01, EV-20 | schema válido; revisão e hashes registrados sem valor fixo | `node scripts/coletar_baseline.mjs --write` | n/a |
+| **0.1.2** | Mesmo baseline: saída do comando obrigatório JS e descoberta Python | EV-01 | exit 0 nos dois; sem interpretar contagem textual do Node | `node scripts/coletar_baseline.mjs` | n/a |
+| **0.1.3** | `scripts/reproduzir_evidencias.mjs`: reexecuta EV-01…EV-21, seletivamente ou em lote | §1.3 exige comparação antes/depois | saída JSON normalizada; EV-04 usa sentinela temporária e não lê arquivo do sistema | `node scripts/reproduzir_evidencias.mjs --all` | n/a |
+| **0.2.1** | `docs/RASTREABILIDADE.json` canônico + Markdown gerado | F-07, REQ-AUT-003 | JSON válido; `--check` sem divergência | `node scripts/gerar_rastreabilidade.mjs --check` | n/a |
+| **0.2.2** | Transcrever `gaps` (G1–G14) | §3 | 14 entradas, cada uma com ≥1 `acoes` e ≥1 `evidencias` | verificador (0.3) | n/a |
+| **0.2.3** | Transcrever `evidencias` (EV-01…21) com comando e saída esperada | §2 | 21 entradas | verificador | n/a |
 | **0.2.4** | Transcrever `acoes` + origens (volta) | §5 | cada ACT com ≥1 origem | verificador | n/a |
 | **0.2.5** | Transcrever `testes` (ida): `funcao_alvo`, `arquivo`, `comando`, `oraculo` | §4 | todo TST com função-alvo | verificador (R03) | n/a |
 | **0.2.6** | Transcrever `requisitos` normativos (SPEC §4.2: 15 linhas; RES/OBJ/LIM; Parte 1 §1–§4) com fase-alvo | SPEC §4.2 | 15 linhas da matriz presentes | contagem = 15 | Davi aprova DEC-REQ-01 e DEC-01…06 |
 | **0.3.1** | `tests/rastreabilidade.test.mjs` + fixtures: R01–R06 (função ainda inexistente) | EV-17, EV-19 | 6 testes presentes | **red**: falha por import inexistente | n/a |
-| **0.3.2** | `scripts/verificar_rastreabilidade.mjs`: leitura dos blocos JSON + regras R01 (ACT sem origem), R02 (GAP sem ACT), R03 (TST sem função) | §1.1 | R01–R03 verdes | `node --test` R01–R03 | n/a |
+| **0.3.2** | `scripts/verificar_rastreabilidade.mjs`: leitura do JSON canônico + regras R01 (ACT automática sem script), R02 (GAP sem ACT), R03 (função sem teste/evidência) | §1.1 | R01–R03 verdes | `node --test` R01–R03 | n/a |
 | **0.3.3** | Regras R04 (DONE sem commit no `git log`), R05 (DONE sem `red.log`/`green.log`), R06 (controle positivo) | §1.4 | R04–R06 verdes | `node --test` 6/6 | n/a |
 | **0.3.4** | CLI: exit ≠ 0 com violações + execução sobre `docs/RASTREABILIDADE.md` real | gate F0 | 0 violações | `node scripts/verificar_rastreabilidade.mjs; echo $?` = 0 | n/a |
 | **0.4.1** | `docs/EVIDENCIAS/REGISTRO.md`: modelo de entrada | “o que/como/por quê” | modelo com 8 campos | leitura | n/a |
 | **0.4.2** | Convenção de commit `ACT-x.y.n \| GAP-Gx \| TST-xnn — resumo` + rodapé de atribuição; entrada-exemplo de 0.1.x | R04 | `git log --grep "ACT-0.1"` retorna ≥1 commit | comando | n/a |
-| **0.5.1** | `package.json` `scripts.test` = `node --test "tests/*.test.mjs" && python3 -m unittest discover -s tests -p "test_*.py" && node scripts/verificar_rastreabilidade.mjs` | F-06 / EV-19; CLAUDE.md §4 | `npm test` = 0; `node --test tests/parte1.test.mjs` segue válido; contagem ≥ 8 + testes de 0.3 | `npm test` | n/a |
-| **0.6.1** | Tratar `CLAUDE.md` modificado: Davi decide commitar a edição existente antes de qualquer mudança nossa | F-09, EV-20 | árvore sem ` M CLAUDE.md` ou decisão registrada | `git status` | Davi |
+| **0.5.1** | `package.json` delega `npm test` a `scripts/verificar_projeto.mjs` e preserva `test:parte1` literal | F-06 / EV-19; CLAUDE.md §4 | o comando obrigatório executa primeiro; Node completo, Python, plano e rastreabilidade retornam 0 | `npm test` | n/a |
+| **0.6.1** | Verificar o tratamento da antiga modificação de `CLAUDE.md` incorporada no commit `1090956`; preservar qualquer nova edição | F-09, EV-20 | estado corrente registrado; nenhum trabalho sobrescrito | `git status --short` + baseline | Davi |
 | **0.6.2** | Diff proposto em `CLAUDE.md`: “Epecificação”→“Especificação” + regra de precedência da Parte 1 | EV-15 | frase presente; nenhuma outra linha alterada | `git diff` só nessas linhas | Davi aprova |
 | **0.6.3** | Diff proposto em `AGENTS.md`: citar `docs/SPEC_VIDEO.md` e a precedência | EV-15 | `grep -c SPEC_VIDEO AGENTS.md` ≥ 1 | grep | Davi aprova |
 | **0.6.4** | Regra R07 no verificador: `CLAUDE.md` e `AGENTS.md` linkam `SPEC_VIDEO.md` (TST-R07) | gate F0 | R07 verde | `node --test` | n/a |
 | **0.7.1** | `docs/CATALOGO_PENDENCIAS.md`: DEC-PEND-01…03 (texto da SPEC §1.7) | LIM-02 | 3 itens, `PENDENTE`, responsável Davi | `grep -c "DEC-PEND-0"` = 3 | Davi |
 | **0.7.2** | Mesmo catálogo: TAX-005/006/007 apenas como *citadas na SPEC §6, “NÃO VERIFICADO”*, sem descrição | LIM-02 | nenhuma descrição inventada | revisão por diff | Davi confirma existência/definição |
+| **0.8.1** | Classificar todas as ações em AUTOMATICA/ASSISTIDA/HUMANA/CONDICIONAL | G14 / EV-21 | nenhuma ação sem modo ou com modos conflitantes | `node scripts/verificar_plano.mjs` | n/a |
+| **0.8.2** | `scripts/verificar_plano.mjs` | REQ-AUT-001 | frontmatter, links, IDs, modos e scripts verificados | TST-AUT-01 | n/a |
+| **0.8.3** | `scripts/gerar_rastreabilidade.mjs` | REQ-AUT-003 | saída idempotente; `--check` detecta divergência | TST-AUT-02 | n/a |
+| **0.8.4** | Ampliar `scripts/verificar_rastreabilidade.mjs` para scripts/funções | REQ-AUT-003 | relações nos dois sentidos; fixtures órfãs falham | TST-AUT-03 | n/a |
+| **0.8.5** | `scripts/executar_com_evidencia.mjs` sem shell e com escrita opt-in | REQ-AUT-002/004 | captura exit/stdout/stderr/hashes; bloqueia path traversal | TST-AUT-04 | n/a |
+| **0.8.6** | `scripts/coletar_baseline.mjs` | REQ-AUT-002 | coleta estado corrente e comando obrigatório | TST-AUT-05 | n/a |
+| **0.8.7** | `scripts/reproduzir_evidencias.mjs` | REQ-AUT-002/004 | EV-01…21 listadas; sondas normalizadas | TST-AUT-06 | n/a |
+| **0.8.8** | `scripts/verificar_projeto.mjs` | CLAUDE.md §4 | comando obrigatório é o primeiro; falha agregada retorna 1 | TST-AUT-07 | n/a |
+| **0.8.9** | `scripts/validar_uat.mjs` | REQ-AUT-004 | completude verificada sem conceder aceite | TST-AUT-08 | Davi mantém autoridade |
+| **0.8.10** | `scripts/sincronizar_gherkin.mjs` | G11 | extrai 15 cenários/tags; escrita só com `--write` | TST-AUT-09 | n/a |
+| **0.8.11** | `scripts/medir_requisitos.mjs` | RNF-001/RNF-005/RES-01 | p95 nearest-rank, armazenamento e SHA-256 testados | TST-AUT-10 | n/a |
+| **0.8.12** | Integrar scripts ao plano, package e rastreabilidade bidirecional | G14 | `npm test`, verificadores e `git diff --check` verdes | suíte completa | n/a |
 
-**Gate F0:** 0.0.x–0.7.x DONE; `npm test` verde; verificador 0 violações; Davi decide DEC-REQ-01, DEC-01…06.
+**Gate F0:** 0.0.x–0.8.x DONE; `npm test` verde; verificadores com 0 violações; Davi decide DEC-REQ-01, DEC-01…06.
 
 ---
 
@@ -250,10 +295,10 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 
 | ID | Escopo | Contexto | CA | V (função / teste) | Val |
 | --- | --- | --- | --- | --- | --- |
-| **1.1.1** | `tests/test_server.py`: S01–S03 (rejeitar `/etc/passwd`, `..`, symlink) + S04 (controle: arquivo válido 100 B) | G4 / EV-04 | 4 testes | **red**: S01–S03 falham (hoje 200) | n/a |
+| **1.1.1** | `tests/test_server.py`: S01–S03 (rejeitar sentinela temporária fora da allowlist, `..`, symlink) + S04 (controle: arquivo válido 100 B) | G4 / EV-04 | 4 testes | **red**: S01–S03 falham (hoje 200) | n/a |
 | **1.1.2** | `server.py`: função pura `resolve_allowed_video_path(raw, roots, allowed_files)` com `Path.resolve(strict=True)` | RNF-SEG-001 (DEC-REQ-01) | S01–S03 passam na função | `unittest` da função | n/a |
 | **1.1.3** | Integrar em `_serve_video_range` (403/404); jobs `completed` registram `output_file` como permitido; raiz = `DEFAULT_DRIVE_DIR` | EV-04 | S04 passa via HTTP; front-end intacto | `unittest` S01–S04 | n/a |
-| **1.1.4** | Controle negativo + `reproduzir_evidencias.sh` EV-04 | §1.3(3) | EV-04 ≠ 200 | `green.log` | n/a |
+| **1.1.4** | Reexecutar EV-04 por `reproduzir_evidencias.mjs` | §1.3(3) | sentinela fora da allowlist não retorna 200/conteúdo | manifesto `after` | n/a |
 | **1.2.1** | Testes S05–S08 sobre `parse_range_header` | G4 / EV-05, 06 | 4 testes | **red** | n/a |
 | **1.2.2** | `parse_range_header(header, size)` pura (inválido→erro; fora→416; sufixo `-N`; sem header→None) | EV-05 | S05–S08 verdes | `unittest` | n/a |
 | **1.2.3** | `_serve_video_range` usa a função: 400/416 com `Content-Range: bytes */size`; elimina comprimento negativo | EV-06 | S07/S08 mantêm 206/200 corretos | teste HTTP + corpo `len == end-start+1` | n/a |
@@ -304,7 +349,7 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | **1.14.1** | Testes U38–U41 de `classificarArquivoVideo(file)` (extensão primária; MIME auxiliar; `.mp4/.mov/.webm` ok; `.avi` conforme DEC-06; `.txt` rejeita) | G12 / EV-18 | 4 testes | **red** | n/a |
 | **1.14.2** | Implementar `classificarArquivoVideo` | Parte 1 §1 | U38–U41 verdes | `node --test` | n/a |
 | **1.14.3** | `app.js`: aplicar no input **e** no drop; resultado por arquivo (RF-053); `accept` e texto da UI listam `.mp4/.mov/.webm` | EV-18 | arquivo inválido não vira fonte | manual (arrastar `.txt`) | Davi |
-| **1.15.1** | Rodar `reproduzir_evidencias.sh` → “EV depois” | gate F1 | nenhuma EV reproduz o defeito | diff antes/depois | n/a |
+| **1.15.1** | Rodar `reproduzir_evidencias.mjs --all --stage after` | gate F1 | nenhuma EV reproduz o defeito; fatos normalizados em JSON | diff antes/depois | n/a |
 | **1.15.2** | `docs/EVIDENCIAS/parte1-hardening.md`: por GAP, EV antes→depois, TST, commit | auditoria | G1–G12 com status | verificador | n/a |
 | **1.15.3** | `npm test` + verificador (0 violações) | gate F1 | exit 0 | comando | n/a |
 | **1.15.4** | Revisão do relatório | gate F1 | assinatura | — | Davi |
@@ -408,18 +453,19 @@ Cada ação abaixo se decompõe sempre em quatro tarefas atômicas, na ordem: **
 
 ## 10. Verificação do próprio plano (antes de executar)
 
-1. **Completude da ida:** todo GAP (G1–G13) aparece em §4 com ≥1 ACT; todo EV (01–20) aparece em ≥1 GAP/ACT. *(Conferência por script descartável agora; automática em ACT-0.3.)*
+1. **Completude da ida:** todo GAP (G1–G14) aparece em §4 com ≥1 ACT; todo EV (01–21) aparece em ≥1 GAP/ACT; toda ação automática possui script. Verificação por `verificar_plano.mjs` e `verificar_rastreabilidade.mjs`.
 2. **Completude da volta:** todo ACT das §6–§9 aparece em §5 com origem.
 3. **Gate de precedência:** nenhuma ação das Fases 3–6 inicia sem F2; nenhuma ação toca `DATA_CONTRACTS.md` sem aprovação; nenhuma dependência nova sem DEC-04/3.6.1.
 4. **Sem inventar regra esportiva:** nenhuma ação define taxonomia; PENDENTES só catalogadas (ACT-0.7).
-5. **Validação contra o repositório (v1.1.0):** linhas citadas conferidas; 10 `innerHTML`; 15 cenários; `node --test "tests/*.test.mjs"` 4/4; `python3 -m unittest discover -s tests -p "test_*.py"` 4/4; divergências F-01…F-15 corrigidas (ACT-0.0).
+5. **Validação contra o repositório (v1.2.0):** 15 cenários; comando obrigatório da Parte 1 com exit 0; descoberta Node/Python com exit 0; plano, visão gerada e rastreabilidade conformes; nenhuma interpretação depende da contagem textual do runner.
 
 ## 11. Arquivos críticos
 
 Existentes: `src/js/utils.js` (validação, identidade, escape, import), `src/js/app.js` (estado, render, import/export, atalhos), `src/js/storage.js` (DB v2), `src/index.html` (CDN), `server.py` (`_serve_video_range:363`, `_read_json:283`, `do_POST:303`), `tests/parte1.test.mjs`, `tests/test_server.py`, `package.json`, `CLAUDE.md`, `AGENTS.md`.
-Novos: `src/js/render.js`, `src/tailwind.css`, `scripts/{verificar_rastreabilidade.mjs,reproduzir_evidencias.sh}`, `tests/{rastreabilidade,storage,offline}.test.mjs`, `tests/helpers/fake-idb.mjs`, `docs/{RASTREABILIDADE,CATALOGO_PENDENCIAS,UAT_PARTE1}.md`, `docs/EVIDENCIAS/{REGISTRO.md,ACT-*/}`.
+Novos imediatos: `scripts/*.mjs`, `scripts/lib/core.mjs`, `tests/scripts.test.mjs`, `docs/RASTREABILIDADE.json`, visão gerada `docs/RASTREABILIDADE.md` e evidências em `docs/EVIDENCIAS/`. Novos posteriores: `src/js/render.js`, `src/tailwind.css`, `tests/{rastreabilidade,storage,offline}.test.mjs`, `tests/helpers/fake-idb.mjs`, `docs/{CATALOGO_PENDENCIAS,UAT_PARTE1}.md`.
 
 ## 12. Histórico de versões
 
+- **1.2.0 (2026-12-22):** operacionalização por scripts; classificação de todas as ações; REQ-AUT-001…004, G14 e EV-21; rastreabilidade JSON canônica e Markdown gerado; baseline sem HEAD fixo; sonda segura para EV-04; perfis de evidência por natureza da ação.
 - **1.1.0 (2026-12-22):** conformação ao repositório (F-01…F-15: frontmatter, links, referências à SPEC, contagem de cenários, comando de teste, formato JSON do verificador, baseline com árvore suja); inclusão de G12/G13, EV-18…20, DEC-06; decomposição atômica das Fases 0–6.
 - **1.0.0 (2026-12-22):** versão inicial.

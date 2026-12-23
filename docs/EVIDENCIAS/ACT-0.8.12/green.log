@@ -1,0 +1,24 @@
+✔ Extrai ID do YouTube para links watch, youtu.be, live e shorts (13.590884ms)
+✔ Converte HH:MM:SS para segundos e formata de volta corretamente (2.231237ms)
+✔ Valida intervalo de jogo garantindo tempo final maior que inicial (0.545943ms)
+✔ Monta fila multi-jogos a partir de um único link do YouTube (2.013168ms)
+✔ core gera JSON e hashes determinísticos e bloqueia path traversal (24.043684ms)
+✔ extrai tarefas explícitas e expande ações futuras a/b/c/d (127.702344ms)
+✔ verificador do plano classifica todas as ações reais sem lacunas (184.482702ms)
+✔ gerador de rastreabilidade é determinístico e detecta divergência (43.147334ms)
+✔ verificador de rastreabilidade aceita o grafo real e rejeita ação órfã (145.774182ms)
+✔ executor registra falha esperada e hashes sem usar shell (17.211086ms)
+✔ baseline coleta todos os comandos e usa saída real, não HEAD fixo (3.664182ms)
+✔ registro de evidências contém EV-01 a EV-21 e sonda cenários da SPEC (5.275242ms)
+✔ verificação integrada sempre invoca primeiro o comando obrigatório (4.141285ms)
+✔ validador UAT não confunde completude estrutural com autoridade (1.490676ms)
+✔ sincronização Gherkin extrai exatamente os cenários normativos e é idempotente (14.138598ms)
+✔ métricas usam percentil nearest-rank, limites e hashes explícitos (1.059281ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1513.387472
