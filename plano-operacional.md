@@ -3,10 +3,10 @@ id_documento: "PLAN-001"
 titulo: "Planejamento operacional v2 — Sistema de Análise Audiovisual (CEPRAEA)"
 tipo: "Plano operacional"
 versao: "1.2.1"
-estado: "EM_REVISAO"
+estado: "APROVADO"
 responsavel: "Davi Sermenho"
 criado_em: "2026-12-22"
-atualizado_em: "2026-12-23T14:44:51-03:00"
+atualizado_em: "2026-12-22T15:30:00-03:00"
 escopo: "Fases 0–6: rastreabilidade, endurecimento e UAT da Parte 1; sistema futuro condicionado ao gate F2."
 objetivo: "Executar, verificar e validar o sistema de análise de vídeo com cada ação rastreável: norma → evidência → teste → commit."
 descricao: "Decompõe SPEC_VIDEO em tarefas atômicas com escopo, contexto, critérios de aceitação, verificação e validação, sem alterar contratos nem antecipar as Partes 2 e 3."
@@ -46,7 +46,7 @@ relacoes:
 
 ## 0. Contexto e regras de precedência
 
-- [docs/SPEC_VIDEO.md](/docs/SPEC_VIDEO.md) (SPEC-ANMS-001 v1.1.0, EM_REVISAO) descreve o sistema futuro.
+- [docs/SPEC_VIDEO.md](/docs/SPEC_VIDEO.md) (SPEC-ANMS-001 v1.1.0) descreve o sistema futuro.
 - [SPEC_PARTE1_INGESTAO.md](/docs/SPEC_PARTE1_INGESTAO.md) + [DATA_CONTRACTS.md](/docs/DATA_CONTRACTS.md) governam a Parte 1 já implementada e prevalecem até migração aprovada.
 - [CLAUDE.md](/CLAUDE.md) exige:
   - (a) não iniciar Partes 2/3 antes de Davi validar a Parte 1 ([§3](/CLAUDE.md));
@@ -60,9 +60,9 @@ Estrutura: **Fase 0** (rastreabilidade, automação, baseline e governança) →
 ### 1.1 Cadeia de rastreabilidade (cada elo tem ID e é verificável por máquina)
 
 ```text
-Fonte normativa (REQ/RES/OBJ/Parte1§)  ─┐
+Fonte normativa (REQ/RES/OBJ/Parte1§)    ─┐
 Evidência observada (EV-nn, reproduzível) ├─► GAP-Gn ─► ACT-f.n ─► TST-xnn ─► função sob teste (arquivo:linha) ─► artefato de evidência ─► commit
-Decisão de Davi (DEC-nn)                ─┘                                         ▲ registrado em docs/EVIDENCIAS/REGISTRO.md
+Decisão de Davi (DEC-nn)                 ─┘   ▲ registrado em docs/EVIDENCIAS/REGISTRO.md
 ```
 
 - **Ida (por quê → o quê):** REQ/EV/DEC → GAP → ACT → TST → função → evidência (matriz §4).
