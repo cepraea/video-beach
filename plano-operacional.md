@@ -2,11 +2,11 @@
 id_documento: "PLAN-001"
 titulo: "Planejamento operacional v2 — Sistema de Análise Audiovisual (CEPRAEA)"
 tipo: "Plano operacional"
-versao: "1.2.0"
+versao: "1.2.1"
 estado: "EM_REVISAO"
 responsavel: "Davi Sermenho"
 criado_em: "2026-12-22"
-atualizado_em: "2026-12-22T15:30:00-03:00"
+atualizado_em: "2026-12-23T14:44:51-03:00"
 escopo: "Fases 0–6: rastreabilidade, endurecimento e UAT da Parte 1; sistema futuro condicionado ao gate F2."
 objetivo: "Executar, verificar e validar o sistema de análise de vídeo com cada ação rastreável: norma → evidência → teste → commit."
 descricao: "Decompõe SPEC_VIDEO em tarefas atômicas com escopo, contexto, critérios de aceitação, verificação e validação, sem alterar contratos nem antecipar as Partes 2 e 3."
@@ -39,7 +39,7 @@ relacoes:
     - "docs/RASTREABILIDADE.json, docs/RASTREABILIDADE.md, docs/CATALOGO_PENDENCIAS.md, docs/UAT_PARTE1.md"
     - "docs/EVIDENCIAS/ — REGISTRO.md, ADRs e logs red/green por ação"
     - "scripts/ — verificadores do plano/projeto/rastreabilidade, execução com evidência, baseline, sondas, UAT, Gherkin e métricas"
-    - "src/js/render.js, src/tailwind.css, tests/{rastreabilidade,storage,offline}.test.mjs, tests/helpers/fake-idb.mjs"
+    - "src/js/render.js, src/tailwind.css, tests/{storage,offline}.test.mjs, tests/helpers/fake-idb.mjs (a cobertura do verificador de rastreabilidade já está em tests/scripts.test.mjs)"
 ---
 
 # [PLAN-001] Planejamento operacional v2 — Sistema de Análise Audiovisual (CEPRAEA)
@@ -85,7 +85,7 @@ Decisão de Davi (DEC-nn)                ─┘                                 
 ### 1.3 Regras de interpretação de testes (valem para todo TST)
 
 1. **Sensibilidade (red antes de green):** o teste é executado *antes* da correção e DEVE falhar pelo motivo descrito (log em `docs/EVIDENCIAS/<ACT>/red.log`). Se passar antes da correção, o teste é inválido (não detecta o defeito) e a ação não avança.
-2. **Suficiência (green):** após a correção, o mesmo teste passa (`green.log`) e a suíte completa continua 100%.
+2. **Suficiência (green):** após a correção, o mesmo teste passa (`green.log` + `green.json`) e a suíte completa continua 100%.
 3. **Controle de sensibilidade:** o `red.log` registra revisão, comando, código de saída e hashes. Não se reverte código na árvore de trabalho; a falha anterior vinculada ao hash é a evidência de que o teste detectava o defeito.
 4. **Leitura do resultado:** FALHA = comportamento atual diverge do oráculo (cita-se a asserção); PASSA = oráculo satisfeito *naquele conjunto de entradas*; não prova ausência de outros defeitos — por isso cada TST lista os casos-limite.
 
@@ -162,7 +162,7 @@ Cada EV pode ser reproduzido na raiz do repositório.
 | G7 | Download yt-dlp/Drive fora da SPEC da Parte 1; sem proveniência | 13 | CLAUDE.md §3; RF-059 (futuro) exige URL, intervalo, ferramenta, data |
 | G8 | Import sem validação; schema de backup não documentado | 12 | Parte 1 §4 (backup); DATA_CONTRACTS |
 | G9 | Intervalo salvável sem mídia real | 14 | OBJ-01 (marcação rastreável à fonte) |
-| G10 | Governança incompleta (AGENTS.md sem SPEC_VIDEO; `CLAUDE.md` modificado e não commitado); testes só em `utils.js`/fila | 01, 15, 20 | SPEC_VIDEO §4.2 (matriz) e §5.2 (análise de impacto) |
+| G10 | Governança incompleta (AGENTS.md sem SPEC_VIDEO; `CLAUDE.md` com edição pendente de commit na coleta original, incorporada em `1090956`); testes só em `utils.js`/fila | 01, 15, 20 | SPEC_VIDEO §4.2 (matriz) e §5.2 (análise de impacto) |
 | G11 | Cenários Gherkin não materializados | 16 | SPEC §4.1 (15 cenários) |
 | G12 | Arquivo local sem filtro de formato (input `video/*`; drop sem filtro) | 18 | Parte 1 §1 (`.mp4/.mov/.webm`); SPEC_VIDEO §1.5.1 (AVI condicionado) |
 | G13 | Este plano continha referências e comandos incorretos (F-01…F-15) | 19, 20 | Conformidade do plano com o repositório |
@@ -259,10 +259,10 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | **0.2.4** | Transcrever `acoes` + origens (volta) | §5 | cada ACT com ≥1 origem | verificador | n/a |
 | **0.2.5** | Transcrever `testes` (ida): `funcao_alvo`, `arquivo`, `comando`, `oraculo` | §4 | todo TST com função-alvo | verificador (R03) | n/a |
 | **0.2.6** | Transcrever `requisitos` normativos (SPEC §4.2: 15 linhas; RES/OBJ/LIM; Parte 1 §1–§4) com fase-alvo | SPEC §4.2 | 15 linhas da matriz presentes | contagem = 15 | Davi aprova DEC-REQ-01 e DEC-01…06 |
-| **0.3.1** | `tests/rastreabilidade.test.mjs` + fixtures: R01–R06 (função ainda inexistente) | EV-17, EV-19 | 6 testes presentes | **red**: falha por import inexistente | n/a |
+| **0.3.1** | `tests/scripts.test.mjs` (caso TST-AUT-03) + `tests/fixtures/`: casos R01–R06 do verificador | EV-17, EV-19 | 6 testes presentes | **red**: falha por import inexistente | n/a |
 | **0.3.2** | `scripts/verificar_rastreabilidade.mjs`: leitura do JSON canônico + regras R01 (ACT automática sem script), R02 (GAP sem ACT), R03 (função sem teste/evidência) | §1.1 | R01–R03 verdes | `node --test` R01–R03 | n/a |
-| **0.3.3** | Regras R04 (DONE sem commit no `git log`), R05 (DONE sem `red.log`/`green.log`), R06 (controle positivo) | §1.4 | R04–R06 verdes | `node --test` 6/6 | n/a |
-| **0.3.4** | CLI: exit ≠ 0 com violações + execução sobre `docs/RASTREABILIDADE.md` real | gate F0 | 0 violações | `node scripts/verificar_rastreabilidade.mjs; echo $?` = 0 | n/a |
+| **0.3.3** | Regras R04 (DONE sem commit no `git log`), R05 (DONE sem `red.log`/`green.log`), R06 (controle positivo) | §1.4 | R04–R06 verdes | `node --test tests/scripts.test.mjs` | n/a |
+| **0.3.4** | CLI: exit ≠ 0 com violações + execução sobre `docs/RASTREABILIDADE.json` real (fonte canônica; o `.md` é só visão gerada) | gate F0 | 0 violações | `node scripts/verificar_rastreabilidade.mjs; echo $?` = 0 | n/a |
 | **0.4.1** | `docs/EVIDENCIAS/REGISTRO.md`: modelo de entrada | “o que/como/por quê” | modelo com 8 campos | leitura | n/a |
 | **0.4.2** | Convenção de commit `ACT-x.y.n \| GAP-Gx \| TST-xnn — resumo` + rodapé de atribuição; entrada-exemplo de 0.1.x | R04 | `git log --grep "ACT-0.1"` retorna ≥1 commit | comando | n/a |
 | **0.5.1** | `package.json` delega `npm test` a `scripts/verificar_projeto.mjs` e preserva `test:parte1` literal | F-06 / EV-19; CLAUDE.md §4 | o comando obrigatório executa primeiro; Node completo, Python, plano e rastreabilidade retornam 0 | `npm test` | n/a |
@@ -289,7 +289,7 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 
 ---
 
-## 7. FASE 1 — Endurecer a Parte 1 (cada defeito: red → green → controle negativo → reexecutar EV)
+## 7. FASE 1 — Endurecer a Parte 1 (cada defeito: red → green → reexecutar EV; evidência por `executar_com_evidencia.mjs`)
 
 > Vale §1.3 e §1.4 para toda tarefa. Execução: `npm test`. “**red**” = o teste falha antes pelo motivo descrito.
 
@@ -302,7 +302,7 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | **1.2.1** | Testes S05–S08 sobre `parse_range_header` | G4 / EV-05, 06 | 4 testes | **red** | n/a |
 | **1.2.2** | `parse_range_header(header, size)` pura (inválido→erro; fora→416; sufixo `-N`; sem header→None) | EV-05 | S05–S08 verdes | `unittest` | n/a |
 | **1.2.3** | `_serve_video_range` usa a função: 400/416 com `Content-Range: bytes */size`; elimina comprimento negativo | EV-06 | S07/S08 mantêm 206/200 corretos | teste HTTP + corpo `len == end-start+1` | n/a |
-| **1.2.4** | Reexecutar EV-05/06 | EV-05, 06 | resposta HTTP em vez de conexão encerrada | `green.log` | Davi no UAT (seek em vídeo grande) |
+| **1.2.4** | Reexecutar EV-05/06 | EV-05, 06 | resposta HTTP em vez de conexão encerrada | `green.log` + `green.json` (manifesto com exit code e hashes) | Davi no UAT (seek em vídeo grande) |
 | **1.3.1** | Testes S09 (`{nao-json`→400), S10 (`[1,2]`→400), controle (válido→201) | EV-07 | 3 testes | **red** | n/a |
 | **1.3.2** | `_read_json` com erro de domínio; `do_POST` responde 400 `{"error":…}` | EV-07 | S09–S10 verdes; controle verde | `unittest` + EV-07 | n/a |
 | **1.4.1** | Testes U01–U02 de `escapeHtml` | G5 / EV-10 | 2 testes | **red** (função inexistente) | n/a |
@@ -397,7 +397,7 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 
 ## 9. FASES 3–6 — Sistema futuro (somente após o gate F2)
 
-> Dependem da stack (ADR-002 ainda `PROPOSTO — NÃO COMPROVADO`). A “função sob teste” é o passo Gherkin→regra de domínio; o nome do arquivo/função é vinculado em `RASTREABILIDADE.md` na tarefa 3.5.2.
+> Dependem da stack (ADR-002 ainda `PROPOSTO — NÃO COMPROVADO`). A “função sob teste” é o passo Gherkin→regra de domínio; o nome do arquivo/função é vinculado em `RASTREABILIDADE.json` na tarefa 3.5.2.
 
 ### Fase 3 — Decisões e preparação
 
@@ -412,7 +412,7 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | **3.3.5** | Relatório comparativo (custo, risco, p95) | ADR-002 | recomendação fundamentada | leitura | Davi |
 | **3.4.1** | Avaliação de licença do binding Qt (só se Qt sobreviver) | DEC-PEND-01 | documento | leitura | Davi |
 | **3.5.1** | ADR-002 → ACEITO/REJEITADO com os 6 itens de §3.1 | SPEC §3.1 | cada item com evidência | verificador | Davi |
-| **3.5.2** | Vincular funções-alvo reais às fichas das Fases 4–6 em `RASTREABILIDADE.md` | rastreabilidade | 0 TST sem função | verificador | n/a |
+| **3.5.2** | Vincular funções-alvo reais às fichas das Fases 4–6 em `RASTREABILIDADE.json` (regenerar o `.md` com `gerar_rastreabilidade.mjs --write`) | rastreabilidade | 0 TST sem função | verificador | n/a |
 | **3.6.1** | Escolher runner Gherkin (dependência) | CLAUDE.md §1 | decisão registrada | REGISTRO | Davi |
 | **3.6.2** | Transcrever os **15** cenários da SPEC §4.1 em `features/*.feature` | G11 / EV-16 | 15 `Cenário:` | `grep -c` = 15 | n/a |
 | **3.6.3** | Tags `@REQ-…`/`@RNF-…` idênticas às da SPEC | SPEC §4.1 | tags conferidas | diff | n/a |
@@ -462,9 +462,11 @@ Cada ação abaixo se decompõe sempre em quatro tarefas atômicas, na ordem: **
 ## 11. Arquivos críticos
 
 Existentes: `src/js/utils.js` (validação, identidade, escape, import), `src/js/app.js` (estado, render, import/export, atalhos), `src/js/storage.js` (DB v2), `src/index.html` (CDN), `server.py` (`_serve_video_range:363`, `_read_json:283`, `do_POST:303`), `tests/parte1.test.mjs`, `tests/test_server.py`, `package.json`, `CLAUDE.md`, `AGENTS.md`.
-Novos imediatos: `scripts/*.mjs`, `scripts/lib/core.mjs`, `tests/scripts.test.mjs`, `docs/RASTREABILIDADE.json`, visão gerada `docs/RASTREABILIDADE.md` e evidências em `docs/EVIDENCIAS/`. Novos posteriores: `src/js/render.js`, `src/tailwind.css`, `tests/{rastreabilidade,storage,offline}.test.mjs`, `tests/helpers/fake-idb.mjs`, `docs/{CATALOGO_PENDENCIAS,UAT_PARTE1}.md`.
+Novos imediatos: `scripts/*.mjs`, `scripts/lib/core.mjs`, `tests/scripts.test.mjs`, `docs/RASTREABILIDADE.json`, visão gerada `docs/RASTREABILIDADE.md` e evidências em `docs/EVIDENCIAS/`. Novos posteriores: `src/js/render.js`, `src/tailwind.css`, `tests/{storage,offline}.test.mjs`, `tests/helpers/fake-idb.mjs`, `docs/{CATALOGO_PENDENCIAS,UAT_PARTE1}.md`.
 
 ## 12. Histórico de versões
+
+- **1.2.1 (2026-12-23):** correção de coerência textual: G10 reflete o commit `1090956`; ACT-0.3.4, 3.5.2 e §9 apontam para `RASTREABILIDADE.json` (canônico); cabeçalho da Fase 1 e 1.2.4 alinhados ao §1.3 (`green.log` + `green.json`, sem “controle negativo”); testes do verificador em `tests/scripts.test.mjs` (removida a referência a `tests/rastreabilidade.test.mjs`, inexistente).
 
 - **1.2.0 (2026-12-22):** operacionalização por scripts; classificação de todas as ações; REQ-AUT-001…004, G14 e EV-21; rastreabilidade JSON canônica e Markdown gerado; baseline sem HEAD fixo; sonda segura para EV-04; perfis de evidência por natureza da ação.
 - **1.1.0 (2026-12-22):** conformação ao repositório (F-01…F-15: frontmatter, links, referências à SPEC, contagem de cenários, comando de teste, formato JSON do verificador, baseline com árvore suja); inclusão de G12/G13, EV-18…20, DEC-06; decomposição atômica das Fases 0–6.
