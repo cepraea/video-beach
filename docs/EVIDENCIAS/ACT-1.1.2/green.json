@@ -1,0 +1,19 @@
+{
+  "act": "ACT-1.1.2",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "tests.test_server.TestVideoAllowlist"
+  ],
+  "duration_ms": 2439,
+  "exit_code": 0,
+  "expected": "success",
+  "matched": true,
+  "observed": "success",
+  "revision": "53e9cc25af9c0231b6a0b00bdab6804b0832143c",
+  "schema_version": "1.0.0",
+  "stage": "green",
+  "stderr_sha256": "c78d6b4d167f9ecbe2f5277b98ef89c7a7dd2d07112de630814391ffcdc87bd3",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

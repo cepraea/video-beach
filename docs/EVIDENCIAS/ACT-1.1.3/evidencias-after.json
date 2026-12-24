@@ -1,0 +1,13 @@
+{
+  "act": "ACT-1.1.3",
+  "results": {
+    "EV-04": {
+      "ev": "EV-04",
+      "exit_code": 0,
+      "sentinel_exposed": false,
+      "status": 404
+    }
+  },
+  "schema_version": "1.0.0",
+  "stage": "after"
+}

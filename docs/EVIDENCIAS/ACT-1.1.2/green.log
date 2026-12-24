@@ -1,0 +1,12 @@
+127.0.0.1 - - [24/Dec/2026 01:10:05] code 404, message Arquivo de vídeo não encontrado ou não autorizado.
+127.0.0.1 - - [24/Dec/2026 01:10:05] "GET /api/video?path=/tmp/claude-1000/tmp13qvnfgj/fora-da-allowlist.txt HTTP/1.1" 404 -
+.127.0.0.1 - - [24/Dec/2026 01:10:05] code 404, message Arquivo de vídeo não encontrado ou não autorizado.
+127.0.0.1 - - [24/Dec/2026 01:10:05] "GET /api/video?path=/tmp/claude-1000/tmplxjfsn9l/permitido/../fora-da-allowlist.txt HTTP/1.1" 404 -
+.127.0.0.1 - - [24/Dec/2026 01:10:06] code 404, message Arquivo de vídeo não encontrado ou não autorizado.
+127.0.0.1 - - [24/Dec/2026 01:10:06] "GET /api/video?path=/tmp/claude-1000/tmpg83z5hh9/permitido/atalho.mp4 HTTP/1.1" 404 -
+.127.0.0.1 - - [24/Dec/2026 01:10:06] "GET /api/video?path=/tmp/claude-1000/tmpxxc1jdv6/permitido/jogo.mp4 HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 4 tests in 2.033s
+
+OK

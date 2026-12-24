@@ -120,6 +120,39 @@ def build_ytdlp_command(
     return cmd
 
 
+def resolve_allowed_video_path(
+    raw: str, roots: list[str], allowed_files: list[str]
+) -> Path | None:
+    """Resolve `raw` e devolve o caminho real somente se autorizado (RNF-SEG-001).
+
+    Autorizado = arquivo registrado explicitamente (`allowed_files`) ou localizado
+    sob uma raiz permitida (`roots`). A resolução segue `..` e symlinks, e o
+    destino final é o que é comparado. Retorna None se negado ou inexistente.
+    """
+    if not raw:
+        return None
+    try:
+        real = Path(raw).resolve(strict=True)
+    except (OSError, RuntimeError, ValueError):
+        return None
+    if not real.is_file():
+        return None
+    for allowed in allowed_files:
+        try:
+            if Path(allowed).resolve(strict=True) == real:
+                return real
+        except (OSError, RuntimeError, ValueError):
+            continue
+    for root in roots:
+        try:
+            real_root = Path(root).resolve(strict=True)
+        except (OSError, RuntimeError, ValueError):
+            continue
+        if real.is_relative_to(real_root):
+            return real
+    return None
+
+
 class DownloadQueueManager:
     """Gerencia fila sequencial de downloads garantindo execução de todos os itens."""
 
@@ -361,9 +394,14 @@ class CepraeaHandler(http.server.SimpleHTTPRequestHandler):
         self._send_json({"error": "Rota não encontrada."}, status=404)
 
     def _serve_video_range(self, raw_path: str) -> None:
-        p = Path(raw_path)
-        if not raw_path or not p.exists() or not p.is_file():
-            self.send_error(404, "Arquivo de vídeo não encontrado.")
+        allowed_files = [
+            j["output_file"]
+            for j in QUEUE.list_jobs()
+            if j.get("status") == "completed" and j.get("output_file")
+        ]
+        p = resolve_allowed_video_path(raw_path, [DEFAULT_DRIVE_DIR], allowed_files)
+        if p is None:
+            self.send_error(404, "Arquivo de vídeo não encontrado ou não autorizado.")
             return
         file_size = p.stat().st_size
         ctype = mimetypes.guess_type(str(p))[0] or "video/mp4"
