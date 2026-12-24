@@ -1,0 +1,37 @@
+test_s01_rejects_file_outside_allowlist (tests.test_server.TestVideoAllowlist.test_s01_rejects_file_outside_allowlist) ... 127.0.0.1 - - [24/Dec/2026 01:09:30] "GET /api/video?path=/tmp/claude-1000/tmptr2h712a/fora-da-allowlist.txt HTTP/1.1" 200 -
+FAIL
+test_s02_rejects_parent_traversal (tests.test_server.TestVideoAllowlist.test_s02_rejects_parent_traversal) ... 127.0.0.1 - - [24/Dec/2026 01:09:30] "GET /api/video?path=/tmp/claude-1000/tmp6ard11fw/permitido/../fora-da-allowlist.txt HTTP/1.1" 200 -
+FAIL
+test_s03_rejects_symlink_escaping_root (tests.test_server.TestVideoAllowlist.test_s03_rejects_symlink_escaping_root) ... 127.0.0.1 - - [24/Dec/2026 01:09:31] "GET /api/video?path=/tmp/claude-1000/tmpgkef392k/permitido/atalho.mp4 HTTP/1.1" 200 -
+FAIL
+test_s04_control_serves_allowed_file (tests.test_server.TestVideoAllowlist.test_s04_control_serves_allowed_file) ... 127.0.0.1 - - [24/Dec/2026 01:09:31] "GET /api/video?path=/tmp/claude-1000/tmphz2kohab/permitido/jogo.mp4 HTTP/1.1" 200 -
+ok
+
+======================================================================
+FAIL: test_s01_rejects_file_outside_allowlist (tests.test_server.TestVideoAllowlist.test_s01_rejects_file_outside_allowlist)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/davis/video-beach/tests/test_server.py", line 137, in test_s01_rejects_file_outside_allowlist
+    self.assertIn(status, (403, 404))
+AssertionError: 200 not found in (403, 404)
+
+======================================================================
+FAIL: test_s02_rejects_parent_traversal (tests.test_server.TestVideoAllowlist.test_s02_rejects_parent_traversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/davis/video-beach/tests/test_server.py", line 143, in test_s02_rejects_parent_traversal
+    self.assertIn(status, (403, 404))
+AssertionError: 200 not found in (403, 404)
+
+======================================================================
+FAIL: test_s03_rejects_symlink_escaping_root (tests.test_server.TestVideoAllowlist.test_s03_rejects_symlink_escaping_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/davis/video-beach/tests/test_server.py", line 153, in test_s03_rejects_symlink_escaping_root
+    self.assertIn(status, (403, 404))
+AssertionError: 200 not found in (403, 404)
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.168s
+
+FAILED (failures=3)

@@ -1,10 +1,20 @@
+import http.client
 import tempfile
+import threading
 import time
 import unittest
+import urllib.parse
 from pathlib import Path
 
 from unittest.mock import patch
-from server import DownloadQueueManager, build_ytdlp_command, normalize_drive_path, sanitize_filename
+from server import (
+    CepraeaHandler,
+    DownloadQueueManager,
+    ThreadingTCPServer,
+    build_ytdlp_command,
+    normalize_drive_path,
+    sanitize_filename,
+)
 
 
 class TestServerQueue(unittest.TestCase):
@@ -83,6 +93,71 @@ class TestServerQueue(unittest.TestCase):
                 normalize_drive_path(r'G:\Meu Drive\CEPRAEA\Videos'),
                 '/mnt/g/Meu Drive/CEPRAEA/Videos',
             )
+
+class TestVideoAllowlist(unittest.TestCase):
+    """S01–S04 (ACT-1.1.1, GAP-G4, EV-04): /api/video só serve arquivo autorizado.
+
+    Raiz permitida = server.DEFAULT_DRIVE_DIR (lida a cada requisição).
+    Cada teste usa diretórios temporários; nenhum arquivo do sistema é lido.
+    """
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        base = Path(self._tmp.name)
+        self.root = base / 'permitido'
+        self.root.mkdir()
+        self.outside = base / 'fora-da-allowlist.txt'
+        self.outside.write_text('CEPRAEA_SENTINEL', encoding='utf-8')
+        self.valid = self.root / 'jogo.mp4'
+        self.valid.write_bytes(b'x' * 100)
+        patcher = patch('server.DEFAULT_DRIVE_DIR', str(self.root))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.httpd = ThreadingTCPServer(('127.0.0.1', 0), CepraeaHandler)
+        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
+        self.thread.start()
+        self.addCleanup(self._shutdown)
+
+    def _shutdown(self):
+        self.httpd.shutdown()
+        self.httpd.server_close()
+        self._tmp.cleanup()
+
+    def _get(self, path):
+        conn = http.client.HTTPConnection('127.0.0.1', self.httpd.server_address[1], timeout=3)
+        try:
+            conn.request('GET', '/api/video?path=' + urllib.parse.quote(str(path)))
+            resp = conn.getresponse()
+            return resp.status, resp.read()
+        finally:
+            conn.close()
+
+    def test_s01_rejects_file_outside_allowlist(self):
+        status, body = self._get(self.outside)
+        self.assertIn(status, (403, 404))
+        self.assertNotIn(b'CEPRAEA_SENTINEL', body)
+
+    def test_s02_rejects_parent_traversal(self):
+        traversal = str(self.root) + '/../' + self.outside.name
+        status, body = self._get(traversal)
+        self.assertIn(status, (403, 404))
+        self.assertNotIn(b'CEPRAEA_SENTINEL', body)
+
+    def test_s03_rejects_symlink_escaping_root(self):
+        link = self.root / 'atalho.mp4'
+        try:
+            link.symlink_to(self.outside)
+        except OSError as exc:
+            self.skipTest(f'symlink indisponível: {exc}')
+        status, body = self._get(link)
+        self.assertIn(status, (403, 404))
+        self.assertNotIn(b'CEPRAEA_SENTINEL', body)
+
+    def test_s04_control_serves_allowed_file(self):
+        status, body = self._get(self.valid)
+        self.assertEqual(status, 200)
+        self.assertEqual(len(body), 100)
+
 
 if __name__ == '__main__':
     unittest.main()
