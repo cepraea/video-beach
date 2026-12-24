@@ -1,0 +1,18 @@
+{
+  "act": "ACT-0.9.1",
+  "command": [
+    "node",
+    "--test",
+    "tests/scripts.test.mjs"
+  ],
+  "duration_ms": 875,
+  "exit_code": 1,
+  "expected": "failure",
+  "matched": true,
+  "observed": "failure",
+  "revision": "355e93221acc99a8a0983d48fc40b6aa26de6312",
+  "schema_version": "1.0.0",
+  "stage": "red",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "95dd7105b52d62d369db51cce763e5b5d415983e3395d81d83c3f9632537dd5f"
+}

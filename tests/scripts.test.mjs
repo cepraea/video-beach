@@ -156,3 +156,30 @@ test('métricas usam percentil nearest-rank, limites e hashes explícitos', () =
   assert.equal(measureIntegrity(Buffer.from('a'), Buffer.from('a')).ok, true);
   assert.equal(measureIntegrity(Buffer.from('a'), Buffer.from('b')).ok, false);
 });
+
+test('execução registrada: exige ação existente, commit resolvível e evidência existente (R04/R05)', async () => {
+  const temporary = await mkdtemp(path.join(os.tmpdir(), 'cepraea-exec-'));
+  const base = JSON.parse(await readFile(new URL('../docs/RASTREABILIDADE.json', import.meta.url), 'utf8'));
+  const head = (await import('node:child_process')).execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const run = async (execucao) => {
+    const tracePath = path.join(temporary, `t-${Math.random()}.json`);
+    await writeFile(tracePath, JSON.stringify({ ...base, execucao }));
+    return verifyTraceability({ tracePath });
+  };
+  const ok = { acao: '0.1.1', estado: 'CONCLUIDA', commit: head, evidencias: ['docs/EVIDENCIAS/ACT-0.1/baseline.json'] };
+  assert.equal((await run([ok])).ok, true);
+  assert.ok((await run([{ ...ok, acao: '9.9.9' }])).violations.some((v) => v.includes('ação desconhecida')));
+  assert.ok((await run([{ ...ok, commit: '0'.repeat(40) }])).violations.some((v) => v.includes('commit inexistente')));
+  assert.ok((await run([{ ...ok, evidencias: ['docs/EVIDENCIAS/nao-existe.json'] }])).violations.some((v) => v.includes('evidência inexistente')));
+  assert.ok((await run([{ ...ok, evidencias: [] }])).violations.some((v) => v.includes('sem evidência')));
+});
+
+test('geração Markdown inclui a seção de execução', () => {
+  const md = renderTraceability({
+    schema_version: '1', documento: 'P', requisitos_automacao: [], gaps: [], scripts: [], scripts_condicionais: [],
+    politica_modos: { modo_padrao: 'ASSISTIDA' },
+    execucao: [{ acao: '0.1.1', estado: 'CONCLUIDA', commit: 'abc1234', evidencias: ['x.json'] }]
+  });
+  assert.match(md, /Execução registrada/);
+  assert.match(md, /0\.1\.1/);
+});

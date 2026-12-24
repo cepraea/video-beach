@@ -31,6 +31,8 @@ export function renderTraceability(trace) {
     if (key === 'modo_padrao') continue;
     lines.push(`- **${key.toUpperCase()}**: ${values.map((value) => `\`${value}\``).join(', ')}`);
   }
+  lines.push('', '## Execução registrada', '', '| Ação | Estado | Commit | Evidências |', '| --- | --- | --- | --- |');
+  for (const item of trace.execucao || []) lines.push(`| ${item.acao} | ${item.estado} | \`${String(item.commit).slice(0, 7)}\` | ${(item.evidencias || []).map((value) => `\`${value}\``).join(', ')} |`);
   lines.push('', '## Scripts condicionais', '', '| Arquivo | Gate | Estado |', '| --- | --- | --- |');
   for (const item of trace.scripts_condicionais || []) lines.push(`| \`${item.arquivo}\` | ${item.gate} | ${item.estado} |`);
   return `${lines.join('\n')}\n`;

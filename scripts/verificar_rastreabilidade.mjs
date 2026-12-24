@@ -1,8 +1,16 @@
 #!/usr/bin/env node
+import { execFile } from 'node:child_process';
 import { access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { REPO_ROOT, isMain, parseCli, readJson, selectorMatchesAny, stableStringify } from './lib/core.mjs';
 import { extractPlanActions, classifyAction } from './verificar_plano.mjs';
+
+function commitExists(repoRoot, hash) {
+  return new Promise((resolve) => {
+    if (!/^[0-9a-f]{7,40}$/i.test(String(hash))) { resolve(false); return; }
+    execFile('git', ['cat-file', '-e', `${hash}^{commit}`], { cwd: repoRoot }, (error) => resolve(!error));
+  });
+}
 
 async function exists(filePath) {
   try { await access(filePath); return true; } catch { return false; }
@@ -53,6 +61,16 @@ export async function verifyTraceability({
     if (!mapped) violations.push(`Ação automática sem script: ${action}`);
   }
 
+  for (const item of trace.execucao || []) {
+    const label = `execução ${item.acao}`;
+    if (!knownActions.has(normalizeAction(item.acao))) violations.push(`${label}: ação desconhecida ${item.acao}`);
+    if (!(await commitExists(repoRoot, item.commit))) violations.push(`${label}: commit inexistente ${item.commit}`);
+    if (!(item.evidencias || []).length) violations.push(`${label}: sem evidência`);
+    for (const evidence of item.evidencias || []) {
+      if (!(await exists(path.join(repoRoot, evidence)))) violations.push(`${label}: evidência inexistente ${evidence}`);
+    }
+  }
+
   for (const gap of trace.gaps || []) {
     if (!(gap.acoes || []).length || !(gap.evidencias || []).length) violations.push(`${gap.id}: GAP sem ação ou evidência`);
     for (const action of gap.acoes || []) if (!knownActions.has(normalizeAction(action))) violations.push(`${gap.id}: ação desconhecida ${action}`);
@@ -68,6 +86,7 @@ export async function verifyTraceability({
     functions: (trace.scripts || []).reduce((total, script) => total + (script.funcoes?.length || 0), 0),
     actions: actions.length,
     automaticActions: automaticActions.length,
+    executed: (trace.execucao || []).length,
     violations
   };
 }

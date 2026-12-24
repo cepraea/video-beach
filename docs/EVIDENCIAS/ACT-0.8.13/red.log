@@ -1,0 +1,92 @@
+✔ core gera JSON e hashes determinísticos e bloqueia path traversal (6.318191ms)
+✔ extrai tarefas explícitas e expande ações futuras a/b/c/d (24.985645ms)
+✔ verificador do plano classifica todas as ações reais sem lacunas (90.888297ms)
+✔ gerador de rastreabilidade é determinístico e detecta divergência (12.880867ms)
+✔ verificador de rastreabilidade aceita o grafo real e rejeita ação órfã (151.861874ms)
+✔ executor registra falha esperada e hashes sem usar shell (16.303718ms)
+✔ baseline coleta todos os comandos e usa saída real, não HEAD fixo (5.251305ms)
+✔ registro de evidências contém EV-01 a EV-21 e sonda cenários da SPEC (9.888295ms)
+✔ verificação integrada sempre invoca primeiro o comando obrigatório (1.339049ms)
+✔ validador UAT não confunde completude estrutural com autoridade (0.89335ms)
+✔ sincronização Gherkin extrai exatamente os cenários normativos e é idempotente (8.634862ms)
+✔ métricas usam percentil nearest-rank, limites e hashes explícitos (1.432683ms)
+✖ execução registrada: exige ação existente, commit resolvível e evidência existente (R04/R05) (86.961715ms)
+✖ geração Markdown inclui a seção de execução (2.099851ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 695.289895
+
+✖ failing tests:
+
+test at tests/scripts.test.mjs:160:1
+✖ execução registrada: exige ação existente, commit resolvível e evidência existente (R04/R05) (86.961715ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok((await run([{ ...ok, acao: '9.9.9' }])).violations.some((v) => v.includes('ação desconhecida')))
+  
+      at TestContext.<anonymous> (file:///home/davis/video-beach/tests/scripts.test.mjs:171:10)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/scripts.test.mjs:177:1
+✖ geração Markdown inclui a seção de execução (2.099851ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Execução registrada/. Input:
+  
+  '# Rastreabilidade operacional\n' +
+    '\n' +
+    '> Arquivo gerado por `node scripts/gerar_rastreabilidade.mjs --write` a partir de `docs/RASTREABILIDADE.json`. Não editar manualmente.\n' +
+    '\n' +
+    '- Schema: `1`\n' +
+    '- Documento: `P`\n' +
+    '\n' +
+    '## Requisitos de automação\n' +
+    '\n' +
+    '| ID | Necessidade | Origem | Ações |\n' +
+    '| --- | --- | --- | --- |\n' +
+    '\n' +
+    '## Lacunas e evidências\n' +
+    '\n' +
+    '| GAP | Descrição | Evidências | Ações |\n' +
+    '| --- | --- | --- | --- |\n' +
+    '\n' +
+    '## Scripts\n' +
+    '\n' +
+    '| ID | Arquivo | Necessidade | Funções | Ações | Testes | Evidências |\n' +
+    '| --- | --- | --- | --- | --- | --- | --- |\n' +
+    '\n' +
+    '## Política de execução\n' +
+    '\n' +
+    'Modo padrão: **ASSISTIDA**.\n' +
+    '\n' +
+    '\n' +
+    '## Scripts condicionais\n' +
+    '\n' +
+    '| Arquivo | Gate | Estado |\n' +
+    '| --- | --- | --- |\n'
+  
+      at TestContext.<anonymous> (file:///home/davis/video-beach/tests/scripts.test.mjs:183:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '# Rastreabilidade operacional\n\n> Arquivo gerado por `node scripts/gerar_rastreabilidade.mjs --write` a partir de `docs/RASTREABILIDADE.json`. Não editar manualmente.\n\n- Schema: `1`\n- Documento: `P`\n\n## Requisitos de automação\n\n| ID | Necessidade | Origem | Ações |\n| --- | --- | --- | --- |\n\n## Lacunas e evidências\n\n| GAP | Descrição | Evidências | Ações |\n| --- | --- | --- | --- |\n\n## Scripts\n\n| ID | Arquivo | Necessidade | Funções | Ações | Testes | Evidências |\n| --- | --- | --- | --- | --- | --- | --- |\n\n## Política de execução\n\nModo padrão: **ASSISTIDA**.\n\n\n## Scripts condicionais\n\n| Arquivo | Gate | Estado |\n| --- | --- | --- |\n',
+    expected: /Execução registrada/,
+    operator: 'match',
+    diff: 'simple'
+  }
