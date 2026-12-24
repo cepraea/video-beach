@@ -2,11 +2,11 @@
 id_documento: "PLAN-001"
 titulo: "Planejamento operacional v2 — Sistema de Análise Audiovisual (CEPRAEA)"
 tipo: "Plano operacional"
-versao: "1.2.1"
+versao: "1.3.0"
 estado: "APROVADO"
 responsavel: "Davi Sermenho"
 criado_em: "2026-12-22"
-atualizado_em: "2026-12-22T15:30:00-03:00"
+atualizado_em: "2026-12-24"
 escopo: "Fases 0–6: rastreabilidade, endurecimento e UAT da Parte 1; sistema futuro condicionado ao gate F2."
 objetivo: "Executar, verificar e validar o sistema de análise de vídeo com cada ação rastreável: norma → evidência → teste → commit."
 descricao: "Decompõe SPEC_VIDEO em tarefas atômicas com escopo, contexto, critérios de aceitação, verificação e validação, sem alterar contratos nem antecipar as Partes 2 e 3."
@@ -221,6 +221,7 @@ Cada EV pode ser reproduzido na raiz do repositório.
 | 0.6 | Governança docs | G10 | 15, 20 | CLAUDE.md §1/§3 | `ACT-0.6.n \| TST-R07` |
 | 0.7 | Catálogo de pendências | G10 | 17 | SPEC LIM-02, DEC-PEND-01..03 | `ACT-0.7.n` |
 | 0.8 | Operacionalização determinística | G14 | 21 | REQ-AUT-001…004 | `ACT-0.8.n \| GAP-G14 \| TST-AUT-nn` |
+| 0.9 | ADR-002 antecipado (PoC mínimo e decisão de stack) | — | — | SPEC §3.1/ADR-002; decisão de Davi em 2026-12-24 | `ACT-0.9.n` |
 | 1.1 | Allowlist `/api/video` | G4 | 04 | DEC-REQ-01 | `ACT-1.1.n \| GAP-G4 \| TST-S01..S04` |
 | 1.2 | Range seguro | G4 | 05, 06 | DEC-REQ-01 | `ACT-1.2.n \| TST-S05..S08` |
 | 1.3 | Corpo JSON válido | G4 | 07 | DEC-REQ-01 | `ACT-1.3.n \| TST-S09..S10` |
@@ -284,12 +285,21 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | **0.8.10** | `scripts/sincronizar_gherkin.mjs` | G11 | extrai 15 cenários/tags; escrita só com `--write` | TST-AUT-09 | n/a |
 | **0.8.11** | `scripts/medir_requisitos.mjs` | RNF-001/RNF-005/RES-01 | p95 nearest-rank, armazenamento e SHA-256 testados | TST-AUT-10 | n/a |
 | **0.8.12** | Integrar scripts ao plano, package e rastreabilidade bidirecional | G14 | `npm test`, verificadores e `git diff --check` verdes | suíte completa | n/a |
+| **0.8.13** | Registro de execução em `docs/RASTREABILIDADE.json` (`execucao`): ação, commit e evidências; regras R04 (commit existe) e R05 (evidência existe) | G14 / REQ-AUT-003 | ação concluída sem commit ou sem evidência reprodutível falha o verificador | TST-AUT-02/03 | n/a |
+| **0.9.1** | `poc/nucleo.py` + `poc/test_nucleo.py`: núcleo SQLite + FFmpeg sem GUI (validar intervalo, persistir, derivado, hash do original) | ADR-002; SPEC §3.1 it.1; SC-INT-001, SC-MID-001; antecipação decidida por Davi em 2026-12-24 | 5 testes verdes; mutações (sem limite superior, sem proteção do original, `inicio==fim`) detectadas | `python3 -m unittest` em `poc/` | n/a |
+| **0.9.2** | Smoke de reprodução Qt (PySide6 6.12.1 em venv externo, dependência de desenvolvimento autorizada por Davi): duração e quadros | SPEC §3.1 it.1; DEC-PEND-01 | duração 5000 ms; quadros > 0 | `executar_com_evidencia.mjs` (`poc/qt_smoke.py`) | n/a |
+| **0.9.3** | PoC A (web local): mesmo oráculo de 0.9.1 via HTTP/JS; registra linhas de código e dependências | ADR-002; alternativa preservada pela SPEC §3 | SC-INT-001 e SC-MID-001 verdes; custo registrado | `node --test` + comparação | n/a |
+| **0.9.4** | Roteiro e comando das 100 marcações para o equipamento de referência (`medir_requisitos.mjs latency`/`integrity`) | RNF-001, SC-DES-001, DEC-PEND-03 | roteiro reproduzível; amostras brutas gravadas | rodar 2× | n/a |
+| **0.9.5** | Medição no equipamento de referência (i7-11800H, 8 GB, Intel UHD informados por Davi; SO, disco e navegador a confirmar) | RNF-001; DEC-PEND-03 | 100 amostras; p95 ≤ 200 ms; máximo ≤ 500 ms | `medir_requisitos.mjs latency` | Davi executa |
+| **0.9.6** | Decisão preliminar de stack para liberar as ações em espera da Fase 1 (a promoção a `ACEITA` segue exigindo os seis itens da §3.1, ACT-3.5.1) | ADR-002 | relatório comparativo (custo, risco, p95); decisão registrada | leitura | Davi |
 
-**Gate F0:** 0.0.x–0.8.x DONE; `npm test` verde; verificadores com 0 violações; Davi decide DEC-REQ-01, DEC-01…06.
+**Gate F0:** 0.0.x–0.9.x DONE; `npm test` verde; verificadores com 0 violações; Davi decide DEC-REQ-01, DEC-01…06.
 
 ---
 
 ## 7. FASE 1 — Endurecer a Parte 1 (cada defeito: red → green → reexecutar EV; evidência por `executar_com_evidencia.mjs`)
+
+> **Em espera até a ACT-0.9.6 (modo CONDICIONAL):** 1.4.1–1.4.5, 1.9.1–1.9.5, 1.10.1–1.10.4, 1.12.2–1.12.4, 1.13.* e 1.14.1–1.14.3 alteram o front-end (`app.js`, `storage.js`, `index.html`), que pode ser substituído conforme o ADR-002. Seguem sem espera: 1.1–1.3 (servidor), 1.5 e 1.6–1.8 (regras puras cujos casos U07–U24 valem como oráculo em qualquer stack; o código JS pode ser reescrito).
 
 > Vale §1.3 e §1.4 para toda tarefa. Execução: `npm test`. “**red**” = o teste falha antes pelo motivo descrito.
 
@@ -405,7 +415,7 @@ Colunas: **Escopo** · **Contexto** · **CA** · **V** (verificação) · **Val*
 | --- | --- | --- | --- | --- | --- |
 | **3.1.1** | Ata de aprovação de objetivos/escopo/taxonomias existentes | SPEC §7 it.1 | cada item “aprovado/ajustado” | leitura | Davi |
 | **3.2.1** | Ficha do equipamento de referência | DEC-PEND-03 | CPU, RAM, SO, disco, navegador | leitura | Davi |
-| **3.3.1** | Protocolo e script de medição (100 marcações; sha256 do original) | SPEC §3.1 it.1-2 | script reproduzível | rodar 2× | n/a |
+| **3.3.1** | Protocolo e script de medição (100 marcações; sha256 do original) — antecipado por 0.9.1–0.9.6; esta ação só completa o que 0.9 não cobrir | SPEC §3.1 it.1-2 | script reproduzível | rodar 2× | n/a |
 | **3.3.2** | PoC A: web local (reprodução, persistência, marcação, derivado) | ADR-002 | roda no equipamento | script 3.3.1 | n/a |
 | **3.3.3** | PoC B: Python/Qt/SQLite (idem) | ADR-002 | roda no equipamento | script 3.3.1 | n/a |
 | **3.3.4** | Medir SC-DES-001 e SC-MID-001 nas duas | RNF-001 | amostras brutas anexadas | planilha | n/a |
@@ -466,6 +476,7 @@ Novos imediatos: `scripts/*.mjs`, `scripts/lib/core.mjs`, `tests/scripts.test.mj
 
 ## 12. Histórico de versões
 
+- **1.3.0 (2026-12-24):** execução iniciada: `execucao` em `RASTREABILIDADE.json` com regras R04/R05 (ACT-0.8.13); ADR-002 antecipado como ACT-0.9.1–0.9.6 por decisão de Davi; ações de front-end da Fase 1 em modo CONDICIONAL até 0.9.6; auditoria de modos sem reclassificação para AUTOMATICA (ver relatório).
 - **1.2.1 (2026-12-23):** correção de coerência textual: G10 reflete o commit `1090956`; ACT-0.3.4, 3.5.2 e §9 apontam para `RASTREABILIDADE.json` (canônico); cabeçalho da Fase 1 e 1.2.4 alinhados ao §1.3 (`green.log` + `green.json`, sem “controle negativo”); testes do verificador em `tests/scripts.test.mjs` (removida a referência a `tests/rastreabilidade.test.mjs`, inexistente).
 
 - **1.2.0 (2026-12-22):** operacionalização por scripts; classificação de todas as ações; REQ-AUT-001…004, G14 e EV-21; rastreabilidade JSON canônica e Markdown gerado; baseline sem HEAD fixo; sonda segura para EV-04; perfis de evidência por natureza da ação.

@@ -35,7 +35,7 @@ test('extrai tarefas explícitas e expande ações futuras a/b/c/d', () => {
 test('verificador do plano classifica todas as ações reais sem lacunas', async () => {
   const result = await verifyPlan();
   assert.equal(result.ok, true);
-  assert.equal(result.actionCount, 217);
+  assert.equal(result.actionCount, 224);
   assert.equal(Object.values(result.modes).filter((mode) => mode === 'AUTOMATICA').length, 34);
 });
 

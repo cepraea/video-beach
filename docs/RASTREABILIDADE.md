@@ -40,8 +40,22 @@
 Modo padrão: **ASSISTIDA**.
 
 - **AUTOMATICAS**: `0.1.1`, `0.1.2`, `0.1.3`, `0.3.4`, `0.5.1`, `1.1.4`, `1.2.4`, `1.15.1`, `1.15.3`, `3.3.4`, `3.6.2`, `3.6.3`, `4.*.c`, `5.*.c`, `6.*.c`
-- **HUMANAS**: `0.6.1`, `1.4.6`, `1.11.0`, `1.12.0`, `1.12.1`, `1.12.5`, `1.14.0`, `1.15.4`, `2.1.2`, `2.3.3`, `2.4.1`, `2.4.2`, `2.4.5`, `2.5.3`, `3.1.1`, `3.2.1`, `3.3.5`, `3.4.1`, `3.5.1`, `3.6.1`, `4.*.d`, `5.*.d`, `6.*.d`
-- **CONDICIONAIS**: `1.12.3`, `1.12.4`, `2.2.1`, `2.2.2`, `2.2.3`, `3.6.4`, `3.8.1`, `3.8.2`
+- **HUMANAS**: `0.6.1`, `1.4.6`, `1.11.0`, `1.12.0`, `1.12.1`, `1.12.5`, `1.14.0`, `1.15.4`, `2.1.2`, `2.3.3`, `2.4.1`, `2.4.2`, `2.4.5`, `2.5.3`, `3.1.1`, `3.2.1`, `3.3.5`, `3.4.1`, `3.5.1`, `3.6.1`, `4.*.d`, `5.*.d`, `6.*.d`, `0.9.5`, `0.9.6`
+- **CONDICIONAIS**: `1.12.3`, `1.12.4`, `2.2.1`, `2.2.2`, `2.2.3`, `3.6.4`, `3.8.1`, `3.8.2`, `1.4.1`, `1.4.2`, `1.4.3`, `1.4.4`, `1.4.5`, `1.9.1`, `1.9.2`, `1.9.3`, `1.9.4`, `1.9.5`, `1.10.1`, `1.10.2`, `1.10.3`, `1.10.4`, `1.12.2`, `1.13.*`, `1.14.1`, `1.14.2`, `1.14.3`
+
+## Execução registrada
+
+| Ação | Estado | Commit | Evidências |
+| --- | --- | --- | --- |
+| 0.1.1 | CONCLUIDA | `218a6c1` | `docs/EVIDENCIAS/ACT-0.1/baseline.json` |
+| 0.1.2 | CONCLUIDA | `218a6c1` | `docs/EVIDENCIAS/ACT-0.1/baseline.json` |
+| 0.1.3 | CONCLUIDA | `cdefb41` | `docs/EVIDENCIAS/ACT-0.1.3/evidencias-before.json` |
+| 0.8.13 | CONCLUIDA | `c521010` | `docs/EVIDENCIAS/ACT-0.8.13/red.json`, `docs/EVIDENCIAS/ACT-0.8.13/green.json` |
+| 0.9.1 | CONCLUIDA | `355e932` | `poc/nucleo.py`, `poc/test_nucleo.py` |
+| 0.9.2 | CONCLUIDA | `d69f96b` | `docs/EVIDENCIAS/ACT-0.9.2/green.json`, `docs/EVIDENCIAS/ACT-0.9.2/green.log` |
+| 1.1.1 | CONCLUIDA | `53e9cc2` | `docs/EVIDENCIAS/ACT-1.1.1/red.json`, `docs/EVIDENCIAS/ACT-1.1.1/red.log` |
+| 1.1.2 | CONCLUIDA | `a8f6b11` | `docs/EVIDENCIAS/ACT-1.1.2/green.json`, `docs/EVIDENCIAS/ACT-1.1.2/green.log` |
+| 1.1.3 | CONCLUIDA | `a8f6b11` | `docs/EVIDENCIAS/ACT-1.1.3/evidencias-after.json` |
 
 ## Scripts condicionais
 
