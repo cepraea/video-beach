@@ -1,0 +1,88 @@
+{
+  "commands": {
+    "ffmpeg_version": {
+      "command": [
+        "ffmpeg",
+        "-version"
+      ],
+      "exit_code": 0,
+      "output": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "output_sha256": "5b320c97f515e79171f10a2147d875ffb6b14bd2b25681047b73c46fe0a527ee"
+    },
+    "git_head": {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "output": "0774a259aec67a7d7de3ff8f2311602567904136",
+      "output_sha256": "2470386323704375504d3758eee4bd804d43bfc865cf0734c6ca97778e5179a7"
+    },
+    "git_status": {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "output": "?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc",
+      "output_sha256": "b406b5d57f811b7f9cad68a7643b7137c429a4fe9ddaf8a7b6062d289ce6d8f8"
+    },
+    "node_version": {
+      "command": [
+        "node",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "v24.14.1",
+      "output_sha256": "50956a2c27b1a442408131f86103ff1df8a7f4a29502df81d216ba19e2c2f4a6"
+    },
+    "parte1_tests": {
+      "command": [
+        "node",
+        "--test",
+        "tests/parte1.test.mjs"
+      ],
+      "exit_code": 0,
+      "output": "✔ Extrai ID do YouTube para links watch, youtu.be, live e shorts (1.7851ms)\n✔ Converte HH:MM:SS para segundos e formata de volta corretamente (0.742736ms)\n✔ Valida intervalo de jogo garantindo tempo final maior que inicial (0.142393ms)\n✔ Monta fila multi-jogos a partir de um único link do YouTube (0.262728ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 138.251445",
+      "output_sha256": "2e71bcc3985238d7262f4fbe95daaf7eaa8634d01098379c05ba3a00aaaf5ae9"
+    },
+    "python_tests": {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_build_ytdlp_command_full_vs_section (test_server.TestServerQueue.test_build_ytdlp_command_full_vs_section) ... ok\ntest_enqueue_multiple_games_from_single_link_completes_all (test_server.TestServerQueue.test_enqueue_multiple_games_from_single_link_completes_all) ... ok\ntest_normalize_drive_path_in_wsl (test_server.TestServerQueue.test_normalize_drive_path_in_wsl) ... ok\ntest_sanitize_filename_removes_invalid_chars (test_server.TestServerQueue.test_sanitize_filename_removes_invalid_chars) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.056s\n\nOK",
+      "output_sha256": "57016b1bae4fdc068e4b4fd920777df3f5d1926102f62afe2eab436b54183731"
+    },
+    "python_version": {
+      "command": [
+        "python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "Python 3.12.3",
+      "output_sha256": "5b3e43dc38ca01e3f5a7854ba50d4330864b0c1e0f646650b2c78cf072acc366"
+    },
+    "ytdlp_version": {
+      "command": [
+        "yt-dlp",
+        "--version"
+      ],
+      "exit_code": 0,
+      "output": "2026.08.19",
+      "output_sha256": "f07ac55817ac71d51cd0ba16c901e0f152d5a076a94eefafe4454e65176a71f3"
+    }
+  },
+  "ok": true,
+  "schema_version": "1.0.0"
+}
