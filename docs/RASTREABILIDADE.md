@@ -56,6 +56,7 @@ Modo padrão: **ASSISTIDA**.
 | 1.1.1 | CONCLUIDA | `53e9cc2` | `docs/EVIDENCIAS/ACT-1.1.1/red.json`, `docs/EVIDENCIAS/ACT-1.1.1/red.log` |
 | 1.1.2 | CONCLUIDA | `a8f6b11` | `docs/EVIDENCIAS/ACT-1.1.2/green.json`, `docs/EVIDENCIAS/ACT-1.1.2/green.log` |
 | 1.1.3 | CONCLUIDA | `a8f6b11` | `docs/EVIDENCIAS/ACT-1.1.3/evidencias-after.json` |
+| 0.9.4 | CONCLUIDA_PARCIAL | `e6df595` | `docs/EVIDENCIAS/ACT-0.9.4/red.json`, `docs/EVIDENCIAS/ACT-0.9.4/green.json`, `poc/medicao/ROTEIRO.md` |
 
 ## Scripts condicionais
 
