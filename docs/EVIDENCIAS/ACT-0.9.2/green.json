@@ -1,0 +1,18 @@
+{
+  "act": "ACT-0.9.2",
+  "command": [
+    "/tmp/claude-1000/s/882368487187/scratchpad/venv-poc/bin/python",
+    "poc/qt_smoke.py",
+    "/tmp/claude-1000/amostra.mp4"
+  ],
+  "duration_ms": 6032,
+  "exit_code": 0,
+  "expected": "success",
+  "matched": true,
+  "observed": "success",
+  "revision": "355e93221acc99a8a0983d48fc40b6aa26de6312",
+  "schema_version": "1.0.0",
+  "stage": "green",
+  "stderr_sha256": "cd5ba814601ce0819f8792dcc79cd0d329e1fd6ea738b41052fde76150b69841",
+  "stdout_sha256": "f9f9c1e829d883f55d9c988d57808baac7697c50b2577bff94a080ace18ff3e0"
+}
