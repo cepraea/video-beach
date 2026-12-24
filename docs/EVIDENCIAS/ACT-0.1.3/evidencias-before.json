@@ -1,0 +1,246 @@
+{
+  "act": "ACT-0.1.3",
+  "results": {
+    "EV-01": {
+      "exit_code": 0,
+      "js_exit": 0,
+      "js_observed": true,
+      "python_exit": 0,
+      "python_observed": true
+    },
+    "EV-02": {
+      "error": null,
+      "exit_code": 0,
+      "value": "{\"valid\":true,\"duration\":1200}"
+    },
+    "EV-03": {
+      "matches": [
+        {
+          "line": 21,
+          "text": "  durationSec: 7200,"
+        },
+        {
+          "line": 58,
+          "text": "  slider.max = state.durationSec || 7200;"
+        },
+        {
+          "line": 71,
+          "text": "  const clamped = Math.max(0, Math.min(state.durationSec || 7200, Number(seconds) || 0));"
+        },
+        {
+          "line": 249,
+          "text": "    duracao_total_segundos: 7200,"
+        },
+        {
+          "line": 281,
+          "text": "      duracao_total_segundos: 600,"
+        },
+        {
+          "line": 768,
+          "text": "          duracao_total_segundos: 0,"
+        }
+      ]
+    },
+    "EV-04": {
+      "ev": "EV-04",
+      "exit_code": 0,
+      "sentinel_exposed": true,
+      "status": 200
+    },
+    "EV-05": {
+      "connection_error": "RemoteDisconnected",
+      "ev": "EV-05",
+      "exit_code": 0
+    },
+    "EV-06": {
+      "body_length": 0,
+      "content_range": "bytes 500-15/16",
+      "ev": "EV-06",
+      "exit_code": 0,
+      "status": 206
+    },
+    "EV-07": {
+      "connection_error": "RemoteDisconnected",
+      "ev": "EV-07",
+      "exit_code": 0
+    },
+    "EV-08": {
+      "error": null,
+      "exit_code": 0,
+      "output_dir": "\"G:Meu DriveCEPRAEAVideos\""
+    },
+    "EV-09": {
+      "html_external": [
+        {
+          "line": 7,
+          "text": "  <script src=\"https://cdn.tailwindcss.com/3.4.17\"></script>"
+        },
+        {
+          "line": 77,
+          "text": "            <input id=\"inputYoutubeUrl\" type=\"text\" placeholder=\"https://www.youtube.com/watch?v=...\" class=\"flex-1 bg-cepraea-card border border-cepraea-border rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cepraea-lime\">"
+        }
+      ],
+      "youtube_external": [
+        {
+          "line": 15,
+          "text": "    tag.src = 'https://www.youtube.com/iframe_api';"
+        }
+      ]
+    },
+    "EV-10": {
+      "escape_occurrences": 0,
+      "inner_html": [
+        {
+          "line": 395,
+          "text": "  sourcesEl.innerHTML = '';"
+        },
+        {
+          "line": 397,
+          "text": "    sourcesEl.innerHTML ="
+        },
+        {
+          "line": 411,
+          "text": "      btn.innerHTML = `<span class=\"text-cepraea-lime font-bold\">[${f.periodo_sugerido}]</span> <span>${label}</span>`;"
+        },
+        {
+          "line": 422,
+          "text": "  intervalosEl.innerHTML = '';"
+        },
+        {
+          "line": 424,
+          "text": "    intervalosEl.innerHTML ="
+        },
+        {
+          "line": 431,
+          "text": "      card.innerHTML = `"
+        },
+        {
+          "line": 645,
+          "text": "      el.innerHTML = '<span class=\"text-[11px] text-gray-500\">Nenhum trecho adicionado ainda para este link.</span>';"
+        },
+        {
+          "line": 648,
+          "text": "    el.innerHTML = draftGames.map((g, idx) => `"
+        },
+        {
+          "line": 732,
+          "text": "      container.innerHTML = '';"
+        },
+        {
+          "line": 735,
+          "text": "    container.innerHTML = jobs.map((j) => {"
+        }
+      ]
+    },
+    "EV-11": {
+      "simulated_mode": true,
+      "storage_removes_blob": true
+    },
+    "EV-12": {
+      "app_schema": true,
+      "docs_schema": false
+    },
+    "EV-13": {
+      "implementation_mentions_download": true,
+      "spec_mentions_download": false
+    },
+    "EV-14": {
+      "mode": [
+        {
+          "line": 19,
+          "text": "  mode: 'SIMULATED', // 'LOCAL_VIDEO' | 'YOUTUBE' | 'SIMULATED'"
+        }
+      ],
+      "save_guard": [
+        {
+          "line": 18,
+          "text": "  activeFonteId: null,"
+        },
+        {
+          "line": 299,
+          "text": "  state.activeFonteId = fonteId;"
+        },
+        {
+          "line": 350,
+          "text": "async function saveIntervaloDeJogo() {"
+        },
+        {
+          "line": 351,
+          "text": "  if (!state.activeFonteId) {"
+        },
+        {
+          "line": 364,
+          "text": "    fonte_id: state.activeFonteId,"
+        },
+        {
+          "line": 402,
+          "text": "      const active = f.id === state.activeFonteId;"
+        },
+        {
+          "line": 454,
+          "text": "        if (fonteId !== state.activeFonteId) {"
+        },
+        {
+          "line": 558,
+          "text": "  document.getElementById('btnSaveIntervaloJogo').addEventListener('click', saveIntervaloDeJogo);"
+        },
+        {
+          "line": 616,
+          "text": "    state.activeFonteId = null;"
+        }
+      ]
+    },
+    "EV-15": {
+      "agents": false,
+      "claude": true,
+      "readme": false
+    },
+    "EV-16": {
+      "feature_files": [],
+      "pycache_files": []
+    },
+    "EV-17": {
+      "matrix_rows": 15,
+      "not_implemented": 8,
+      "not_measured": 2
+    },
+    "EV-18": {
+      "accept": [
+        {
+          "line": 48,
+          "text": "        <input id=\"inputImportJson\" type=\"file\" accept=\".json,application/json\" class=\"hidden\">"
+        },
+        {
+          "line": 87,
+          "text": "            <input id=\"inputLocalFiles\" type=\"file\" accept=\"video/*\" multiple class=\"hidden\">"
+        }
+      ],
+      "drop": [
+        {
+          "line": 500,
+          "text": "    if (e.dataTransfer && e.dataTransfer.files) {"
+        },
+        {
+          "line": 501,
+          "text": "      addLocalFileSources(e.dataTransfer.files);"
+        }
+      ]
+    },
+    "EV-19": {
+      "scenarios": 15,
+      "section_4_2": true,
+      "section_5_2": true
+    },
+    "EV-20": {
+      "head": "0774a259aec67a7d7de3ff8f2311602567904136",
+      "natureza": "snapshot_atual; a observação original é histórica",
+      "status": "M .gitignore\n?? .bash_profile\n?? .bashrc\n?? .gitconfig\n?? .gitmodules\n?? .idea\n?? .mcp.json\n?? .profile\n?? .ripgreprc\n?? .vscode\n?? .zprofile\n?? .zshrc\n?? docs/EVIDENCIAS/ACT-0.1/"
+    },
+    "EV-21": {
+      "exit_code": 0,
+      "report": "{\n  \"actionCount\": 217,\n  \"actions\": [\n    \"0.0.1\",\n    \"0.0.2\",\n    \"0.0.3\",\n    \"0.1.1\",\n    \"0.1.2\",\n    \"0.1.3\",\n    \"0.2.1\",\n    \"0.2.2\",\n    \"0.2.3\",\n    \"0.2.4\",\n    \"0.2.5\",\n    \"0.2.6\",\n    \"0.3.1\",\n    \"0.3.2\",\n    \"0.3.3\",\n    \"0.3.4\",\n    \"0.4.1\",\n    \"0.4.2\",\n    \"0.5.1\",\n    \"0.6.1\",\n    \"0.6.2\",\n    \"0.6.3\",\n    \"0.6.4\",\n    \"0.7.1\",\n    \"0.7.2\",\n    \"0.8.1\",\n    \"0.8.2\",\n    \"0.8.3\",\n    \"0.8.4\",\n    \"0.8.5\",\n    \"0.8.6\",\n    \"0.8.7\",\n    \"0.8.8\",\n    \"0.8.9\",\n    \"0.8.10\",\n    \"0.8.11\",\n    \"0.8.12\",\n    \"1.1.1\",\n    \"1.1.2\",\n    \"1.1.3\",\n    \"1.1.4\",\n    \"1.2.1\",\n    \"1.2.2\",\n    \"1.2.3\",\n    \"1.2.4\",\n    \"1.3.1\",\n    \"1.3.2\",\n    \"1.4.1\",\n    \"1.4.2\",\n    \"1.4.3\",\n    \"1.4.4\",\n    \"1.4.5\",\n    \"1.4.6\",\n    \"1.5.1\",\n    \"1.5.2\",\n    \"1.6.1\",\n    \"1.6.2\",\n    \"1.6.3\",\n    \"1.7.1\",\n    \"1.7.2\",\n    \"1.7.3\",\n    \"1.7.4\",\n    \"1.8.1\",\n    \"1.8.2\",\n    \"1.8.3\",\n    \"1.9.1\",\n    \"1.9.2\",\n    \"1.9.3\",\n    \"1.9.4\",\n    \"1.9.5\",\n    \"1.10.1\",\n    \"1.10.2\",\n    \"1.10.3\",\n    \"1.10.4\",\n    \"1.11.0\",\n    \"1.11.1\",\n    \"1.11.2\",\n    \"1.11.3\",\n    \"1.12.0\",\n    \"1.12.1\",\n    \"1.12.2\",\n    \"1.12.3\",\n    \"1.12.4\",\n    \"1.12.5\",\n    \"1.13.1\",\n    \"1.13.2\",\n    \"1.13.3\",\n    \"1.14.0\",\n    \"1.14.1\",\n    \"1.14.2\",\n    \"1.14.3\",\n    \"1.15.1\",\n    \"1.15.2\",\n    \"1.15.3\",\n    \"1.15.4\",\n    \"2.1.1\",\n    \"2.1.2\",\n    \"2.2.1\",\n    \"2.2.2\",\n    \"2.2.3\",\n    \"2.3.1\",\n    \"2.3.2\",\n    \"2.3.3\",\n    \"2.4.1\",\n    \"2.4.2\",\n    \"2.4.3\",\n    \"2.4.4\",\n    \"2.4.5\",\n    \"2.5.1\",\n    \"2.5.2\",\n    \"2.5.3\",\n    \"3.1.1\",\n    \"3.2.1\",\n    \"3.3.1\",\n    \"3.3.2\",\n    \"3.3.3\",\n    \"3.3.4\",\n    \"3.3.5\",\n    \"3.4.1\",\n    \"3.5.1\",\n    \"3.5.2\",\n    \"3.6.1\",\n    \"3.6.2\",\n    \"3.6.3\",\n    \"3.6.4\",\n    \"3.7.1\",\n    \"3.7.2\",\n    \"3.8.1\",\n    \"3.8.2\",\n    \"4.1.a\",\n    \"4.1.b\",\n    \"4.1.c\",\n    \"4.1.d\",\n    \"4.2.a\",\n    \"4.2.b\",\n    \"4.2.c\",\n    \"4.2.d\",\n    \"4.3.a\",\n    \"4.3.b\",\n    \"4.3.c\",\n    \"4.3.d\",\n    \"4.4.a\",\n    \"4.4.b\",\n    \"4.4.c\",\n    \"4.4.d\",\n    \"4.5.a\",\n    \"4.5.b\",\n    \"4.5.c\",\n    \"4.5.d\",\n    \"4.6.a\",\n    \"4.6.b\",\n    \"4.6.c\",\n    \"4.6.d\",\n    \"4.7.a\",\n    \"4.7.b\",\n    \"4.7.c\",\n    \"4.7.d\",\n    \"4.8.a\",\n    \"4.8.b\",\n    \"4.8.c\",\n    \"4.8.d\",\n    \"4.9.a\",\n    \"4.9.b\",\n    \"4.9.c\",\n    \"4.9.d\",\n    \"4.10.a\",\n    \"4.10.b\",\n    \"4.10.c\",\n    \"4.10.d\",\n    \"5.1.a\",\n    \"5.1.b\",\n    \"5.1.c\",\n    \"5.1.d\",\n    \"5.2.a\",\n    \"5.2.b\",\n    \"5.2.c\",\n    \"5.2.d\",\n    \"5.3.a\",\n    \"5.3.b\",\n    \"5.3.c\",\n    \"5.3.d\",\n    \"5.4.a\",\n    \"5.4.b\",\n    \"5.4.c\",\n    \"5.4.d\",\n    \"5.5.a\",\n    \"5.5.b\",\n    \"5.5.c\",\n    \"5.5.d\",\n    \"5.6.a\",\n    \"5.6.b\",\n    \"5.6.c\",\n    \"5.6.d\",\n    \"5.7.a\",\n    \"5.7.b\",\n    \"5.7.c\",\n    \"5.7.d\",\n    \"6.1.a\",\n    \"6.1.b\",\n    \"6.1.c\",\n    \"6.1.d\",\n    \"6.2.a\",\n    \"6.2.b\",\n    \"6.2.c\",\n    \"6.2.d\",\n    \"6.3.a\",\n    \"6.3.b\",\n    \"6.3.c\",\n    \"6.3.d\",\n    \"6.4.a\",\n    \"6.4.b\",\n    \"6.4.c\",\n    \"6.4.d\",\n    \"6.5.a\",\n    \"6.5.b\",\n    \"6.5.c\",\n    \"6.5.d\"\n  ],\n  \"modeCounts\": {\n    \"ASSISTIDA\": 133,\n    \"AUTOMATICA\": 34,\n    \"CONDICIONAL\": 8,\n    \"HUMANA\": 42\n  },\n  \"modes\": {\n    \"0.0.1\": \"ASSISTIDA\",\n    \"0.0.2\": \"ASSISTIDA\",\n    \"0.0.3\": \"ASSISTIDA\",\n    \"0.1.1\": \"AUTOMATICA\",\n    \"0.1.2\": \"AUTOMATICA\",\n    \"0.1.3\": \"AUTOMATICA\",\n    \"0.2.1\": \"ASSISTIDA\",\n    \"0.2.2\": \"ASSISTIDA\",\n    \"0.2.3\": \"ASSISTIDA\",\n    \"0.2.4\": \"ASSISTIDA\",\n    \"0.2.5\": \"ASSISTIDA\",\n    \"0.2.6\": \"ASSISTIDA\",\n    \"0.3.1\": \"ASSISTIDA\",\n    \"0.3.2\": \"ASSISTIDA\",\n    \"0.3.3\": \"ASSISTIDA\",\n    \"0.3.4\": \"AUTOMATICA\",\n    \"0.4.1\": \"ASSISTIDA\",\n    \"0.4.2\": \"ASSISTIDA\",\n    \"0.5.1\": \"AUTOMATICA\",\n    \"0.6.1\": \"HUMANA\",\n    \"0.6.2\": \"ASSISTIDA\",\n    \"0.6.3\": \"ASSISTIDA\",\n    \"0.6.4\": \"ASSISTIDA\",\n    \"0.7.1\": \"ASSISTIDA\",\n    \"0.7.2\": \"ASSISTIDA\",\n    \"0.8.1\": \"ASSISTIDA\",\n    \"0.8.10\": \"ASSISTIDA\",\n    \"0.8.11\": \"ASSISTIDA\",\n    \"0.8.12\": \"ASSISTIDA\",\n    \"0.8.2\": \"ASSISTIDA\",\n    \"0.8.3\": \"ASSISTIDA\",\n    \"0.8.4\": \"ASSISTIDA\",\n    \"0.8.5\": \"ASSISTIDA\",\n    \"0.8.6\": \"ASSISTIDA\",\n    \"0.8.7\": \"ASSISTIDA\",\n    \"0.8.8\": \"ASSISTIDA\",\n    \"0.8.9\": \"ASSISTIDA\",\n    \"1.1.1\": \"ASSISTIDA\",\n    \"1.1.2\": \"ASSISTIDA\",\n    \"1.1.3\": \"ASSISTIDA\",\n    \"1.1.4\": \"AUTOMATICA\",\n    \"1.10.1\": \"ASSISTIDA\",\n    \"1.10.2\": \"ASSISTIDA\",\n    \"1.10.3\": \"ASSISTIDA\",\n    \"1.10.4\": \"ASSISTIDA\",\n    \"1.11.0\": \"HUMANA\",\n    \"1.11.1\": \"ASSISTIDA\",\n    \"1.11.2\": \"ASSISTIDA\",\n    \"1.11.3\": \"ASSISTIDA\",\n    \"1.12.0\": \"HUMANA\",\n    \"1.12.1\": \"HUMANA\",\n    \"1.12.2\": \"ASSISTIDA\",\n    \"1.12.3\": \"CONDICIONAL\",\n    \"1.12.4\": \"CONDICIONAL\",\n    \"1.12.5\": \"HUMANA\",\n    \"1.13.1\": \"ASSISTIDA\",\n    \"1.13.2\": \"ASSISTIDA\",\n    \"1.13.3\": \"ASSISTIDA\",\n    \"1.14.0\": \"HUMANA\",\n    \"1.14.1\": \"ASSISTIDA\",\n    \"1.14.2\": \"ASSISTIDA\",\n    \"1.14.3\": \"ASSISTIDA\",\n    \"1.15.1\": \"AUTOMATICA\",\n    \"1.15.2\": \"ASSISTIDA\",\n    \"1.15.3\": \"AUTOMATICA\",\n    \"1.15.4\": \"HUMANA\",\n    \"1.2.1\": \"ASSISTIDA\",\n    \"1.2.2\": \"ASSISTIDA\",\n    \"1.2.3\": \"ASSISTIDA\",\n    \"1.2.4\": \"AUTOMATICA\",\n    \"1.3.1\": \"ASSISTIDA\",\n    \"1.3.2\": \"ASSISTIDA\",\n    \"1.4.1\": \"ASSISTIDA\",\n    \"1.4.2\": \"ASSISTIDA\",\n    \"1.4.3\": \"ASSISTIDA\",\n    \"1.4.4\": \"ASSISTIDA\",\n    \"1.4.5\": \"ASSISTIDA\",\n    \"1.4.6\": \"HUMANA\",\n    \"1.5.1\": \"ASSISTIDA\",\n    \"1.5.2\": \"ASSISTIDA\",\n    \"1.6.1\": \"ASSISTIDA\",\n    \"1.6.2\": \"ASSISTIDA\",\n    \"1.6.3\": \"ASSISTIDA\",\n    \"1.7.1\": \"ASSISTIDA\",\n    \"1.7.2\": \"ASSISTIDA\",\n    \"1.7.3\": \"ASSISTIDA\",\n    \"1.7.4\": \"ASSISTIDA\",\n    \"1.8.1\": \"ASSISTIDA\",\n    \"1.8.2\": \"ASSISTIDA\",\n    \"1.8.3\": \"ASSISTIDA\",\n    \"1.9.1\": \"ASSISTIDA\",\n    \"1.9.2\": \"ASSISTIDA\",\n    \"1.9.3\": \"ASSISTIDA\",\n    \"1.9.4\": \"ASSISTIDA\",\n    \"1.9.5\": \"ASSISTIDA\",\n    \"2.1.1\": \"ASSISTIDA\",\n    \"2.1.2\": \"HUMANA\",\n    \"2.2.1\": \"CONDICIONAL\",\n    \"2.2.2\": \"CONDICIONAL\",\n    \"2.2.3\": \"CONDICIONAL\",\n    \"2.3.1\": \"ASSISTIDA\",\n    \"2.3.2\": \"ASSISTIDA\",\n    \"2.3.3\": \"HUMANA\",\n    \"2.4.1\": \"HUMANA\",\n    \"2.4.2\": \"HUMANA\",\n    \"2.4.3\": \"ASSISTIDA\",\n    \"2.4.4\": \"ASSISTIDA\",\n    \"2.4.5\": \"HUMANA\",\n    \"2.5.1\": \"ASSISTIDA\",\n    \"2.5.2\": \"ASSISTIDA\",\n    \"2.5.3\": \"HUMANA\",\n    \"3.1.1\": \"HUMANA\",\n    \"3.2.1\": \"HUMANA\",\n    \"3.3.1\": \"ASSISTIDA\",\n    \"3.3.2\": \"ASSISTIDA\",\n    \"3.3.3\": \"ASSISTIDA\",\n    \"3.3.4\": \"AUTOMATICA\",\n    \"3.3.5\": \"HUMANA\",\n    \"3.4.1\": \"HUMANA\",\n    \"3.5.1\": \"HUMANA\",\n    \"3.5.2\": \"ASSISTIDA\",\n    \"3.6.1\": \"HUMANA\",\n    \"3.6.2\": \"AUTOMATICA\",\n    \"3.6.3\": \"AUTOMATICA\",\n    \"3.6.4\": \"CONDICIONAL\",\n    \"3.7.1\": \"ASSISTIDA\",\n    \"3.7.2\": \"ASSISTIDA\",\n    \"3.8.1\": \"CONDICIONAL\",\n    \"3.8.2\": \"CONDICIONAL\",\n    \"4.1.a\": \"ASSISTIDA\",\n    \"4.1.b\": \"ASSISTIDA\",\n    \"4.1.c\": \"AUTOMATICA\",\n    \"4.1.d\": \"HUMANA\",\n    \"4.10.a\": \"ASSISTIDA\",\n    \"4.10.b\": \"ASSISTIDA\",\n    \"4.10.c\": \"AUTOMATICA\",\n    \"4.10.d\": \"HUMANA\",\n    \"4.2.a\": \"ASSISTIDA\",\n    \"4.2.b\": \"ASSISTIDA\",\n    \"4.2.c\": \"AUTOMATICA\",\n    \"4.2.d\": \"HUMANA\",\n    \"4.3.a\": \"ASSISTIDA\",\n    \"4.3.b\": \"ASSISTIDA\",\n    \"4.3.c\": \"AUTOMATICA\",\n    \"4.3.d\": \"HUMANA\",\n    \"4.4.a\": \"ASSISTIDA\",\n    \"4.4.b\": \"ASSISTIDA\",\n    \"4.4.c\": \"AUTOMATICA\",\n    \"4.4.d\": \"HUMANA\",\n    \"4.5.a\": \"ASSISTIDA\",\n    \"4.5.b\": \"ASSISTIDA\",\n    \"4.5.c\": \"AUTOMATICA\",\n    \"4.5.d\": \"HUMANA\",\n    \"4.6.a\": \"ASSISTIDA\",\n    \"4.6.b\": \"ASSISTIDA\",\n    \"4.6.c\": \"AUTOMATICA\",\n    \"4.6.d\": \"HUMANA\",\n    \"4.7.a\": \"ASSISTIDA\",\n    \"4.7.b\": \"ASSISTIDA\",\n    \"4.7.c\": \"AUTOMATICA\",\n    \"4.7.d\": \"HUMANA\",\n    \"4.8.a\": \"ASSISTIDA\",\n    \"4.8.b\": \"ASSISTIDA\",\n    \"4.8.c\": \"AUTOMATICA\",\n    \"4.8.d\": \"HUMANA\",\n    \"4.9.a\": \"ASSISTIDA\",\n    \"4.9.b\": \"ASSISTIDA\",\n    \"4.9.c\": \"AUTOMATICA\",\n    \"4.9.d\": \"HUMANA\",\n    \"5.1.a\": \"ASSISTIDA\",\n    \"5.1.b\": \"ASSISTIDA\",\n    \"5.1.c\": \"AUTOMATICA\",\n    \"5.1.d\": \"HUMANA\",\n    \"5.2.a\": \"ASSISTIDA\",\n    \"5.2.b\": \"ASSISTIDA\",\n    \"5.2.c\": \"AUTOMATICA\",\n    \"5.2.d\": \"HUMANA\",\n    \"5.3.a\": \"ASSISTIDA\",\n    \"5.3.b\": \"ASSISTIDA\",\n    \"5.3.c\": \"AUTOMATICA\",\n    \"5.3.d\": \"HUMANA\",\n    \"5.4.a\": \"ASSISTIDA\",\n    \"5.4.b\": \"ASSISTIDA\",\n    \"5.4.c\": \"AUTOMATICA\",\n    \"5.4.d\": \"HUMANA\",\n    \"5.5.a\": \"ASSISTIDA\",\n    \"5.5.b\": \"ASSISTIDA\",\n    \"5.5.c\": \"AUTOMATICA\",\n    \"5.5.d\": \"HUMANA\",\n    \"5.6.a\": \"ASSISTIDA\",\n    \"5.6.b\": \"ASSISTIDA\",\n    \"5.6.c\": \"AUTOMATICA\",\n    \"5.6.d\": \"HUMANA\",\n    \"5.7.a\": \"ASSISTIDA\",\n    \"5.7.b\": \"ASSISTIDA\",\n    \"5.7.c\": \"AUTOMATICA\",\n    \"5.7.d\": \"HUMANA\",\n    \"6.1.a\": \"ASSISTIDA\",\n    \"6.1.b\": \"ASSISTIDA\",\n    \"6.1.c\": \"AUTOMATICA\",\n    \"6.1.d\": \"HUMANA\",\n    \"6.2.a\": \"ASSISTIDA\",\n    \"6.2.b\": \"ASSISTIDA\",\n    \"6.2.c\": \"AUTOMATICA\",\n    \"6.2.d\": \"HUMANA\",\n    \"6.3.a\": \"ASSISTIDA\",\n    \"6.3.b\": \"ASSISTIDA\",\n    \"6.3.c\": \"AUTOMATICA\",\n    \"6.3.d\": \"HUMANA\",\n    \"6.4.a\": \"ASSISTIDA\",\n    \"6.4.b\": \"ASSISTIDA\",\n    \"6.4.c\": \"AUTOMATICA\",\n    \"6.4.d\": \"HUMANA\",\n    \"6.5.a\": \"ASSISTIDA\",\n    \"6.5.b\": \"ASSISTIDA\",\n    \"6.5.c\": \"AUTOMATICA\",\n    \"6.5.d\": \"HUMANA\"\n  },\n  \"ok\": true,\n  \"plan\": \"plano-operacional.md\",\n  \"violations\": []\n}"
+    }
+  },
+  "schema_version": "1.0.0",
+  "stage": "before"
+}
