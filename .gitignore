@@ -3,4 +3,6 @@ __pycache__/
 .claude/
 .taskplane/
 .draft/
+base/
+
 logs.md
