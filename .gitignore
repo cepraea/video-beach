@@ -4,5 +4,6 @@ __pycache__/
 .taskplane/
 .draft/
 base/
+.venv/
 
 logs.md
