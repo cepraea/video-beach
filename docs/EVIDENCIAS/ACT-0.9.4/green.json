@@ -1,0 +1,17 @@
+{
+  "act": "ACT-0.9.4",
+  "command": [
+    "/tmp/claude-1000/s/882368487187/scratchpad/venv-poc/bin/python",
+    "poc/medicao/test_medicao.py"
+  ],
+  "duration_ms": 9435,
+  "exit_code": 0,
+  "expected": "success",
+  "matched": true,
+  "observed": "success",
+  "revision": "029839c5f81535de0289d0596b0d7ccf82da6ef6",
+  "schema_version": "1.0.0",
+  "stage": "green",
+  "stderr_sha256": "cccf477db741fce746775745dfb8f7142f19f90679551d81688024b46a2cbeb9",
+  "stdout_sha256": "6d7cc1e2cae16db2bae84c71a2bc925dc2b3b0a4fb7579d787d93ee083413442"
+}

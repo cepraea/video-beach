@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CEPRAEA PoC A — medição RNF-001 (tecla M)</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:1rem;max-width:60rem}
+  video{width:100%;max-height:50vh;background:#000}
+  #status{font-size:1.2rem;margin:.5rem 0;min-height:1.6em}
+  pre{background:#f3f3f3;padding:.5rem;overflow:auto}
+</style>
+</head>
+<body>
+<h1>PoC A (web local) — medição RNF-001</h1>
+<p>1) Escolha o vídeo local. 2) Clique na página. 3) Pressione <b>M</b> 100 vezes, sem descartar amostras.
+Ao completar, o arquivo <code>amostras-web.json</code> é baixado. Offline: nenhum recurso externo é usado.</p>
+<input id="arquivo" type="file" accept=".mp4,.mov,.webm">
+<button id="ensaio" type="button">Ensaio sintético (não vale como medição)</button>
+<video id="video" controls></video>
+<div id="status" role="status">Pressione M — 0/100</div>
+<pre id="resultado"></pre>
+<script>
+"use strict";
+const N = 100;
+const params = new URLSearchParams(location.search);
+const auto = params.get("auto") === "1";
+const amostras = [];
+let modo = "MANUAL";
+let nomeVideo = null, bytesVideo = null;
+let db = null;
+
+function abrirBanco() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("cepraea_poc_medicao_" + Date.now(), 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("marcadores", { keyPath: "id", autoIncrement: true });
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function gravar(posicao) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("marcadores", "readwrite", { durability: "strict" });
+    tx.objectStore("marcadores").add({ t: posicao, estado: "PENDENTE_DE_INTERVALO", criado_em: new Date().toISOString() });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+const proximoQuadro = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+async function marcar() {
+  const t0 = performance.now();
+  const posicao = document.getElementById("video").currentTime || 0;
+  await gravar(posicao);
+  const n = amostras.length + 1;
+  document.getElementById("status").textContent = `Marcador ${n}/${N} em ${posicao.toFixed(1)}s gravado`;
+  await proximoQuadro();
+  amostras.push(Math.round((performance.now() - t0) * 1000) / 1000);
+  if (amostras.length >= N) finalizar();
+}
+
+function p95(valores) {
+  const o = [...valores].sort((a, b) => a - b);
+  return o[Math.ceil(o.length * 0.95) - 1];
+}
+
+function finalizar() {
+  const resultado = {
+    stack: "web-indexeddb",
+    modo, valido_para_aceite: modo === "MANUAL",
+    criado_em: new Date().toISOString(),
+    fonte: { arquivo: nomeVideo, bytes: bytesVideo },
+    ambiente: { navegador: navigator.userAgent, plataforma: navigator.platform, nucleos: navigator.hardwareConcurrency, memoria_gb_aprox: navigator.deviceMemory || null },
+    samples_ms: amostras,
+  };
+  const texto = JSON.stringify(resultado, null, 2);
+  document.getElementById("resultado").textContent = texto;
+  document.getElementById("status").textContent = `Concluído: p95=${p95(amostras)} ms; máx=${Math.max(...amostras)} ms`;
+  document.body.dataset.concluido = "1";
+  if (!auto) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
+    a.download = "amostras-web.json";
+    a.click();
+  }
+}
+
+document.getElementById("arquivo").addEventListener("change", (ev) => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  nomeVideo = f.name; bytesVideo = f.size;
+  document.getElementById("video").src = URL.createObjectURL(f);
+});
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key.toLowerCase() === "m" && !ev.repeat && amostras.length < N && ev.target.tagName !== "INPUT") marcar();
+});
+
+async function ensaio() {
+  modo = "AUTO_ENSAIO";
+  for (let i = 0; i < N; i += 1) {
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "m" }));
+    while (amostras.length < i + 1) await new Promise((r) => setTimeout(r, 0));
+  }
+}
+document.getElementById("ensaio").addEventListener("click", ensaio);
+
+abrirBanco().then((d) => { db = d; if (auto) ensaio(); });
+</script>
+</body>
+</html>
