@@ -14,9 +14,8 @@ O script foi implementado em Python 3.10 ou superior, utilizando exclusivamente 
 
 ## Instruções de utilização no VS Code
 
-Salve o arquivo `buscar.py` na raiz do repositório.
-
-Abra o terminal integrado do VS Code e execute um dos comandos abaixo.
+1. Certifique-se de que o arquivo `buscar.py` está na raiz do repositório.
+2. Abra o terminal integrado do VS Code e execute um dos comandos abaixo.
 
 **Recuperação padrão:**
 

@@ -2,195 +2,195 @@
 
 Este arquivo trata da interação entre Davi Sermenho e Gemini (web) e contém informações sobreo **Sistema de Análise de Vídeo.**
 As informações, podem servir como, evidências, justificativas, intenção real, objetivos, contexto, decisões, especificações, requisitos
-As informações estão marcadas diretamente no texto para analise e criação de um registro que será utilizado por Claude Code e Codex no
-Vs code, responsáveis pela criação e implementação da plataforma.
+As informações estão marcadas diretamente no texto para analise e criação de um registro que será utilizado por Claude Code e Codex no Vs code, responsáveis pela criação e implementação da plataforma.
 
- ## ÍNDICE
+## ÍNDICE
+
 - [HISTÓRICO DE MENSAGENS COM O GEMINI](#histórico-de-mensagens-com-o-gemini)
   - [ÍNDICE](#índice)
-  - [USER-PRPT-001](#user-prpt-001)
-  - [GEMN-RSPT-001](#gemn-rspt-001)
+  - [\[USER-PRPT-001\]](#user-prpt-001)
+  - [\[GEMN-RSPT-001\]](#gemn-rspt-001)
     - [Tarefas que destravam o desenvolvimento do Sistema de Análise de Vídeo](#tarefas-que-destravam-o-desenvolvimento-do-sistema-de-análise-de-vídeo)
       - [1. Gerar o `CLAUDE.md` Canônico de Contenção (Imediata)](#1-gerar-o-claudemd-canônico-de-contenção-imediata)
       - [2. Especificação da Fatia Vertical 1: Ingestão de Vídeo e Intervalo de Jogo](#2-especificação-da-fatia-vertical-1-ingestão-de-vídeo-e-intervalo-de-jogo)
       - [3. Formalização do Contrato de Dados do Objeto `LANCE`](#3-formalização-do-contrato-de-dados-do-objeto-lance)
       - [4. Pacote Local de Fontes Essenciais (`docs/references/`)](#4-pacote-local-de-fontes-essenciais-docsreferences)
-  - [USER-PRPT-002](#user-prpt-002)
-  - [GEMN-RSPT-002](#gemn-rspt-002)
+  - [\[USER-PRPT-002\]](#user-prpt-002)
+  - [\[GEMN-RSPT-002\]](#gemn-rspt-002)
     - [1. CLAUDE.md *(Salvar na raiz do projeto)*](#1-claudemd-salvar-na-raiz-do-projeto)
     - [2. SPEC\_INGESTAO\_MVP.md *(Salvar em `docs/SPEC_INGESTAO_MVP.md`)*](#2-spec_ingestao_mvpmd-salvar-em-docsspec_ingestao_mvpmd)
     - [3. DATA\_CONTRACT\_LANCE.md *(Salvar em `docs/DATA_CONTRACT_LANCE.md`)*](#3-data_contract_lancemd-salvar-em-docsdata_contract_lancemd)
     - [4. ACCEPTANCE\_TESTS.feature *(Salvar em `tests/ACCEPTANCE_TESTS.feature`)*](#4-acceptance_testsfeature-salvar-em-testsacceptance_testsfeature)
     - [O Comando para Iniciar no VS Code](#o-comando-para-iniciar-no-vs-code)
-  - [USER-PRPT-003](#user-prpt-003)
-  - [GEMN-RSPT-003](#gemn-rspt-003)
-  - [USER-PRPT-004](#user-prpt-004)
-  - [GEMN-RSPT-004](#gemn-rspt-004)
+  - [\[USER-PRPT-003\]](#user-prpt-003)
+  - [\[GEMN-RSPT-003](#gemn-rspt-003)
+  - [\[USER-PRPT-004\]](#user-prpt-004)
+  - [\[GEMN-RSPT-004](#gemn-rspt-004)
     - [1. Avanços e Implementações Recentes (O que foi construído)](#1-avanços-e-implementações-recentes-o-que-foi-construído)
     - [2. Comparativo: Código Implementado × Visão do Treinador](#2-comparativo-código-implementado--visão-do-treinador)
     - [3. Pendências e Próximos Passos Recomendados](#3-pendências-e-próximos-passos-recomendados)
-  - [USER-PRPT-005](#user-prpt-005)
-  - [GEMN-RSPT-005](#gemn-rspt-005)
-  - [USER-PRPT-006](#user-prpt-006)
-  - [GEMN-RSPT-006](#gemn-rspt-006)
-  - [USER-PRPT-007](#user-prpt-007)
-  - [GEMN-RSPT-007](#gemn-rspt-007)
+  - [\[USER-PRPT-005\]](#user-prpt-005)
+  - [\[GEMN-RSPT-005](#gemn-rspt-005)
+  - [\[USER-PRPT-006\]](#user-prpt-006)
+  - [\[GEMN-RSPT-006](#gemn-rspt-006)
+  - [\[USER-PRPT-007\]](#user-prpt-007)
+  - [\[GEMN-RSPT-007\]](#gemn-rspt-007)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador)
     - [3. Pendências e Próximos Passos Prioritários](#3-pendências-e-próximos-passos-prioritários)
-  - [USER-PRPT-008](#user-prpt-008)
-  - [GEMN-RSPT-008](#gemn-rspt-008)
-  - [USER-PRPT-009](#user-prpt-009)
-  - [GEMN-RSPT-009](#gemn-rspt-009)
+  - [\[USER-PRPT-008\]](#user-prpt-008)
+  - [\[GEMN-RSPT-008\]](#gemn-rspt-008)
+  - [\[USER-PRPT-009\]](#user-prpt-009)
+  - [\[GEMN-RSPT-009\]](#gemn-rspt-009)
     - [Conclusão do Ciclo Inicial de Calibração](#conclusão-do-ciclo-inicial-de-calibração)
-  - [USER-PRPT-010](#user-prpt-010)
-  - [GEMN-RSPT-010](#gemn-rspt-010)
+  - [\[USER-PRPT-010\]](#user-prpt-010)
+  - [\[GEMN-RSPT-010\]](#gemn-rspt-010)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-1)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-1)
     - [3. Diagnóstico e Próximos Passos Prioritários](#3-diagnóstico-e-próximos-passos-prioritários)
-  - [USER-PRPT-011](#user-prpt-011)
-  - [GEMN-RSPT-011](#gemn-rspt-011)
+  - [\[USER-PRPT-011\]](#user-prpt-011)
+  - [\[GEMN-RSPT-011](#gemn-rspt-011)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-2)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-2)
     - [3. Diagnóstico e Próximos Passos Prioritários](#3-diagnóstico-e-próximos-passos-prioritários-1)
-  - [USER-PRPT-012](#user-prpt-012)
-  - [GEMN-RSPT-012](#gemn-rspt-012)
+  - [\[USER-PRPT-012](#user-prpt-012)
+  - [\[GEMN-RSPT-012](#gemn-rspt-012)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-3)
     - [2. Comparativo: Implementação na IDE × Visão do Treinador](#2-comparativo-implementação-na-ide--visão-do-treinador)
     - [3. Diagnóstico e Próximos Passos Prioritários](#3-diagnóstico-e-próximos-passos-prioritários-2)
-  - [USER-PRPT-013](#user-prpt-013)
-  - [GEMN-RSPT-013](#gemn-rspt-013)
+  - [\[USER-PRPT-013](#user-prpt-013)
+  - [\[GEMN-RSPT-013](#gemn-rspt-013)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-4)
     - [2. Comparativo: Implementação na IDE × Visão do Treinador](#2-comparativo-implementação-na-ide--visão-do-treinador-1)
     - [3. Diagnóstico e Próximos Passos Prioritários](#3-diagnóstico-e-próximos-passos-prioritários-3)
-  - [USER-PRPT-014](#user-prpt-014)
-  - [GEMN-RSPT-014](#gemn-rspt-014)
+  - [\[USER-PRPT-014](#user-prpt-014)
+  - [\[GEMN-RSPT-014](#gemn-rspt-014)
     - [1. O que EU REALMENTE EXECUTEI (Comprovado no histórico e no Drive)](#1-o-que-eu-realmente-executei-comprovado-no-histórico-e-no-drive)
     - [2. O que NÃO FOI EXECUTADO (A Implementação do Software)](#2-o-que-não-foi-executado-a-implementação-do-software)
     - [3. Esclarecimento sobre o "Sim, executadas agora mesmo" (24/09)](#3-esclarecimento-sobre-o-sim-executadas-agora-mesmo-2409)
     - [Como podemos resolver isso agora?](#como-podemos-resolver-isso-agora)
-  - [USER-PRPT-015](#user-prpt-015)
-  - [GEMN-RSPT-015](#gemn-rspt-015)
+  - [\[USER-PRPT-015](#user-prpt-015)
+  - [\[GEMN-RSPT-015](#gemn-rspt-015)
     - [O que já está funcionando na aplicação](#o-que-já-está-funcionando-na-aplicação)
-  - [USER-PRPT-016](#user-prpt-016)
-  - [GEMN-RSPT-016](#gemn-rspt-016)
+  - [\[USER-PRPT-016](#user-prpt-016)
+  - [\[GEMN-RSPT-016](#gemn-rspt-016)
     - [Cenário 1: Ingestão de transmissão longa do YouTube e recorte do jogo](#cenário-1-ingestão-de-transmissão-longa-do-youtube-e-recorte-do-jogo)
     - [Cenário 2: Importação de 3 vídeos locais gravados por celular (1º Set, 2º Set e Shoot-out)](#cenário-2-importação-de-3-vídeos-locais-gravados-por-celular-1º-set-2º-set-e-shoot-out)
     - [Cenário 3: Marcação rápida de lance com atalhos de teclado (`I` e `O`)](#cenário-3-marcação-rápida-de-lance-com-atalhos-de-teclado-i-e-o)
     - [Resumo de Rastreabilidade (MVP vs. Especificação Canônica)](#resumo-de-rastreabilidade-mvp-vs-especificação-canônica)
-  - [USER-PRPT-017](#user-prpt-017)
-  - [GEMN-RSPT-017](#gemn-rspt-017)
+  - [\[USER-PRPT-017](#user-prpt-017)
+  - [\[GEMN-RSPT-017](#gemn-rspt-017)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-5)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-3)
     - [3. Diagnóstico e Próximos Passos Prioritários](#3-diagnóstico-e-próximos-passos-prioritários-4)
-  - [USER-PRPT-018](#user-prpt-018)
-  - [GEMN-RSPT-018](#gemn-rspt-018)
+  - [\[USER-PRPT-018](#user-prpt-018)
+  - [\[GEMN-RSPT-018](#gemn-rspt-018)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-6)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-4)
     - [3. Pendências e Próximos Passos Prioritários](#3-pendências-e-próximos-passos-prioritários-1)
-  - [USER-PRPT-019](#user-prpt-019)
-  - [GEMN-RSPT-019](#gemn-rspt-019)
+  - [\[USER-PRPT-019](#user-prpt-019)
+  - [\[GEMN-RSPT-019](#gemn-rspt-019)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-7)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-5)
     - [3. Pendências e Próximos Passos Prioritários](#3-pendências-e-próximos-passos-prioritários-2)
-  - [USER-PRPT-020](#user-prpt-020)
-  - [GEMN-RSPT-020](#gemn-rspt-020)
+  - [\[USER-PRPT-020](#user-prpt-020)
+  - [\[GEMN-RSPT-020](#gemn-rspt-020)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-8)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-6)
     - [3. Pendências e Próximos Passos Prioritários](#3-pendências-e-próximos-passos-prioritários-3)
-  - [USER-PRPT-021](#user-prpt-021)
-  - [GEMN-RSPT-021](#gemn-rspt-021)
+  - [\[USER-PRPT-021](#user-prpt-021)
+  - [\[GEMN-RSPT-021](#gemn-rspt-021)
     - [1. O Delta da Semana (Novas Movimentações no Ecossistema)](#1-o-delta-da-semana-novas-movimentações-no-ecossistema-9)
     - [2. Comparativo: Implementação × Visão do Treinador](#2-comparativo-implementação--visão-do-treinador-7)
     - [3. Pendências e Próximos Passos Prioritários](#3-pendências-e-próximos-passos-prioritários-4)
-  - [USER-PRPT-022](#user-prpt-022)
-  - [GEMN-RSPT-022](#gemn-rspt-022)
+  - [\[USER-PRPT-022](#user-prpt-022)
+  - [\[GEMN-RSPT-022](#gemn-rspt-022)
     - [1. O que está sendo feito aqui](#1-o-que-está-sendo-feito-aqui)
     - [2. O que já está pronto hoje](#2-o-que-já-está-pronto-hoje)
     - [3. O que ainda falta fazer](#3-o-que-ainda-falta-fazer)
-  - [USER-PRPT-023](#user-prpt-023)
-  - [GEMN-RSPT-023](#gemn-rspt-023)
-  - [USER-PRPT-024](#user-prpt-024)
-  - [GEMN-RSPT-024](#gemn-rspt-024)
+  - [\[USER-PRPT-023](#user-prpt-023)
+  - [\[GEMN-RSPT-023](#gemn-rspt-023)
+  - [\[USER-PRPT-024](#user-prpt-024)
+  - [\[GEMN-RSPT-024](#gemn-rspt-024)
     - [O que já está dentro da pasta do VS Code](#o-que-já-está-dentro-da-pasta-do-vs-code)
     - [Como abrir e testar no VS Code](#como-abrir-e-testar-no-vs-code)
-  - [USER-PRPT-025](#user-prpt-025)
-  - [GEMN-RSPT-025](#gemn-rspt-025)
+  - [\[USER-PRPT-025](#user-prpt-025)
+  - [\[GEMN-RSPT-025](#gemn-rspt-025)
     - [O que avançou esta semana](#o-que-avançou-esta-semana)
     - [Código vs. Visão do Treinador](#código-vs-visão-do-treinador)
     - [Pendências e Próximos Passos](#pendências-e-próximos-passos)
-  - [USER-PRPT-026](#user-prpt-026)
-  - [GEMN-RSPT-026](#gemn-rspt-026)
+  - [\[USER-PRPT-026](#user-prpt-026)
+  - [\[GEMN-RSPT-026](#gemn-rspt-026)
     - [Por que esse erro apareceu com o seu link](#por-que-esse-erro-apareceu-com-o-seu-link)
     - [Como testar agora](#como-testar-agora)
-  - [USER-PRPT-027](#user-prpt-027)
-  - [GEMN-RSPT-027](#gemn-rspt-027)
+  - [\[USER-PRPT-027](#user-prpt-027)
+  - [\[GEMN-RSPT-027](#gemn-rspt-027)
     - [Como testar cada parte sem bloqueio](#como-testar-cada-parte-sem-bloqueio)
-  - [USER-PRPT-028](#user-prpt-028)
-  - [GEMN-RSPT-028](#gemn-rspt-028)
+  - [\[USER-PRPT-028](#user-prpt-028)
+  - [\[GEMN-RSPT-028](#gemn-rspt-028)
     - [1. Se o erro for `153` (bloqueio do Canvas ou `file://`)](#1-se-o-erro-for-153-bloqueio-do-canvas-ou-file)
     - [2. Se o erro for `101` ou `150` (dono do canal bloqueou incorporação) ou estiver sem internet](#2-se-o-erro-for-101-ou-150-dono-do-canal-bloqueou-incorporação-ou-estiver-sem-internet)
     - [3. Modo rápido sem baixar vídeo grande (sincronização manual)](#3-modo-rápido-sem-baixar-vídeo-grande-sincronização-manual)
-  - [USER-PRPT-029](#user-prpt-029)
-  - [GEMN-RSPT-029](#gemn-rspt-029)
+  - [\[USER-PRPT-029](#user-prpt-029)
+  - [\[GEMN-RSPT-029](#gemn-rspt-029)
     - [1. Por que a Parte 1 atual não faz isso sozinha](#1-por-que-a-parte-1-atual-não-faz-isso-sozinha)
     - [2. Como o software passa a fazer isso sozinho no seu notebook](#2-como-o-software-passa-a-fazer-isso-sozinho-no-seu-notebook)
     - [3. O que o software NÃO faz sozinho (por regra do projeto)](#3-o-que-o-software-não-faz-sozinho-por-regra-do-projeto)
-  - [USER-PRPT-030](#user-prpt-030)
-  - [GEMN-RSPT-030](#gemn-rspt-030)
+  - [\[USER-PRPT-030](#user-prpt-030)
+  - [\[GEMN-RSPT-030](#gemn-rspt-030)
     - [1. Seu computador precisa ficar ligado?](#1-seu-computador-precisa-ficar-ligado)
     - [2. Os vídeos precisam ficar baixados no seu computador?](#2-os-vídeos-precisam-ficar-baixados-no-seu-computador)
     - [3. Como o software acessa os vídeos do Drive (com precisão de análise)?](#3-como-o-software-acessa-os-vídeos-do-drive-com-precisão-de-análise)
-  - [USER-PRPT-031](#user-prpt-031)
-  - [GEMN-RSPT-031](#gemn-rspt-031)
+  - [\[USER-PRPT-031](#user-prpt-031)
+  - [\[GEMN-RSPT-031](#gemn-rspt-031)
     - [1. Google Drive para Computador (Modo Streaming no Windows, unidade `G:\`)](#1-google-drive-para-computador-modo-streaming-no-windows-unidade-g)
     - [2. Integração direta via Google Drive API (OAuth dentro do app web)](#2-integração-direta-via-google-drive-api-oauth-dentro-do-app-web)
     - [3. Captura de vídeos do YouTube direto para o Drive via Google Colab](#3-captura-de-vídeos-do-youtube-direto-para-o-drive-via-google-colab)
     - [4. Player incorporado direto do YouTube (via Live Server no VS Code)](#4-player-incorporado-direto-do-youtube-via-live-server-no-vs-code)
     - [Caminho mais seguro agora](#caminho-mais-seguro-agora)
-  - [USER-PRPT-032](#user-prpt-032)
-  - [GEMN-RSPT-032](#gemn-rspt-032)
-  - [USER-PRPT-033](#user-prpt-033)
-  - [GEMN-RSPT-033](#gemn-rspt-033)
+  - [\[USER-PRPT-032](#user-prpt-032)
+  - [\[GEMN-RSPT-032](#gemn-rspt-032)
+  - [\[USER-PRPT-033](#user-prpt-033)
+  - [\[GEMN-RSPT-033](#gemn-rspt-033)
     - [Como fica o fluxo 100% dentro da sua interface (sem abrir Colab)](#como-fica-o-fluxo-100-dentro-da-sua-interface-sem-abrir-colab)
     - [Resumo prático para você decidir](#resumo-prático-para-você-decidir)
-  - [USER-PRPT-034](#user-prpt-034)
-  - [GEMN-RSPT-034](#gemn-rspt-034)
+  - [\[USER-PRPT-034](#user-prpt-034)
+  - [\[GEMN-RSPT-034](#gemn-rspt-034)
     - [O que mudou na prática](#o-que-mudou-na-prática)
     - [Como rodar no seu Windows pelo VS Code](#como-rodar-no-seu-windows-pelo-vs-code)
-  - [USER-PRPT-035](#user-prpt-035)
-  - [GEMN-RSPT-035](#gemn-rspt-035)
+  - [\[USER-PRPT-035](#user-prpt-035)
+  - [\[GEMN-RSPT-035](#gemn-rspt-035)
     - [O que foi corrigido para o seu ambiente WSL:Ubuntu](#o-que-foi-corrigido-para-o-seu-ambiente-wslubuntu)
-  - [USER-PRPT-036](#user-prpt-036)
-  - [GEMN-RSPT-036](#gemn-rspt-036)
-  - [USER-PRPT-037](#user-prpt-037)
-  - [GEMN-RSPT-037](#gemn-rspt-037)
-  - [USER-PRPT-038](#user-prpt-038)
-  - [GEMN-RSPT-038](#gemn-rspt-038)
+  - [\[USER-PRPT-036](#user-prpt-036)
+  - [\[GEMN-RSPT-036](#gemn-rspt-036)
+  - [\[USER-PRPT-037](#user-prpt-037)
+  - [\[GEMN-RSPT-037](#gemn-rspt-037)
+  - [\[USER-PRPT-038](#user-prpt-038)
+  - [\[GEMN-RSPT-038](#gemn-rspt-038)
     - [1. Resolver o erro `Permission denied: '/mnt/g'`](#1-resolver-o-erro-permission-denied-mntg)
     - [2. Janela "Trust this folder in Claude Code?" (segunda imagem)](#2-janela-trust-this-folder-in-claude-code-segunda-imagem)
-  - [USER-PRPT-039](#user-prpt-039)
-  - [GEMN-RSPT-039](#gemn-rspt-039)
-  - [USER-PRPT-040](#user-prpt-040)
-  - [GEMN-RSPT-040](#gemn-rspt-040)
+  - [\[USER-PRPT-039](#user-prpt-039)
+  - [\[GEMN-RSPT-039](#gemn-rspt-039)
+  - [\[USER-PRPT-040](#user-prpt-040)
+  - [\[GEMN-RSPT-040](#gemn-rspt-040)
     - [O que ficou mapeado do documento](#o-que-ficou-mapeado-do-documento)
-  - [USER-PRPT-041](#user-prpt-041)
-  - [GEMN-RSPT-041](#gemn-rspt-041)
+  - [\[USER-PRPT-041](#user-prpt-041)
+  - [\[GEMN-RSPT-041](#gemn-rspt-041)
     - [1. Melhorias de Download Aplicadas (`[SOLUCAO_DOWNLOAD_001]`)](#1-melhorias-de-download-aplicadas-solucao_download_001)
     - [2. Google Chrome Normal do Windows no WSL](#2-google-chrome-normal-do-windows-no-wsl)
     - [3. Sistema de Contexto Mínimo no Repositório (padrão do `[RU]`)](#3-sistema-de-contexto-mínimo-no-repositório-padrão-do-ru)
     - [4. Sobre criar ou atualizar um documento autocontido](#4-sobre-criar-ou-atualizar-um-documento-autocontido)
-  - [USER-PRPT-042](#user-prpt-042)
-  - [GEMN-RSPT-042](#gemn-rspt-042)
+  - [\[USER-PRPT-042](#user-prpt-042)
+  - [\[GEMN-RSPT-042](#gemn-rspt-042)
     - [Comparação direta: Base de Conhecimento vs. Repositório (`[RU]`)](#comparação-direta-base-de-conhecimento-vs-repositório-ru)
     - [O que faz mais sentido fazer agora](#o-que-faz-mais-sentido-fazer-agora)
-  - [USER-PRPT-043](#user-prpt-043)
-  - [GEMN-RSPT-043](#gemn-rspt-043)
+  - [\[USER-PRPT-043](#user-prpt-043)
+  - [\[GEMN-RSPT-043](#gemn-rspt-043)
   - [1. O que está implementado no VS Code vs. visão do treinador](#1-o-que-está-implementado-no-vs-code-vs-visão-do-treinador)
   - [2. Movimentação no Google Drive nesta semana (12–18/12)](#2-movimentação-no-google-drive-nesta-semana-121812)
   - [3. Pendências em aberto](#3-pendências-em-aberto)
   - [4. Próximos passos recomendados](#4-próximos-passos-recomendados)
-  - [USER-PRPT-044](#user-prpt-044)
+  - [\[USER-PRPT-044](#user-prpt-044)
   - [1. O que o capítulo diz](#1-o-que-o-capítulo-diz)
   - [2. Achados que afetam a decisão](#2-achados-que-afetam-a-decisão)
   - [3. Inconsistências internas e com o resto da SPEC](#3-inconsistências-internas-e-com-o-resto-da-spec)
@@ -198,7 +198,7 @@ Vs code, responsáveis pela criação e implementação da plataforma.
   - [5. O que o meu PoC prova e não prova (com um problema que descobri agora)](#5-o-que-o-meu-poc-prova-e-não-prova-com-um-problema-que-descobri-agora)
   - [6. Pontos corretos no capítulo](#6-pontos-corretos-no-capítulo)
   - [7. O que isso implica](#7-o-que-isso-implica)
-  - [GEMN-RSPT-044](#gemn-rspt-044)
+  - [\[GEMN-RSPT-044](#gemn-rspt-044)
   - [Recomendações diretas para as 4 decisões (§7)](#recomendações-diretas-para-as-4-decisões-7)
     - [1. Regra de comparação entre stacks (`A1`) — critério de "menor custo total"](#1-regra-de-comparação-entre-stacks-a1--critério-de-menor-custo-total)
     - [2. Onde roda o portal das atletas e como cumprir custo zero (`A3` / `DEC-PEND-02`)](#2-onde-roda-o-portal-das-atletas-e-como-cumprir-custo-zero-a3--dec-pend-02)
@@ -206,20 +206,20 @@ Vs code, responsáveis pela criação e implementação da plataforma.
     - [4. Precisão do corte (FFmpeg `-c copy` vs. recodificação)](#4-precisão-do-corte-ffmpeg--c-copy-vs-recodificação)
   - [Prioridade das inconsistências internas (`I1–I9`)](#prioridade-das-inconsistências-internas-i1i9)
   - [Como consolidar isso agora](#como-consolidar-isso-agora)
-  - [USER-PRPT-045](#user-prpt-045)
-  - [GEMN-RSPT-045](#gemn-rspt-045)
+  - [\[USER-PRPT-045](#user-prpt-045)
+  - [\[GEMN-RSPT-045](#gemn-rspt-045)
     - [1. O gargalo real: o trilema do Portal (`DEC-PEND-02`)](#1-o-gargalo-real-o-trilema-do-portal-dec-pend-02)
     - [2. O problema da Estação Local (o único lado fácil de decidir agora)](#2-o-problema-da-estação-local-o-único-lado-fácil-de-decidir-agora)
     - [O que destrava tudo](#o-que-destrava-tudo)
-  - [USER-PRPT-046](#user-prpt-046)
-  - [GEMN-RSPT-046](#gemn-rspt-046)
+  - [\[USER-PRPT-046](#user-prpt-046)
+  - [\[GEMN-RSPT-046](#gemn-rspt-046)
   - [1. Comparação real dos free tiers (dezembro/2026)](#1-comparação-real-dos-free-tiers-dezembro2026)
   - [2. Arquitetura recomendada para fechar `ADR-002` e `DEC-PEND-02`](#2-arquitetura-recomendada-para-fechar-adr-002-e-dec-pend-02)
   - [3. Duas travas operacionais para registrar na ADR](#3-duas-travas-operacionais-para-registrar-na-adr)
   - [4. Como isso limpa sua auditoria do Capítulo 3](#4-como-isso-limpa-sua-auditoria-do-capítulo-3)
-  - [USER-PRPT-047](#user-prpt-047)
+  - [\[USER-PRPT-047](#user-prpt-047)
     - [Appendix C: Example Prompt for AI](#appendix-c-example-prompt-for-ai)
-  - [GEMN-RSPT-047](#gemn-rspt-047)
+  - [\[GEMN-RSPT-047](#gemn-rspt-047)
 - [ANMS — CEPRAEA Beach Pro: Fluxo de Análise de Vídeo e Portal das Atletas](#anms--cepraea-beach-pro-fluxo-de-análise-de-vídeo-e-portal-das-atletas)
   - [1. Foundation (Fundação)](#1-foundation-fundação)
     - [1.1 Background (Contexto)](#11-background-contexto)
@@ -243,16 +243,16 @@ Vs code, responsáveis pela criação e implementação da plataforma.
   - [4. Specification (Critérios de Aceite — Gherkin)](#4-specification-critérios-de-aceite--gherkin)
   - [5. Test Strategy (Estratégia de Testes)](#5-test-strategy-estratégia-de-testes)
   - [6. Design Principles Compliance (Conformidade de Projeto)](#6-design-principles-compliance-conformidade-de-projeto)
-  - [USER-PRPT-048](#user-prpt-048)
-  - [GEMN-RSPT-048](#gemn-rspt-048)
+  - [\[USER-PRPT-048](#user-prpt-048)
+  - [\[GEMN-RSPT-048](#gemn-rspt-048)
 
-## USER-PRPT-001
+## [USER-PRPT-001]
 
-<!-- Preencha os campos abaixo respondendo úmnica e exclusivamente em relação USER-PRPT-001. Caso não seja possível reposnder, preencha com N/A. As relações devem ser respondidas por exemplo: exemplifica, complementa, jusifica, preenche lacunas, contradiz, sobrepõe, exemplifica, reforça, aprofunda, valida. Acrescente esses campos em todos os USER-PRPT-XXX -->
-- Assunto tratado:
-- Escopo:
-- Objetivo:
-- Relação com outros IDs
+- Assunto tratado: Configuração do Especificador de Sistemas e do Rastreador de Projetos do CEPRAEA para apoiar o desenvolvimento do sistema de análise de vídeo.
+- Palavras-chave: #Especificador-de-Sistemas, #Rastreador-de-Projetos, #análise-de-vídeo, #CEPRAEA, #Claude-Code, #Codex
+- Escopo: Especificador para Claude Code e Codex e rastreador dos sistemas do CEPRAEA.
+- Objetivo: Configurar as duas tarefas e identificar ações que destravem o desenvolvimento.
+- Relação com outros IDs: É detalhado por [GEMN-RSPT-001](#gemn-rspt-001) e retomado em [USER-PRPT-002](#user-prpt-002) quanto ao início imediato.
 - message time: 2026-09-24 04:36:01
 
 Configure as tarefas:
@@ -264,12 +264,13 @@ Configure as tarefas:
 
 ---
 
-## GEMN-RSPT-001
-<!-- Preencha os campos abaixo respondendo úmnica e exclusivamente em relação USER-PRPT-001. Caso não seja possível reposnder, preencha com N/A. As relações devem ser respondidas por exemplo: exemplifica, complementa, jusifica, preenche lacunas, contradiz, sobrepõe, exemplifica, reforça, aprofunda, valida. Acrescente esses campos em todos os GEMN-RSPT-XXX -->
-- Assunto tratado:
-- Escopo:
-- Objetivo:
-- Relação com outros IDs
+## [GEMN-RSPT-001]
+
+- Assunto tratado: Configuração das tarefas de especificação e rastreamento, com prioridades para a ingestão de vídeo e o contrato de lance.
+- Palavras-chave: #Especificador-de-Sistemas, #Rastreador-de-Projetos, #CLAUDE-md, #ingestão-de-vídeo, #contrato-de-lance, #fontes-essenciais
+- Escopo: Agendamentos e quatro frentes iniciais: governança, ingestão, contrato do lance e fontes essenciais.
+- Objetivo: Responder ao pedido de configuração e orientar o início do desenvolvimento.
+- Relação com outros IDs: Responde a [USER-PRPT-001](#user-prpt-001) com tarefas prioritárias. Seus desdobramentos documentais aparecem em [GEMN-RSPT-002](#gemn-rspt-002).
 - message time: 2026-09-24 04:36:01
 
 Tudo pronto! As tarefas e os agendamentos foram devidamente configurados.
@@ -317,17 +318,27 @@ Podemos iniciar pela **geração do `CLAUDE.md`** ou pela **especificação da p
 
 ---
 
-## USER-PRPT-002
+## [USER-PRPT-002]
 
-message time: 2026-09-24 04:38:57
+- Assunto tratado: Pedido de execução imediata das tarefas preparatórias para a primeira entrega do sistema de análise de vídeo.
+- Palavras-chave: #tarefas-preparatórias, #execução-imediata, #Parte-1, #ingestão-de-vídeo
+- Escopo: Ações de preparação para a primeira entrega do sistema de vídeo.
+- Objetivo: Saber se as tarefas sugeridas podem ser executadas naquele momento.
+- Relação com outros IDs: Aprofunda [GEMN-RSPT-001](#gemn-rspt-001) ao questionar o prazo das ações. [GEMN-RSPT-014](#gemn-rspt-014) esclarece o sentido da execução relatada em [GEMN-RSPT-002](#gemn-rspt-002).
+- message time: 2026-09-24 04:38:57
 
 Essas tarefas não podem ser executadas agora?
 
 ---
 
-## GEMN-RSPT-002
+## [GEMN-RSPT-002]
 
-message time: 2026-09-24 04:38:57
+- Assunto tratado: Documentação e instruções para implementar no VS Code a primeira versão web local do sistema de análise de vídeo, com ingestão de arquivos locais e links do YouTube, reprodução, marcação de intervalos de jogo e persistência no IndexedDB.
+- Palavras-chave: #ingestão-de-vídeo, #YouTube, #arquivos-locais, #player-unificado, #marcação-de-intervalos, #IndexedDB, #contrato-de-dados-do-lance, #testes-de-aceitação
+- Escopo: Governança, especificação da ingestão, contrato do lance, testes de aceitação e comando para o VS Code.
+- Objetivo: Disponibilizar os materiais iniciais e orientar a implementação da primeira fatia.
+- Relação com outros IDs: Concretiza parte das ações de [GEMN-RSPT-001](#gemn-rspt-001) e responde a [USER-PRPT-002](#user-prpt-002). [GEMN-RSPT-014](#gemn-rspt-014) delimita o que foi executado.
+- message time: 2026-09-24 04:38:57
 
 **Sim, executadas agora mesmo.**
 
@@ -485,17 +496,27 @@ http://googleusercontent.com/action_card_content/5c5ee770-5769-4918-b82d-85c5e04
 
 ---
 
-## USER-PRPT-003
+## [USER-PRPT-003]
 
-message time: 2026-09-24 04:42:33
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-09-24 04:42:33
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-003
+## [GEMN-RSPT-003]
 
-message time: 2026-09-24 04:42:33
+- Assunto tratado: Consolidação das fontes canônicas da Parte 1 de ingestão e marcação temporal e das regras de atuação de Claude Code e Codex.
+- Palavras-chave: #fontes-canônicas, #ingestão-de-vídeo, #marcação-temporal, #governança-de-agentes, #especificação-ANMS, #Claude-Code-e-Codex
+- Escopo: Arquitetura, fontes da especificação de vídeo, modelo de especificação e instruções do repositório.
+- Objetivo: Usar as fontes relatadas como base para consolidar a Parte 1 ou ajustar a orquestração dos agentes.
+- Relação com outros IDs: Complementa [GEMN-RSPT-001](#gemn-rspt-001) ao relacionar as fontes utilizadas para especificar a primeira fatia.
+- message time: 2026-09-24 04:42:33
 
 <span data-ref="GEMN-RSPT-003">
 
@@ -536,17 +557,27 @@ Podemos:
 
 ---
 
-## USER-PRPT-004
+## [USER-PRPT-004]
 
-message time: 2026-09-25 17:03:38
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-09-25 17:03:38
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-004
+## [GEMN-RSPT-004]
 
-message time: 2026-09-25 17:03:38
+- Assunto tratado: Balanço do protótipo do cronograma de competição e da preparação para implementar a primeira fatia de ingestão de vídeo.
+- Palavras-chave: #cronograma-de-competição, #protótipo-v0-13, #ingestão-de-vídeo, #VS-Code, #taxonomias-pendentes
+- Escopo: Protótipo do cronograma, preparação documental do vídeo e pendências de validação e taxonomia.
+- Objetivo: Comparar o avanço com a visão do treinador e priorizar a implementação da primeira fatia do vídeo.
+- Relação com outros IDs: Exemplifica a rotina de rastreamento descrita em [GEMN-RSPT-001](#gemn-rspt-001) e retoma a preparação documental de [GEMN-RSPT-002](#gemn-rspt-002).
+- message time: 2026-09-25 17:03:38
 
 Aqui está o balanço semanal consolidado do desenvolvimento dos sistemas do CEPRAEA, comparando o avanço prático observado no ambiente de trabalho com as diretrizes e a visão de treinador:
 
@@ -594,17 +625,27 @@ Nas últimas sessões, o desenvolvimento avançou em duas frentes de grande impa
 
 ---
 
-## USER-PRPT-005
+## [USER-PRPT-005]
 
-message time: 2026-09-29 10:26:16
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-09-29 10:26:16
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-005
+## [GEMN-RSPT-005]
 
-message time: 2026-09-29 10:26:16
+- Assunto tratado: Consulta sobre a preferência por resumo na tela ou relatório Markdown após cada implementação de Claude Code e Codex no VS Code.
+- Palavras-chave: #formato-de-entrega, #Claude-Code, #Codex, #VS-Code, #resumo-de-implementação, #relatório-de-auditoria
+- Escopo: Resumo na tela ou relatório de auditoria em Markdown após ciclos de implementação.
+- Objetivo: Elicitar o formato de acompanhamento preferido pelo usuário.
+- Relação com outros IDs: Exemplifica o acompanhamento de calibração anunciado em [GEMN-RSPT-001](#gemn-rspt-001).
+- message time: 2026-09-29 10:26:16
 
 Olá, Davi! Este é o nosso primeiro acompanhamento programado para calibrar suas diretrizes de trabalho e afinar como os agentes devem operar com você.
 
@@ -619,17 +660,27 @@ Com a sua resposta, atualizarei a sua habilidade de instruções (`gemini-spark-
 
 ---
 
-## USER-PRPT-006
+## [USER-PRPT-006]
 
-message time: 2026-10-02 10:10:14
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-02 10:10:14
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-006
+## [GEMN-RSPT-006]
 
-message time: 2026-10-02 10:10:14
+- Assunto tratado: Consulta sobre como apresentar análises de vídeo às atletas: clipes no celular, sessão tática coletiva ou combinação dos dois.
+- Palavras-chave: #feedback-às-atletas, #clipes-individuais, #sessão-tática-coletiva, #celular, #coleções-de-lances
+- Escopo: Recortes individuais no celular, sessão coletiva ou combinação dos dois formatos.
+- Objetivo: Elicitar a prioridade para o futuro módulo de feedback e coleções.
+- Relação com outros IDs: Exemplifica a calibração de [GEMN-RSPT-001](#gemn-rspt-001) e complementa a discussão sobre compartilhamento de [GEMN-RSPT-023](#gemn-rspt-023).
+- message time: 2026-10-02 10:10:14
 
 Olá, Davi! Passando para o nosso segundo acompanhamento programado para refinar suas diretrizes e os requisitos do ecossistema do CEPRAEA.
 
@@ -645,17 +696,27 @@ Sua resposta definirá a prioridade de exportação e a estrutura do módulo de 
 
 ---
 
-## USER-PRPT-007
+## [USER-PRPT-007]
 
-message time: 2026-10-02 17:26:14
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-02 17:26:14
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-007
+## [GEMN-RSPT-007]
 
-message time: 2026-10-02 17:26:14
+- Assunto tratado: Balanço da agenda competitiva do CEPRAEA, da governança de agentes e da proposta de usar o elenco canônico no cadastro de lances.
+- Palavras-chave: #agenda-competitiva, #governança-de-agentes, #elenco-canônico, #associação-atleta-lance, #ingestão-de-vídeo
+- Escopo: Base de competições, diretrizes para os agentes e uso do elenco no sistema de vídeo.
+- Objetivo: Identificar o avanço e priorizar a execução da primeira fatia no VS Code.
+- Relação com outros IDs: Dá continuidade ao balanço de [GEMN-RSPT-004](#gemn-rspt-004) e complementa [GEMN-RSPT-001](#gemn-rspt-001) com a proposta de vincular atletas aos lances.
+- message time: 2026-10-02 17:26:14
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, abrangendo as movimentações registradas entre 25 de setembro e 02 de outubro de 2026:
 
@@ -700,17 +761,27 @@ Durante esta semana, o trabalho concentrou-se no fortalecimento da **base operac
 
 ---
 
-## USER-PRPT-008
+## [USER-PRPT-008]
 
-message time: 2026-10-06 10:50:37
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-06 10:50:37
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-008
+## [GEMN-RSPT-008]
 
-message time: 2026-10-06 10:50:37
+- Assunto tratado: Consulta sobre a escolha entre uma aplicação de vídeo estática com IndexedDB e um projeto com React, Vite e TypeScript para execução local.
+- Palavras-chave: #aplicação-web-local, #HTML-estático, #IndexedDB, #React, #Vite, #TypeScript
+- Escopo: Interface web estática com IndexedDB ou projeto baseado em framework com servidor de desenvolvimento.
+- Objetivo: Identificar o nível de instalação e operação adequado à rotina do treinador.
+- Relação com outros IDs: Aprofunda a ingestão via interface web proposta em [GEMN-RSPT-001](#gemn-rspt-001) e antecede a discussão de arquitetura em [GEMN-RSPT-020](#gemn-rspt-020).
+- message time: 2026-10-06 10:50:37
 
 Olá, Davi! Passando para o nosso acompanhamento programado desta terça-feira para calibrar suas preferências e o direcionamento dos agentes.
 
@@ -725,17 +796,27 @@ Sua resposta será incluída no arquivo de governança `CLAUDE.md` e nas diretri
 
 ---
 
-## USER-PRPT-009
+## [USER-PRPT-009]
 
-message time: 2026-10-09 10:37:53
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-09 10:37:53
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-009
+## [GEMN-RSPT-009]
 
-message time: 2026-10-09 10:37:53
+- Assunto tratado: Consulta sobre o formato do scout à beira da quadra e registro do fim do ciclo inicial de perguntas de calibração.
+- Palavras-chave: #scout-à-beira-da-quadra, #cartão-tático, #tabela-analítica, #calibração-de-preferências, #acompanhamento-semanal
+- Escopo: Cartão tático de consulta rápida, scout detalhado e situação dos agendamentos.
+- Objetivo: Elicitar a apresentação mais útil à beira da quadra e registrar o encerramento do acompanhamento inicial.
+- Relação com outros IDs: Conclui o ciclo de calibração anunciado em [GEMN-RSPT-001](#gemn-rspt-001) e registra a continuidade dos balanços semanais.
+- message time: 2026-10-09 10:37:53
 
 Olá, Davi! Passando para o nosso acompanhamento programado desta sexta-feira.
 
@@ -749,6 +830,7 @@ Para fechar o mapeamento dos requisitos práticos do **Sistema de Análise e Sco
 ---
 
 ### Conclusão do Ciclo Inicial de Calibração
+
 Com este contato, completamos o período de **duas semanas de acompanhamento inicial (*continuous onboarding*)**. Como o objetivo de mapeamento básico das suas preferências e diretrizes de trabalho foi cumprido, **concluí e encerrei esta rotina pontual de perguntas de calibração** para não gerar ruído no seu dia a dia.
 
 O agendamento semanal **"Rastrear sistemas do CEPRAEA"** (às sextas-feiras, por volta das 17:00) permanece **ativo** para acompanhar o avanço das implementações na IDE e os próximos passos práticos dos projetos.
@@ -757,17 +839,27 @@ Você pode responder a qualquer uma das perguntas anteriores ou solicitar novos 
 
 ---
 
-## USER-PRPT-010
+## [USER-PRPT-010]
 
-message time: 2026-10-09 17:31:23
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-09 17:31:23
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-010
+## [GEMN-RSPT-010]
 
-message time: 2026-10-09 17:31:23
+- Assunto tratado: Balanço da formalização das regras do handebol de praia e proposta de aplicá-las aos testes de aceitação da primeira fatia de vídeo.
+- Palavras-chave: #Modelo-Formal-Unificado-das-Regras, #handebol-de-praia, #testes-de-aceitação, #registros-de-decisão, #VS-Code
+- Escopo: Modelo de regras esportivas, registros de decisões, base institucional e início da implementação do vídeo.
+- Objetivo: Priorizar o desenvolvimento da primeira fatia e a ligação entre regras formalizadas e critérios de aceitação.
+- Relação com outros IDs: Continua [GEMN-RSPT-007](#gemn-rspt-007) e propõe enriquecer os testes apresentados em [GEMN-RSPT-002](#gemn-rspt-002).
+- message time: 2026-10-09 17:31:23
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, abrangendo as movimentações e avanços registrados entre 02 e 09 de outubro de 2026:
 
@@ -820,17 +912,27 @@ Para evitar o acúmulo excessivo de refinamento teórico antes de testar a prime
 
 ---
 
-## USER-PRPT-011
+## [USER-PRPT-011]
 
-message time: 2026-10-16 17:08:33
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-16 17:08:33
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-011
+## [GEMN-RSPT-011]
 
-message time: 2026-10-16 17:08:33
+- Assunto tratado: Balanço da reutilização do histórico de interações com IA na governança do projeto e da preparação para implementar o player de vídeo local.
+- Palavras-chave: #histórico-de-interações-com-IA, #governança-da-memória, #CLAUDE-md, #player-web-local, #primeira-fatia-de-vídeo
+- Escopo: Reutilização do histórico de interações, governança no `CLAUDE.md`, elenco e primeira fatia de vídeo.
+- Objetivo: Orientar o uso do contexto histórico e a implementação do player após as tarefas de competição.
+- Relação com outros IDs: Continua [GEMN-RSPT-010](#gemn-rspt-010) e aprofunda a governança de contexto prevista em [GEMN-RSPT-001](#gemn-rspt-001).
+- message time: 2026-10-16 17:08:33
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, abrangendo os avanços e registros ocorridos entre 09 e 16 de outubro de 2026:
 
@@ -889,17 +991,27 @@ Para destravar o software esportivo de forma pragmática:
 
 ---
 
-## USER-PRPT-012
+## [USER-PRPT-012]
 
-message time: 2026-10-23 17:21:10
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-23 17:21:10
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-012
+## [GEMN-RSPT-012]
 
-message time: 2026-10-23 17:21:10
+- Assunto tratado: Balanço da auditoria do ambiente de agentes no VS Code e da definição da primeira funcionalidade de vídeo no documento-mestre.
+- Palavras-chave: #auditoria-do-VS-Code, #governança-de-agentes, #documento-mestre, #primeira-funcionalidade-de-vídeo, #referências-de-mercado
+- Escopo: Ambiente dos agentes, documento-mestre, análise de necessidades, referências e teste da primeira funcionalidade.
+- Objetivo: Priorizar uma primeira funcionalidade no documento-mestre e iniciar a implementação no ambiente auditado.
+- Relação com outros IDs: Continua [GEMN-RSPT-011](#gemn-rspt-011) e reforça a necessidade de executar na IDE as especificações de [GEMN-RSPT-002](#gemn-rspt-002).
+- message time: 2026-10-23 17:21:10
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, abrangendo a evolução registrada entre 16 e 23 de outubro de 2026:
 
@@ -955,17 +1067,27 @@ Os passos recomendados para a próxima semana são:
 
 ---
 
-## USER-PRPT-013
+## [USER-PRPT-013]
 
-message time: 2026-10-30 17:27:00
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-10-30 17:27:00
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-013
+## [GEMN-RSPT-013]
 
-message time: 2026-10-30 17:27:00
+- Assunto tratado: Balanço do guia do NotebookLM, da ampliação do cadastro esportivo e da pendência de implementar a primeira fatia de ingestão de vídeo no VS Code.
+- Palavras-chave: #NotebookLM, #cadastro-do-handebol-de-praia, #fontes-de-conhecimento, #ingestão-de-vídeo, #implementação-no-VS-Code
+- Escopo: Guia do NotebookLM, base do handebol de praia, calendário e pendência de programar a primeira fatia.
+- Objetivo: Orientar consultas às fontes e priorizar a codificação da primeira entrega de vídeo.
+- Relação com outros IDs: Continua [GEMN-RSPT-012](#gemn-rspt-012) e reforça a separação entre preparação documental e desenvolvimento esclarecida em [GEMN-RSPT-014](#gemn-rspt-014).
+- message time: 2026-10-30 17:27:00
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, abrangendo a evolução registrada entre 23 e 30 de outubro de 2026:
 
@@ -1024,17 +1146,27 @@ Para a próxima semana, as prioridades recomendadas são:
 
 ---
 
-## USER-PRPT-014
+## [USER-PRPT-014]
 
-message time: 2026-11-02 01:14:17
+- Assunto tratado: Verificação, no histórico, da execução das tarefas de especificação, acompanhamento e desenvolvimento do sistema de análise de vídeo.
+- Palavras-chave: #histórico-de-execução, #documentação-de-projeto, #agendamentos, #implementação-do-sistema-de-vídeo
+- Escopo: Histórico das tarefas de especificação, acompanhamento e desenvolvimento do software.
+- Objetivo: Confirmar quais tarefas foram efetivamente realizadas pelo Gemini.
+- Relação com outros IDs: Retoma [USER-PRPT-001](#user-prpt-001) e questiona a execução declarada em [GEMN-RSPT-002](#gemn-rspt-002).
+- message time: 2026-11-02 01:14:17
 
 Analise o histórico . Você executou essas tarefas?
 
 ---
 
-## GEMN-RSPT-014
+## [GEMN-RSPT-014]
 
-message time: 2026-11-02 01:14:17
+- Assunto tratado: Esclarecimento do que o Gemini fez no Workspace, do que ainda faltava codificar no VS Code e da proposta de um protótipo do player em HTML único.
+- Palavras-chave: #Google-Workspace, #agendamentos, #documentação-de-partida, #implementação-no-VS-Code, #protótipo-HTML
+- Escopo: Preparação e agendamentos no Workspace, limites de acesso ao VS Code e proposta de um protótipo autossuficiente.
+- Objetivo: Distinguir o trabalho documental relatado da codificação na IDE e oferecer uma forma de testar a aplicação.
+- Relação com outros IDs: Responde a [USER-PRPT-014](#user-prpt-014) e corrige a leitura de que [GEMN-RSPT-002](#gemn-rspt-002) representava software já implementado.
+- message time: 2026-11-02 01:14:17
 
 Analisando o histórico completo de ponta a ponta, a resposta precisa ser dividida com total transparência em duas partes: **SIM para as tarefas de especificação e governança no Workspace**, mas **NÃO para a codificação física do software**.
 
@@ -1093,17 +1225,27 @@ Deseja que eu gere o arquivo executável da aplicação dessa forma?
 
 ---
 
-## USER-PRPT-015
+## [USER-PRPT-015]
 
-message time: 2026-11-02 01:16:10
+- Assunto tratado: Aceite da geração do protótipo web em HTML único para ingestão, reprodução e marcação de vídeo.
+- Palavras-chave: #protótipo-web, #HTML-único, #ingestão-de-vídeo, #player, #marcação-de-intervalos
+- Escopo: Geração da aplicação em HTML autossuficiente para teste no navegador.
+- Objetivo: Autorizar a preparação do protótipo executável proposto.
+- Relação com outros IDs: Confirma a proposta feita em [GEMN-RSPT-014](#gemn-rspt-014). [GEMN-RSPT-015](#gemn-rspt-015) apresenta o protótipo.
+- message time: 2026-11-02 01:16:10
 
 Sim
 
 ---
 
-## GEMN-RSPT-015
+## [GEMN-RSPT-015]
 
-message time: 2026-11-02 01:16:10
+- Assunto tratado: Apresentação do protótipo web de ingestão de vídeos locais e do YouTube, recorte de jogos, marcação de lances e persistência no navegador.
+- Palavras-chave: #protótipo-web, #YouTube, #vídeos-locais, #recorte-de-jogo, #marcação-de-lances, #IndexedDB, #verificador-de-aceitação
+- Escopo: Ingestão, player, marcação, persistência no navegador, exportação e verificador de aceitação.
+- Objetivo: Apresentar a aplicação descrita no histórico como pronta para experimentar no navegador.
+- Relação com outros IDs: Atende ao aceite de [USER-PRPT-015](#user-prpt-015), concretiza a proposta de [GEMN-RSPT-014](#gemn-rspt-014) e é detalhado por [GEMN-RSPT-016](#gemn-rspt-016).
+- message time: 2026-11-02 01:16:10
 
 CEPRAEA Beach Pro — Análise de Vídeo e Marcação de Lances (MVP Fatia 1)
 
@@ -1122,17 +1264,27 @@ Você já pode testar os comandos diretamente na janela ao lado ou baixar o arqu
 
 ---
 
-## USER-PRPT-016
+## [USER-PRPT-016]
 
-message time: 2026-11-02 01:25:39
+- Assunto tratado: Pedido de detalhamento dos três testes de aceitação do protótipo de ingestão e marcação de vídeo.
+- Palavras-chave: #testes-de-aceitação, #verificador-integrado, #protótipo-de-vídeo, #Gherkin
+- Escopo: Os três cenários citados no verificador integrado à primeira versão.
+- Objetivo: Entender o que é verificado em cada cenário.
+- Relação com outros IDs: Aprofunda [GEMN-RSPT-015](#gemn-rspt-015) ao pedir os detalhes dos cenários apresentados em [GEMN-RSPT-016](#gemn-rspt-016).
+- message time: 2026-11-02 01:25:39
 
 Quais são esses cenários?
 
 ---
 
-## GEMN-RSPT-016
+## [GEMN-RSPT-016]
 
-message time: 2026-11-02 01:25:39
+- Assunto tratado: Detalhamento dos testes de aceitação de recorte de uma transmissão do YouTube, importação de três vídeos de celular e marcação de lances por teclado.
+- Palavras-chave: #Gherkin, #testes-de-aceitação, #recorte-de-transmissão, #YouTube, #vídeos-de-celular, #atalhos-I-e-O
+- Escopo: Recorte de transmissão do YouTube, importação de vídeos por período e marcação rápida por teclado.
+- Objetivo: Explicar os comportamentos verificados e sua correspondência com a especificação do protótipo.
+- Relação com outros IDs: Responde a [USER-PRPT-016](#user-prpt-016), aprofunda [GEMN-RSPT-015](#gemn-rspt-015) e remete aos artefatos de aceitação apresentados em [GEMN-RSPT-002](#gemn-rspt-002).
+- message time: 2026-11-02 01:25:39
 
 Os **3 cenários de teste de aceitação** implementados na aba **3. Verificador BDD (Gherkin)** da aplicação são os cenários formais definidos em [ACCEPTANCE_TESTS.feature](https://docs.google.com/document/d/1stsPjItPGX4GfUqLTtM1Ad1Bob2yEug7KJJNBtSRvmA/edit?usp=drivesdk&ouid=104315278318378623383), derivados diretamente dos requisitos de [SPEC_INGESTAO_MVP.md](https://docs.google.com/document/d/1DT0wuruOukKu1siENHqV0_N9-PiBVoTjpUJYl2HThKo/edit?usp=drivesdk&ouid=104315278318378623383) e dos esquemas de [DATA_CONTRACT_LANCE.md](https://docs.google.com/document/d/1e0abMY0n5fJmntaeIvsVT7t7eQSLVDRxDGkzC7ugpQU/edit?usp=drivesdk&ouid=104315278318378623383).
 
@@ -1195,17 +1347,27 @@ Se quiser, posso expandir essa suíte executável dentro da aplicação para inc
 
 ---
 
-## USER-PRPT-017
+## [USER-PRPT-017]
 
-message time: 2026-11-06 17:07:32
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-11-06 17:07:32
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-017
+## [GEMN-RSPT-017]
 
-message time: 2026-11-06 17:07:32
+- Assunto tratado: Balanço da entrega do protótipo de ingestão e marcação, da auditoria dos cenários de aceitação e da proposta de teste com um jogo real.
+- Palavras-chave: #protótipo-de-vídeo, #ingestão-e-marcação, #auditoria-de-cenários, #testes-de-aceitação, #jogo-real
+- Escopo: Primeira fatia executável, auditoria dos cenários de comportamento e preparação esportiva.
+- Objetivo: Registrar o avanço relatado e priorizar teste com um jogo real e saneamento documental.
+- Relação com outros IDs: Continua [GEMN-RSPT-013](#gemn-rspt-013) e propõe validação prática adicional ao protótipo e aos cenários de [GEMN-RSPT-015](#gemn-rspt-015) e [GEMN-RSPT-016](#gemn-rspt-016).
+- message time: 2026-11-06 17:07:32
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, abrangendo as movimentações e auditorias registradas entre 30 de outubro e 06 de novembro de 2026:
 
@@ -1255,17 +1417,27 @@ Os passos recomendados para a próxima semana são:
 
 ---
 
-## USER-PRPT-018
+## [USER-PRPT-018]
 
-message time: 2026-11-13 17:11:16
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-11-13 17:11:16
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-018
+## [GEMN-RSPT-018]
 
-message time: 2026-11-13 17:11:16
+- Assunto tratado: Balanço da migração do desenvolvimento para GitHub Codespaces, da expansão da base de scouting e do teste proposto para o protótipo de vídeo.
+- Palavras-chave: #GitHub-Codespaces, #ambiente-isolado, #base-de-scouting, #ontologia-de-desempenho, #protótipo-de-vídeo
+- Escopo: GitHub Codespaces, base de scouting, ontologia de desempenho e operação competitiva.
+- Objetivo: Orientar a verificação da primeira fatia no ambiente em nuvem descrito e a revisão das fontes.
+- Relação com outros IDs: Continua [GEMN-RSPT-017](#gemn-rspt-017) e acrescenta um ambiente alternativo para testar o protótipo de [GEMN-RSPT-015](#gemn-rspt-015).
+- message time: 2026-11-13 17:11:16
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, cobrindo o delta registrado entre **06 e 13 de novembro de 2026**:
 
@@ -1317,17 +1489,27 @@ Esta semana trouxe uma definição estrutural crítica para o ambiente de códig
 
 ---
 
-## USER-PRPT-019
+## [USER-PRPT-019]
 
-message time: 2026-11-20 17:08:37
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-11-20 17:08:37
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-019
+## [GEMN-RSPT-019]
 
-message time: 2026-11-20 17:08:37
+- Assunto tratado: Balanço da revisão normativa do CEPRAEA Beach Pro e da necessidade de alinhar o protótipo de vídeo à especificação v1.0.0.
+- Palavras-chave: #CEPRAEA-Beach-Pro, #especificação-v1-0-0, #protótipo-de-vídeo, #revisão-documental, #evidências-de-mercado
+- Escopo: Revisão do CEPRAEA Beach Pro, evidências de mercado, operação esportiva e versão `v1.0.0`.
+- Objetivo: Priorizar a atualização do protótipo conforme a especificação relatada como aprovada.
+- Relação com outros IDs: Continua [GEMN-RSPT-018](#gemn-rspt-018) e avalia a evolução necessária do protótipo de [GEMN-RSPT-015](#gemn-rspt-015).
+- message time: 2026-11-20 17:08:37
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, cobrindo o delta registrado entre **13 e 20 de novembro de 2026**:
 
@@ -1380,17 +1562,27 @@ Esta semana concentrou um volume expressivo de formalização técnica sob norma
 
 ---
 
-## USER-PRPT-020
+## [USER-PRPT-020]
 
-message time: 2026-11-27 17:48:39
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-11-27 17:48:39
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-020
+## [GEMN-RSPT-020]
 
-message time: 2026-11-27 17:48:39
+- Assunto tratado: Comparação entre o protótipo de vídeo com IndexedDB e a arquitetura de processamento local com FFmpeg e SQLite, com pendências de regressão.
+- Palavras-chave: #IndexedDB, #FFmpeg, #SQLite, #arquitetura-de-vídeo, #especificação-v3-0, #regressão
+- Escopo: Especificação v3, terminologia tática, regressão e escolha entre o protótipo no navegador e FFmpeg com SQLite.
+- Objetivo: Identificar decisões arquiteturais e lacunas que impedem a convergência da implementação.
+- Relação com outros IDs: Continua [GEMN-RSPT-019](#gemn-rspt-019) e antecipa a revisão dos critérios de arquitetura em [USER-PRPT-044](#user-prpt-044).
+- message time: 2026-11-27 17:48:39
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, cobrindo o delta registrado entre **20 e 27 de novembro de 2026**:
 
@@ -1443,17 +1635,27 @@ Durante esta semana, o ecossistema consolidou a **modelagem tática oficial do C
 
 ---
 
-## USER-PRPT-021
+## [USER-PRPT-021]
 
-message time: 2026-12-04 17:44:26
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-12-04 17:44:26
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-021
+## [GEMN-RSPT-021]
 
-message time: 2026-12-04 17:44:26
+- Assunto tratado: Balanço da arquitetura de scout automático e da escolha pendente entre o protótipo no navegador e uma solução com domínio Python.
+- Palavras-chave: #scout-automático, #protótipo-no-navegador, #domínio-Python, #testes-de-domínio, #Google-Colab, #decisão-de-arquitetura
+- Escopo: Arquitetura do scout automático, experimentos em nuvem, requisitos e implementação do domínio Python.
+- Objetivo: Distinguir o protótipo do navegador da arquitetura proposta e encaminhar os próximos passos técnicos.
+- Relação com outros IDs: Continua [GEMN-RSPT-020](#gemn-rspt-020) e oferece parte do contexto retomado em [GEMN-RSPT-022](#gemn-rspt-022).
+- message time: 2026-12-04 17:44:26
 
 Aqui está o balanço semanal consolidado dos sistemas do CEPRAEA, cobrindo o delta registrado entre **27 de novembro e 04 de dezembro de 2026**:
 
@@ -1508,17 +1710,27 @@ Esta semana consolidou uma definição arquitetural profunda para o **motor auto
 
 ---
 
-## USER-PRPT-022
+## [USER-PRPT-022]
 
-message time: 2026-12-11 12:42:04
+- Assunto tratado: Pedido de balanço do sistema de análise de vídeo, com entregas disponíveis e trabalho pendente.
+- Palavras-chave: #estado-do-projeto, #entregas-do-sistema-de-vídeo, #pendências-de-desenvolvimento
+- Escopo: Atividades em curso, entregas prontas e trabalho restante.
+- Objetivo: Recuperar a visão do andamento após um período sem acompanhar o projeto.
+- Relação com outros IDs: Retoma o acompanhamento exemplificado em [GEMN-RSPT-021](#gemn-rspt-021) e pede a consolidação apresentada em [GEMN-RSPT-022](#gemn-rspt-022).
+- message time: 2026-12-11 12:42:04
 
 O que está sendo feito aqui? Não acompanhei nada. O que era pronto? O que falta ainda fazer?
 
 ---
 
-## GEMN-RSPT-022
+## [GEMN-RSPT-022]
 
-message time: 2026-12-11 12:42:04
+- Assunto tratado: Balanço dos documentos e do protótipo de análise de vídeo já apresentados, da escolha de arquitetura pendente e da implementação oficial no VS Code.
+- Palavras-chave: #documentos-de-partida, #protótipo-no-Canvas, #sistema-de-análise-de-vídeo, #decisão-de-arquitetura, #VS-Code
+- Escopo: Documentação, protótipo no Canvas, decisões de arquitetura e implementação oficial pendente.
+- Objetivo: Dar ao usuário uma visão do trabalho relatado, do que está disponível para teste e do que falta.
+- Relação com outros IDs: Responde a [USER-PRPT-022](#user-prpt-022), consolida [GEMN-RSPT-002](#gemn-rspt-002) e [GEMN-RSPT-015](#gemn-rspt-015) e prepara a divisão proposta em [GEMN-RSPT-023](#gemn-rspt-023).
+- message time: 2026-12-11 12:42:04
 
 ### 1. O que está sendo feito aqui
 
@@ -1568,17 +1780,27 @@ Quer que eu pause o agendamento semanal das sextas-feiras por enquanto, ou prefe
 
 ---
 
-## USER-PRPT-023
+## [USER-PRPT-023]
 
-message time: 2026-12-11 12:58:03
+- Assunto tratado: Pedido para desenvolver o sistema de análise de vídeo por etapas, começando por uma entrega que possa ser usada na prática.
+- Palavras-chave: #entregas-por-etapas, #sistema-de-análise-de-vídeo, #validação-prática
+- Escopo: Prioridade imediata de obter um sistema que funcione na prática.
+- Objetivo: Conduzir o desenvolvimento em partes para chegar a uma primeira entrega funcional.
+- Relação com outros IDs: Define o encaminhamento após [GEMN-RSPT-022](#gemn-rspt-022). [GEMN-RSPT-023](#gemn-rspt-023) propõe a divisão em três partes.
+- message time: 2026-12-11 12:58:03
 
 Vamos por partes pois eu preciso fazer o sistema do vídeo funcionar
 
 ---
 
-## GEMN-RSPT-023
+## [GEMN-RSPT-023]
 
-message time: 2026-12-11 12:58:03
+- Assunto tratado: Proposta de desenvolver o sistema de análise de vídeo em três entregas voltadas à ingestão e reprodução, à marcação e ao backup de lances, e à revisão e ao compartilhamento.
+- Palavras-chave: #ingestão-de-vídeo, #player, #marcação-de-lances, #backup, #compartilhamento-com-atletas, #validação-com-vídeo-real
+- Escopo: Ingestão e player, marcação e backup, revisão e compartilhamento, com escolha do formato da primeira entrega.
+- Objetivo: Priorizar uma entrega funcional que possa ser testada com vídeo real antes das próximas etapas.
+- Relação com outros IDs: Responde a [USER-PRPT-023](#user-prpt-023) e transforma as pendências de [GEMN-RSPT-022](#gemn-rspt-022) em uma sequência de entregas.
+- message time: 2026-12-11 12:58:03
 
 Para fazer o sistema de vídeo funcionar na prática, o caminho mais seguro é deixar temporariamente de lado as arquiteturas complexas (Python, PostgreSQL, visão computacional) e construir em **3 partes enxutas**, validando cada uma com vídeo real antes de passar para a próxima:
 
@@ -1595,17 +1817,27 @@ Para eu já te entregar a **Parte 1** funcionando agora: você prefere que eu ge
 
 ---
 
-## USER-PRPT-024
+## [USER-PRPT-024]
 
-message time: 2026-12-11 13:34:00
+- Assunto tratado: Escolha da pasta estruturada da Parte 1 do sistema de vídeo para continuar a implementação no VS Code com Claude Code e Codex.
+- Palavras-chave: #Parte-1, #pasta-estruturada, #VS-Code, #Claude-Code, #Codex
+- Escopo: Artefatos da primeira parte preparados para continuar com Claude Code e Codex.
+- Objetivo: Receber o projeto em formato editável e executável no ambiente de desenvolvimento.
+- Relação com outros IDs: Seleciona a segunda opção de [GEMN-RSPT-023](#gemn-rspt-023). [GEMN-RSPT-024](#gemn-rspt-024) descreve a entrega.
+- message time: 2026-12-11 13:34:00
 
 ou uma pasta estruturada para você abrir no VS Code e continuar com o Claude Code/Codex
 
 ---
 
-## GEMN-RSPT-024
+## [GEMN-RSPT-024]
 
-message time: 2026-12-11 13:34:00
+- Assunto tratado: Entrega relatada da Parte 1 de ingestão, reprodução e marcação de intervalos de jogo em uma pasta modular para o VS Code.
+- Palavras-chave: #Parte-1, #ingestão-de-vídeo, #player, #recorte-de-jogo, #VideoSource, #MatchSourceInterval, #pasta-modular
+- Escopo: Governança, especificação, contratos de dados, aplicação modular e instruções de teste no VS Code.
+- Objetivo: Orientar a abertura, execução e validação do player e do recorte de jogo.
+- Relação com outros IDs: Atende à escolha de [USER-PRPT-024](#user-prpt-024) entre os formatos oferecidos em [GEMN-RSPT-023](#gemn-rspt-023). Seu teste motiva [USER-PRPT-026](#user-prpt-026).
+- message time: 2026-12-11 13:34:00
 
 CEPRAEA Beach Pro — Parte 1: Player Real & Recorte de Jogo
 
@@ -1634,17 +1866,27 @@ Teste o player local, um link do YouTube e o recorte de intervalo: assim que voc
 
 ---
 
-## USER-PRPT-025
+## [USER-PRPT-025]
 
-message time: 2026-12-11 17:19:11
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-12-11 17:19:11
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-025
+## [GEMN-RSPT-025]
 
-message time: 2026-12-11 17:19:11
+- Assunto tratado: Balanço da entrega modular do player e do recorte de jogo, dos testes práticos pendentes e das taxonomias de lance ainda por definir.
+- Palavras-chave: #Parte-1, #player, #recorte-de-jogo, #VS-Code, #teste-prático, #taxonomias-de-lance
+- Escopo: Pacote para o VS Code, documentação do ambiente, validação prática e taxonomias pendentes.
+- Objetivo: Registrar a transição relatada para uma primeira entrega e indicar o que falta verificar.
+- Relação com outros IDs: Continua o rastreamento de [GEMN-RSPT-021](#gemn-rspt-021) e reforça as instruções de validação de [GEMN-RSPT-024](#gemn-rspt-024).
+- message time: 2026-12-11 17:19:11
 
 **Balanço semanal (sexta-feira, 11/12/2026):** o sistema de vídeo do CEPRAEA saiu da fase apenas documental com a entrega da **Parte 1 (Player Real & Recorte de Jogo)** empacotada para o VS Code, enquanto a base de conhecimento do seu ambiente local foi formalizada no Drive hoje.
 
@@ -1669,9 +1911,14 @@ message time: 2026-12-11 17:19:11
 
 ---
 
-## USER-PRPT-026
+## [USER-PRPT-026]
 
-message time: 2026-12-12 06:03:25
+- Assunto tratado: Falha de incorporação de uma transmissão do YouTube ao inserir o link no player da Parte 1.
+- Palavras-chave: #YouTube-Live, #player-incorporado, #mensagem-de-bloqueio, #Live-Server, #vídeo-local
+- Escopo: Teste da Parte 1 com o link informado e a mensagem exibida pelo player.
+- Objetivo: Registrar o bloqueio encontrado ao inserir o link para orientar o diagnóstico.
+- Relação com outros IDs: Concretiza o teste proposto em [GEMN-RSPT-024](#gemn-rspt-024) e fornece o sintoma analisado em [GEMN-RSPT-026](#gemn-rspt-026).
+- message time: 2026-12-12 06:03:25
 
 Ao inserir o link do YouTube apareceu a mensagem: 
 
@@ -1682,9 +1929,14 @@ https://www.youtube.com/live/-DtTuQnAEi8?is=qRliwYIHbD86d84C
 
 ---
 
-## GEMN-RSPT-026
+## [GEMN-RSPT-026]
 
-message time: 2026-12-12 06:03:25
+- Assunto tratado: Diagnóstico inicial do bloqueio do player do YouTube, considerando o ambiente da página e a restrição de incorporação do canal.
+- Palavras-chave: #YouTube-IFrame-Player, #Live-Server, #file, #Canvas, #erro-153, #erros-101-e-150
+- Escopo: Ambiente de execução, restrições do canal e exibição do código do player.
+- Objetivo: Diferenciar causas possíveis e obter o código de erro em novo teste.
+- Relação com outros IDs: Responde a [USER-PRPT-026](#user-prpt-026). O código registrado em [USER-PRPT-027](#user-prpt-027) permite aprofundar o diagnóstico.
+- message time: 2026-12-12 06:03:25
 
 CEPRAEA Beach Pro — Parte 1: Player Real & Recorte de Jogo
 
@@ -1708,17 +1960,27 @@ O formato do link (`[https://www.youtube.com/live/-DtTuQnAEi8?is=qRliwYIHbD86d84
 
 ---
 
-## USER-PRPT-027
+## [USER-PRPT-027]
 
-message time: 2026-12-12 06:06:28
+- Assunto tratado: Identificação do erro 153 do YouTube.
+- Palavras-chave: #YouTube, #erro-153, #incorporação-de-vídeo
+- Escopo: Código retornado pelo player no teste do link.
+- Objetivo: Informar o código específico da falha de incorporação.
+- Relação com outros IDs: Complementa [USER-PRPT-026](#user-prpt-026) e responde à orientação de capturar o código em [GEMN-RSPT-026](#gemn-rspt-026).
+- message time: 2026-12-12 06:06:28
 
 Deu erro 153
 
 ---
 
-## GEMN-RSPT-027
+## [GEMN-RSPT-027]
 
-message time: 2026-12-12 06:06:28
+- Assunto tratado: Diagnóstico do erro 153 do YouTube no Canvas, atribuído à falta de `Referer`, com orientação para testar o player pelo Live Server.
+- Palavras-chave: #YouTube, #erro-153, #Canvas, #Referer, #Live-Server, #vídeo-local
+- Escopo: Cabeçalho `Referer`, teste do YouTube pelo Live Server e teste de arquivo local no Canvas.
+- Objetivo: Explicar a causa atribuída ao erro e indicar como testar cada fonte.
+- Relação com outros IDs: Responde a [USER-PRPT-027](#user-prpt-027) e especifica uma das hipóteses levantadas em [GEMN-RSPT-026](#gemn-rspt-026).
+- message time: 2026-12-12 06:06:28
 
 Isso confirma exatamente o motivo: você está testando dentro da **prévia do Canvas no aplicativo do Gemini** (como mostra a tela), e o **erro 153** do YouTube significa **"cabeçalho Referer ausente/bloqueado"**.
 
@@ -1732,17 +1994,27 @@ Por segurança, o visualizador do Canvas no Gemini roda a página dentro de um a
 
 ---
 
-## USER-PRPT-028
+## [USER-PRPT-028]
 
-message time: 2026-12-12 06:11:03
+- Assunto tratado: Pedido de um caminho alternativo para analisar a transmissão quando o player não consegue abri-la pelo link do YouTube.
+- Palavras-chave: #YouTube, #falha-de-incorporação, #acesso-alternativo-ao-vídeo, #continuidade-da-análise
+- Escopo: Continuidade da análise de vídeo quando a incorporação falha.
+- Objetivo: Identificar um caminho para acessar a mídia e continuar trabalhando.
+- Relação com outros IDs: Aprofunda [GEMN-RSPT-027](#gemn-rspt-027) ao pedir uma solução para o caso de indisponibilidade pelo link.
+- message time: 2026-12-12 06:11:03
 
 Qual a solução para esse caso, quando não é possível acessar através do link?
 
 ---
 
-## GEMN-RSPT-028
+## [GEMN-RSPT-028]
 
-message time: 2026-12-12 06:11:03
+- Assunto tratado: Alternativas à incorporação bloqueada do YouTube: executar via Live Server, reproduzir um arquivo local ou sincronizar a marcação manualmente.
+- Palavras-chave: #bloqueio-de-incorporação, #Live-Server, #arquivo-local, #YouTube-Studio, #yt-dlp, #sincronização-manual
+- Escopo: Live Server, reprodução por arquivo local e sincronização manual com o vídeo aberto à parte.
+- Objetivo: Oferecer alternativas conforme o tipo de bloqueio e a disponibilidade da mídia.
+- Relação com outros IDs: Responde a [USER-PRPT-028](#user-prpt-028) e complementa o diagnóstico de [GEMN-RSPT-027](#gemn-rspt-027) com caminhos de contingência.
+- message time: 2026-12-12 06:11:03
 
 Existem três caminhos práticos dependendo do motivo do bloqueio, todos sem custo e sem API paga:
 
@@ -1764,17 +2036,27 @@ Se quiser, posso já adicionar um botão **"Abrir no YouTube ↗"** no aviso de 
 
 ---
 
-## USER-PRPT-029
+## [USER-PRPT-029]
 
-message time: 2026-12-12 06:13:13
+- Assunto tratado: Pergunta sobre a automação, pelo sistema de análise, da obtenção de vídeos quando a reprodução pelo link falha.
+- Palavras-chave: #automação-de-ingestão, #obtenção-de-vídeo, #YouTube, #intervenção-manual
+- Escopo: Responsabilidade do software pelos passos manuais de obtenção de vídeo.
+- Objetivo: Esclarecer se o sistema deverá executar sozinho o fluxo de ingestão.
+- Relação com outros IDs: Questiona a dependência de intervenção manual nos caminhos de [GEMN-RSPT-028](#gemn-rspt-028).
+- message time: 2026-12-12 06:13:13
 
 esse sistema de análise é um software que deverá fazer tudo isso sozinho?
 
 ---
 
-## GEMN-RSPT-029
+## [GEMN-RSPT-029]
 
-message time: 2026-12-12 06:13:13
+- Assunto tratado: Proposta de automatizar a obtenção de vídeos do YouTube com um serviço Python local ligado à interface de análise.
+- Palavras-chave: #ingestão-automatizada, #YouTube, #serviço-Python-local, #download-pela-interface, #autoridade-tática-do-treinador
+- Escopo: Limites da versão no navegador, serviço Python e responsabilidade humana pela análise tática.
+- Objetivo: Descrever como o sistema poderia automatizar a obtenção de mídia a partir da interface.
+- Relação com outros IDs: Responde a [USER-PRPT-029](#user-prpt-029) e desenvolve a alternativa manual descrita em [GEMN-RSPT-028](#gemn-rspt-028).
+- message time: 2026-12-12 06:13:13
 
 **Sim — na versão final de Estação Local no seu computador, o software deve resolver isso sozinho nos bastidores, sem você precisar digitar comando no terminal.**
 
@@ -1798,17 +2080,27 @@ Você prefere testar primeiro esse link no **Live Server do VS Code** para ver s
 
 ---
 
-## USER-PRPT-030
+## [USER-PRPT-030]
 
-message time: 2026-12-12 06:18:21
+- Assunto tratado: Consulta sobre guardar vídeos online no Google Drive Workspace e acessá-los com o notebook desligado.
+- Palavras-chave: #Google-Drive-Workspace, #5-TB, #acervo-online, #armazenamento-de-vídeos, #notebook-desligado
+- Escopo: Downloads, disponibilidade com o computador desligado e uso do Google Drive Workspace como acervo.
+- Objetivo: Saber onde os vídeos ficam e se o sistema pode acessá-los online sem manter o notebook ligado.
+- Relação com outros IDs: Aprofunda [GEMN-RSPT-029](#gemn-rspt-029) ao deslocar a discussão da automação da captura para a disponibilidade dos arquivos.
+- message time: 2026-12-12 06:18:21
 
 Os vídeos serão baixados para o meu computador? Meu computador terá que ficar ligado e conectado a internet para poder acessar esses vídeos? Não é possível gravá-los no meu Google Drive do Workspace com 5T de espaço disponível, e eles permanecerem 100% on-line e acessíveis para o software?
 
 ---
 
-## GEMN-RSPT-030
+## [GEMN-RSPT-030]
 
-message time: 2026-12-12 06:18:21
+- Assunto tratado: Proposta de usar o Google Drive Workspace como acervo online para vídeos do YouTube e do celular, com acesso independente do notebook ligado.
+- Palavras-chave: #Google-Drive-Workspace, #5-TB, #acervo-de-vídeos, #modo-streaming, #arquivos-do-celular, #acesso-das-atletas
+- Escopo: Captura do YouTube, envio de arquivos do celular, acesso em modo streaming e reprodução de clipes pelas atletas.
+- Objetivo: Explicar em quais etapas o notebook precisa estar ligado e como o software acessaria os vídeos.
+- Relação com outros IDs: Responde a [USER-PRPT-030](#user-prpt-030) e complementa o motor local de [GEMN-RSPT-029](#gemn-rspt-029) com alternativas de armazenamento.
+- message time: 2026-12-12 06:18:21
 
 **Sim — é totalmente possível guardar todos os vídeos nos 5 TB do seu Google Drive do Workspace e mantê-los 100% online, sem precisar deixar seu computador ligado nem lotar o SSD do notebook.**
 
@@ -1836,17 +2128,27 @@ Você prefere seguir usando o **Google Drive para Computador (modo streaming no 
 
 ---
 
-## USER-PRPT-031
+## [USER-PRPT-031]
 
-message time: 2026-12-12 06:24:29
+- Assunto tratado: Pedido de recomendações, justificativas e garantias para cada alternativa de ingestão, armazenamento e reprodução de vídeo.
+- Palavras-chave: #comparação-de-alternativas, #justificativas-técnicas, #garantias, #ingestão-de-vídeo, #armazenamento, #reprodução
+- Escopo: Recomendações, justificativas e garantias de cada alternativa discutida.
+- Objetivo: Obter critérios para comparar as opções e decidir entre elas.
+- Relação com outros IDs: Aprofunda [GEMN-RSPT-030](#gemn-rspt-030). A comparação é apresentada em [GEMN-RSPT-031](#gemn-rspt-031).
+- message time: 2026-12-12 06:24:29
 
 Quais são recomendações para cada alternativa individualmente? Quais são as justificativas para cada recomendação individualmente? Quais são as garantias justificáveis?
 
 ---
 
-## GEMN-RSPT-031
+## [GEMN-RSPT-031]
 
-message time: 2026-12-12 06:24:29
+- Assunto tratado: Comparação entre Drive para computador, integração pela API do Drive, captura pelo Colab e reprodução incorporada do YouTube.
+- Palavras-chave: #Google-Drive-para-Computador, #Google-Drive-API, #OAuth, #Google-Colab, #YouTube-incorporado, #garantias
+- Escopo: Drive para computador, integração por API, captura via Colab e incorporação do YouTube.
+- Objetivo: Justificar recomendações por alternativa e explicitar as condições de funcionamento discutidas.
+- Relação com outros IDs: Responde a [USER-PRPT-031](#user-prpt-031), detalha as opções de [GEMN-RSPT-030](#gemn-rspt-030) e fornece base para a escolha em [USER-PRPT-032](#user-prpt-032).
+- message time: 2026-12-12 06:24:29
 
 Aqui está a análise individual de cada alternativa, com o que vale fazer agora, o porquê técnico e o que pode ser garantido de forma realista para o seu cenário (notebook Windows com SSD de 477 GB, 8 GB de RAM, Google Drive Workspace de 5 TB e custo zero de APIs).
 
@@ -1889,17 +2191,27 @@ Quer que eu já prepare um **notebook pronto do Google Colab** (para você só c
 
 ---
 
-## USER-PRPT-032
+## [USER-PRPT-032]
 
-message time: 2026-12-12 06:32:35
+- Assunto tratado: Proposta de guardar no Google Drive uma cópia de cada vídeo analisado para reduzir o risco de perda do link do YouTube.
+- Palavras-chave: #preservação-de-vídeo, #Google-Drive, #indisponibilidade-do-YouTube, #continuidade-da-análise, #marcações
+- Escopo: Escolha histórica de guardar uma cópia no Drive para reduzir a dependência do link original.
+- Objetivo: Confirmar se a cópia preserva o acesso ao material e a utilidade das marcações.
+- Relação com outros IDs: Seleciona um caminho entre as alternativas de [GEMN-RSPT-031](#gemn-rspt-031). A escolha do Drive é revertida em [USER-PRPT-045](#user-prpt-045).
+- message time: 2026-12-12 06:32:35
 
 A decisão passa a ser baixar o vídeo para o Drive pois a qualquer momento ele pode parar de funcionar, correndo risco de eu não conseguir nem analisar ou então após analisar o vídeo desaparecer. Correto?
 
 ---
 
-## GEMN-RSPT-032
+## [GEMN-RSPT-032]
 
-message time: 2026-12-12 06:32:35
+- Assunto tratado: Justificativa para manter cópias dos vídeos do YouTube no Drive e preservar a associação com os intervalos e lances marcados.
+- Palavras-chave: #cópia-do-vídeo, #Google-Drive, #risco-de-indisponibilidade-do-YouTube, #marcações, #preservação-do-acervo
+- Escopo: Risco de perder acesso ao link, uso do Drive à época e proposta de captura no Colab.
+- Objetivo: Explicar por que uma cópia de referência preserva a continuidade da análise.
+- Relação com outros IDs: Responde a [USER-PRPT-032](#user-prpt-032) e reforça a recomendação de acervo de [GEMN-RSPT-031](#gemn-rspt-031). A proposta de Colab motiva [USER-PRPT-033](#user-prpt-033).
+- message time: 2026-12-12 06:32:35
 
 **Correto — decisão 100% acertada.**
 
@@ -1914,18 +2226,28 @@ Para você não precisar usar terminal nem gastar a memória do seu notebook nes
 
 ---
 
-## USER-PRPT-033
+## [USER-PRPT-033]
 
-message time: 2026-12-12 06:35:00
+- Assunto tratado: Dúvida sobre onde inserir o link do YouTube e se a interface aciona o Google Colab para realizar o download.
+- Palavras-chave: #Google-Colab, #interface-do-CEPRAEA, #inserção-de-URL, #automação-de-download
+- Escopo: Local de inserção do link e responsabilidade por disparar a captura.
+- Objetivo: Distinguir o fluxo manual no Colab do fluxo integrado à interface.
+- Relação com outros IDs: Pede esclarecer a proposta de notebook apresentada em [GEMN-RSPT-032](#gemn-rspt-032).
+- message time: 2026-12-12 06:35:00
 
 Esta foi a parte que me gerou dúvidas:
 Eu tenho que entrar no Google Colab para colar o link ou eu colo link na interface e a interface cola no Google Colab que faz todos os trabalho?
 
 ---
 
-## GEMN-RSPT-033
+## [GEMN-RSPT-033]
 
-message time: 2026-12-12 06:35:00
+- Assunto tratado: Comparação entre colar o link do YouTube manualmente no Colab e baixar pela interface do CEPRAEA com o motor Python local.
+- Palavras-chave: #Google-Colab, #interface-do-CEPRAEA, #motor-Python-local, #download-do-YouTube, #pasta-G
+- Escopo: Submissão manual do link no Colab ou captura pelo motor Python local com destino no Drive.
+- Objetivo: Permitir a escolha entre uso de ferramenta separada e fluxo integrado ao sistema.
+- Relação com outros IDs: Responde a [USER-PRPT-033](#user-prpt-033), esclarece a proposta de [GEMN-RSPT-032](#gemn-rspt-032) e apresenta a opção escolhida em [USER-PRPT-034](#user-prpt-034).
+- message time: 2026-12-12 06:35:00
 
 **Com o Google Colab, você teria que abrir a aba do Colab e colar o link lá** — uma página web do CEPRAEA não consegue acionar o Google Colab automaticamente nos bastidores (o Google não libera API gratuita para disparo automático no Colab sem você abrir o notebook e clicar em executar).
 
@@ -1945,9 +2267,14 @@ Você prefere que o **motor local faça tudo direto pela interface** (salvando n
 
 ---
 
-## USER-PRPT-034
+## [USER-PRPT-034]
 
-message time: 2026-12-12 06:43:35
+- Assunto tratado: Escolha do motor local para baixar, com uma única URL, um ou vários jogos do CEPRAEA para o Drive e aceitar arquivos do celular ou computador.
+- Palavras-chave: #motor-local, #URL-única, #fila-de-downloads, #transmissões-do-YouTube, #Google-Drive, #arquivos-locais
+- Escopo: Destino no Drive à época, vídeo integral, um ou vários jogos em uma transmissão e importação de arquivos do celular ou computador.
+- Objetivo: Iniciar todos os downloads desejados com uma única inserção da URL e manter a entrada por arquivo local.
+- Relação com outros IDs: Seleciona o motor local de [GEMN-RSPT-033](#gemn-rspt-033) e amplia o escopo de ingestão tratado em [GEMN-RSPT-023](#gemn-rspt-023).
+- message time: 2026-12-12 06:43:35
 
 O motor local faça tudo direto pela interface (salvando na pasta G:\ do Google Drive no seu Windows).
 
@@ -1964,9 +2291,14 @@ A outra forma de envio de vídeo seria enviar o arquivo do meu celular ou do meu
 
 ---
 
-## GEMN-RSPT-034
+## [GEMN-RSPT-034]
 
-message time: 2026-12-12 06:43:35
+- Assunto tratado: Entrega relatada do motor local com três modos de download do YouTube, fila de jogos por URL única, destino no Drive e abertura no player.
+- Palavras-chave: #motor-local, #server-py, #download-integral, #download-por-intervalo, #fila-de-jogos, #Google-Drive, #player
+- Escopo: Motor local, fila sequencial e repetição de downloads, abertura no player e importação de arquivos locais.
+- Objetivo: Descrever a entrega relatada dos modos de ingestão solicitados e orientar o teste.
+- Relação com outros IDs: Atende a [USER-PRPT-034](#user-prpt-034) e detalha o motor proposto em [GEMN-RSPT-033](#gemn-rspt-033). As instruções de ambiente são revistas em [GEMN-RSPT-035](#gemn-rspt-035).
+- message time: 2026-12-12 06:43:35
 
 CEPRAEA Beach Pro — Parte 1: Player Real & Recorte de Jogo
 
@@ -2001,9 +2333,14 @@ Quando testar com o seu link da live no VS Code rodando `python server.py`, me d
 
 ---
 
-## USER-PRPT-035
+## [USER-PRPT-035]
 
-message time: 2026-12-12 08:01:13
+- Assunto tratado: Inconsistência entre a instalação documentada para Windows e a execução em WSL:Ubuntu, com pedido para abrir o Chrome do Windows.
+- Palavras-chave: #WSL-Ubuntu, #Google-Chrome-do-Windows, #FFmpeg, #winget, #README, #server-py
+- Escopo: Comandos de instalação do README, disponibilidade do FFmpeg e navegador iniciado pelo servidor.
+- Objetivo: Ajustar a execução ao Ubuntu e abrir o navegador usado habitualmente no Windows.
+- Relação com outros IDs: Questiona as instruções de instalação de [GEMN-RSPT-034](#gemn-rspt-034). A preferência pelo navegador é reiterada em [USER-PRPT-041](#user-prpt-041).
+- message time: 2026-12-12 08:01:13
 
 1. O README diz para rodar: 
 
@@ -2019,9 +2356,14 @@ Prefiro que abra o Google Chorme normal.
 
 ---
 
-## GEMN-RSPT-035
+## [GEMN-RSPT-035]
 
-message time: 2026-12-12 08:01:13
+- Assunto tratado: Adaptação relatada de `server.py` ao WSL:Ubuntu para iniciar o Chrome do Windows, mapear `G:` e usar as ferramentas de vídeo instaladas no Ubuntu.
+- Palavras-chave: #server-py, #WSL-Ubuntu, #Google-Chrome-do-Windows, #unidade-G, #FFmpeg, #yt-dlp
+- Escopo: Dependências no Ubuntu, abertura do Chrome do Windows e mapeamento da unidade do Drive.
+- Objetivo: Orientar a execução no ambiente de trabalho do usuário com o navegador preferido.
+- Relação com outros IDs: Responde a [USER-PRPT-035](#user-prpt-035) e corrige as instruções de instalação de [GEMN-RSPT-034](#gemn-rspt-034). [USER-PRPT-036](#user-prpt-036) fornece o resultado da verificação.
+- message time: 2026-12-12 08:01:13
 
 Atualizei o projeto para rodar nativamente no **WSL:Ubuntu**, abrir no **Google Chrome normal do Windows** e mapear a pasta `G:\` para `/mnt/g/`.
 
@@ -2047,9 +2389,14 @@ Pode substituir a pasta antiga pelo novo pacote e rodar `python3 server.py` — 
 
 ---
 
-## USER-PRPT-036
+## [USER-PRPT-036]
 
-message time: 2026-12-12 09:11:18
+- Assunto tratado: Verificação, com `which`, dos executáveis `ffmpeg` e `yt-dlp` no WSL:Ubuntu.
+- Palavras-chave: #which, #ffmpeg, #yt-dlp, #executáveis, #WSL-Ubuntu
+- Escopo: Saída de `which` com os caminhos de `ffmpeg` e `yt-dlp`.
+- Objetivo: Comprovar que os dois executáveis são encontrados no ambiente.
+- Relação com outros IDs: Responde à verificação solicitada em [GEMN-RSPT-035](#gemn-rspt-035) e sustenta a confirmação de [GEMN-RSPT-036](#gemn-rspt-036).
+- message time: 2026-12-12 09:11:18
 
 davis@Serrmenho:~/video-beach$ which ffmpeg yt-dlp
 /usr/bin/ffmpeg
@@ -2058,9 +2405,14 @@ davis@Serrmenho:~/video-beach$
 
 ---
 
-## GEMN-RSPT-036
+## [GEMN-RSPT-036]
 
-message time: 2026-12-12 09:11:18
+- Assunto tratado: Confirmação de que `ffmpeg` e `yt-dlp` estão disponíveis no Ubuntu e orientação para iniciar o motor local e testar o download.
+- Palavras-chave: #FFmpeg, #yt-dlp, #Ubuntu, #python3-server-py, #teste-de-download
+- Escopo: Caminhos do FFmpeg e do yt-dlp e próximos passos de inicialização e teste.
+- Objetivo: Interpretar a saída do terminal e orientar a partida do motor local.
+- Relação com outros IDs: Interpreta a evidência de [USER-PRPT-036](#user-prpt-036) e dá continuidade às instruções de [GEMN-RSPT-035](#gemn-rspt-035).
+- message time: 2026-12-12 09:11:18
 
 Os dois já estão instalados no seu Ubuntu (`/usr/bin/ffmpeg` e `/home/davis/.local/bin/yt-dlp`) — você não precisa instalar mais nada.
 
@@ -2074,9 +2426,14 @@ Quando abrir no Google Chrome do Windows, confira se o selo no painel mostra **M
 
 ---
 
-## USER-PRPT-037
+## [USER-PRPT-037]
 
-message time: 2026-12-12 09:15:34
+- Assunto tratado: Registro da partida de `server.py` no WSL, do destino padrão no Drive e das respostas HTTP da interface e da fila.
+- Palavras-chave: #server-py, #log-do-servidor-local, #HTTP-200, #api-health, #api-downloads, #mnt-g
+- Escopo: Endereço em uso, caminho padrão do Drive e respostas HTTP da interface e das consultas à fila.
+- Objetivo: Registrar a inicialização e as respostas observadas durante a execução.
+- Relação com outros IDs: Exemplifica a inicialização orientada em [GEMN-RSPT-036](#gemn-rspt-036). [GEMN-RSPT-037](#gemn-rspt-037) interpreta o log e pede o teste de download.
+- message time: 2026-12-12 09:15:34
 
 davis@Serrmenho:~/video-beach$ python3 server.py
 CEPRAEA Motor Local ativo em http://127.0.0.1:8765/
@@ -2106,9 +2463,14 @@ Pasta padrão do Google Drive: /mnt/g/Meu Drive/CEPRAEA/Videos
 
 ---
 
-## GEMN-RSPT-037
+## [GEMN-RSPT-037]
 
-message time: 2026-12-12 09:15:34
+- Assunto tratado: Interpretação dos retornos HTTP do motor local e orientação para testar o download para o Drive, a reprodução e os atalhos de marcação.
+- Palavras-chave: #servidor-local, #HTTP-200, #fila-de-downloads, #Google-Drive, #player, #marcação-de-início-e-fim
+- Escopo: Carregamento da interface, consultas à fila e teste de download e marcação no player.
+- Objetivo: Confirmar as respostas do servidor vistas no log e orientar o teste funcional seguinte.
+- Relação com outros IDs: Interpreta [USER-PRPT-037](#user-prpt-037) e aprofunda a verificação iniciada em [GEMN-RSPT-036](#gemn-rspt-036).
+- message time: 2026-12-12 09:15:34
 
 Subiu tudo perfeitamente (`200 OK` em todos os módulos e endpoints, com o Google Drive mapeado para `/mnt/g/Meu Drive/CEPRAEA/Videos`).
 
@@ -2121,17 +2483,27 @@ Me avise como foi o download e o player no Drive — se estiver tudo redondo, fe
 
 ---
 
-## USER-PRPT-038
+## [USER-PRPT-038]
 
-message time: 2026-12-12 09:24:28
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-12-12 09:24:28
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-038
+## [GEMN-RSPT-038]
 
-message time: 2026-12-12 09:24:28
+- Assunto tratado: Diagnóstico do erro de permissão em `/mnt/g` no WSL e orientação para montar a unidade `G:` do Google Drive.
+- Palavras-chave: #Permission-denied, #mnt-g, #WSL-Ubuntu, #unidade-G, #montagem-DrvFs, #confiança-da-pasta
+- Escopo: Diagnóstico relatado a partir de telas, montagem de `G:` e confirmação de confiança da pasta na IDE.
+- Objetivo: Desbloquear o teste de gravação no destino então configurado.
+- Relação com outros IDs: Complementa o teste proposto em [GEMN-RSPT-037](#gemn-rspt-037). A conclusão do download é relatada em [USER-PRPT-039](#user-prpt-039).
+- message time: 2026-12-12 09:24:28
 
 Duas ótimas notícias pelas telas: o **player do YouTube funcionou sem erro 153** (o jogo *Denmark vs Brazil* já carregou embaixo) e o **Motor Local reconheceu `yt-dlp + ffmpeg OK`**.
 
@@ -2157,17 +2529,27 @@ Depois de rodar o `mount`, clique em **Tentar novamente** no Chrome e me diga se
 
 ---
 
-## USER-PRPT-039
+## [USER-PRPT-039]
 
-message time: 2026-12-12 13:14:06
+- Assunto tratado: Confirmação do usuário de que o download iniciado no motor local foi concluído.
+- Palavras-chave: #download-concluído, #motor-local, #teste-de-download
+- Escopo: Resultado do teste de download relatado pelo usuário.
+- Objetivo: Informar que o download terminou.
+- Relação com outros IDs: Confirma a conclusão do teste solicitado em [GEMN-RSPT-038](#gemn-rspt-038). [GEMN-RSPT-039](#gemn-rspt-039) ainda propõe verificar reprodução e marcação.
+- message time: 2026-12-12 13:14:06
 
 Download concluido
 
 ---
 
-## GEMN-RSPT-039
+## [GEMN-RSPT-039]
 
-message time: 2026-12-12 13:14:06
+- Assunto tratado: Verificação da reprodução do vídeo baixado do Drive e da marcação de intervalos como etapa de validação prática da Parte 1.
+- Palavras-chave: #Google-Drive, #Abrir-no-Player, #navegação-quadro-a-quadro, #marcação-de-intervalo, #validação-prática, #Parte-1
+- Escopo: Reprodução do arquivo salvo, controle por quadro, marcação do intervalo e início da Parte 2.
+- Objetivo: Orientar o teste prático que ainda faltava para concluir a validação da primeira parte.
+- Relação com outros IDs: Complementa [USER-PRPT-039](#user-prpt-039) e retoma a verificação de reprodução e marcação de [GEMN-RSPT-037](#gemn-rspt-037).
+- message time: 2026-12-12 13:14:06
 
 Excelente — o vídeo já está salvo direto nos seus 5 TB do Google Drive (`G:\Meu Drive\CEPRAEA\Videos`).
 
@@ -2179,17 +2561,27 @@ Se o player rodando direto do Drive ficar fluido para você, a **Parte 1 está v
 
 ---
 
-## USER-PRPT-040
+## [USER-PRPT-040]
 
-message time: 2026-12-12 13:36:08
+- Assunto tratado: Criação do Google Doc `[RU] Registro Usuário`.
+- Palavras-chave: #Registro-Usuário, #RU, #Google-Docs
+- Escopo: Registro de apontamentos do usuário em um Google Doc identificado como `[RU]`.
+- Objetivo: Comunicar a criação do documento que reúne os registros do usuário.
+- Relação com outros IDs: Introduz a fonte mapeada em [GEMN-RSPT-040](#gemn-rspt-040) e usada no pedido de padronização em [USER-PRPT-041](#user-prpt-041).
+- message time: 2026-12-12 13:36:08
 
 Criei um Google Doc [RU] Registro Usuário
 
 ---
 
-## GEMN-RSPT-040
+## [GEMN-RSPT-040]
 
-message time: 2026-12-12 13:36:08
+- Assunto tratado: Mapeamento das regras do Registro Usuário e dos apontamentos sobre progresso do download e abertura do Chrome do Windows.
+- Palavras-chave: #Registro-Usuário, #governança-de-registros, #IDs-e-delimitadores, #matriz-de-rastreabilidade, #progresso-de-download, #Chrome-do-Windows
+- Escopo: Convenções de formatação e rastreabilidade, registros operacionais e proposta de progresso do download.
+- Objetivo: Identificar o conteúdo do registro e as melhorias que dependiam de um pedido de implementação.
+- Relação com outros IDs: Complementa [USER-PRPT-040](#user-prpt-040), registra a recorrência do problema de [USER-PRPT-035](#user-prpt-035) e antecede o pedido de [USER-PRPT-041](#user-prpt-041).
+- message time: 2026-12-12 13:36:08
 
 Li o documento [[RU] Registros do Usuário](https://docs.google.com/document/d/1jruhuxNXMuMjvQXJ7RCRWg34VegrsVFMDE6sKD-ycs4/edit?usp=drivesdk&ouid=104315278318378623383) e registrei todas as diretrizes dele, incluindo a regra explícita em `[RU-VISAO_GERAL_001]` de **não executar ações automaticamente** a partir dos apontamentos reunidos ali.
 
@@ -2202,9 +2594,14 @@ Nenhuma alteração foi feita no código. Quando você quiser transformar algum 
 
 ---
 
-## USER-PRPT-041
+## [USER-PRPT-041]
 
-message time: 2026-12-12 13:48:54
+- Assunto tratado: Pedido de progresso de download, abertura no Chrome do Windows e adoção do Registro Usuário para extrair contexto no repositório.
+- Palavras-chave: #progresso-de-download, #Google-Chrome-do-Windows, #Registro-Usuário, #matriz-de-rastreabilidade, #extração-de-contexto, #documento-autocontido
+- Escopo: Progresso de download, Chrome do Windows, convenções do Registro Usuário, matriz, script e documentação autocontida.
+- Objetivo: Aplicar as melhorias e permitir que Claude Code e Codex obtenham o contexto mínimo de cada tarefa.
+- Relação com outros IDs: Transforma os apontamentos de [GEMN-RSPT-040](#gemn-rspt-040) em pedidos de aplicação. Reforça a preferência registrada em [USER-PRPT-035](#user-prpt-035).
+- message time: 2026-12-12 13:48:54
 
 Quero aplicar as melhorias no download 
 Quero que o navegador seja a versão do Google Chrome que eu costumo usar. 
@@ -2219,9 +2616,14 @@ Quero que você leia o [RU] e verifique as regras e uso dos IDs, as regras e uso
 
 ---
 
-## GEMN-RSPT-041
+## [GEMN-RSPT-041]
 
-message time: 2026-12-12 13:48:54
+- Assunto tratado: Implementação relatada do progresso de download, da abertura do Chrome do Windows no WSL e da extração de contexto com `scripts/extract.py`.
+- Palavras-chave: #barra-de-progresso, #Google-Chrome-do-Windows, #WSL-Ubuntu, #scripts-extract-py, #matriz-de-rastreabilidade, #contexto-mínimo
+- Escopo: Progresso em tempo real, Chrome do Windows, extração local de contexto e documento de decisões.
+- Objetivo: Descrever as mudanças relatadas e orientar a recuperação e validação de contexto no repositório.
+- Relação com outros IDs: Responde a [USER-PRPT-041](#user-prpt-041) e operacionaliza as melhorias mapeadas em [GEMN-RSPT-040](#gemn-rspt-040). O padrão é comparado em [GEMN-RSPT-042](#gemn-rspt-042).
+- message time: 2026-12-12 13:48:54
 
 CEPRAEA Beach Pro — Parte 1: Player Real & Recorte de Jogo
 
@@ -2254,17 +2656,27 @@ Todo o repositório foi padronizado com as regras de `[RU-REGRAS_FORMATACAO_001]
 
 ---
 
-## USER-PRPT-042
+## [USER-PRPT-042]
 
-message time: 2026-12-12 14:09:02
+- Assunto tratado: Pedido para comparar o documento Base de Conhecimento e Memória da IA com o padrão de extração de contexto implementado no repositório.
+- Palavras-chave: #Base-de-Conhecimento-e-Memória-da-IA, #Google-Drive, #extração-de-contexto, #Registro-Usuário, #padrão-do-repositório
+- Escopo: Documento do Drive e mecanismo de rastreabilidade e extração descrito para o projeto local.
+- Objetivo: Verificar se a proposta do documento difere do que foi implementado no repositório.
+- Relação com outros IDs: Aprofunda [GEMN-RSPT-041](#gemn-rspt-041) ao solicitar a comparação apresentada em [GEMN-RSPT-042](#gemn-rspt-042).
+- message time: 2026-12-12 14:09:02
 
 Verifique o conteúdo em Google Doc BASE DE CONHECIMENTO E MEMÓRIA DA IA no Drive. A proposta presente no conteúdo é diferente do que foi implementado no repositório?
 
 ---
 
-## GEMN-RSPT-042
+## [GEMN-RSPT-042]
 
-message time: 2026-12-12 14:09:02
+- Assunto tratado: Comparação da Base de Conhecimento com o padrão do Registro Usuário adotado para IDs, tags, matriz, metadados e extração de contexto.
+- Palavras-chave: #Base-de-Conhecimento-e-Memória-da-IA, #Registro-Usuário, #sintaxe-de-IDs-e-tags, #matriz-de-rastreabilidade, #metadados, #scripts-extract-py
+- Escopo: Sintaxe e posição de tags, formato de IDs, matriz, metadados e scripts.
+- Objetivo: Comparar as convenções e indicar quais elementos poderiam ser incorporados ao padrão local.
+- Relação com outros IDs: Responde a [USER-PRPT-042](#user-prpt-042) e contrapõe as convenções do documento do Drive ao mecanismo descrito em [GEMN-RSPT-041](#gemn-rspt-041).
+- message time: 2026-12-12 14:09:02
 
 **Sim — a proposta da [BASE DE CONHECIMENTO E MEMÓRIA DA IA](https://docs.google.com/document/d/18qi7p6oYpmV3ESZ1boIZIOGf2V0pfgeBBeBpcai4DM8/edit?usp=drivesdk&ouid=104315278318378623383) tem o mesmo objetivo (entregar contexto mínimo via tags e scripts), mas diverge em regras importantes do padrão do `[RU]` que implementamos no repositório.**
 
@@ -2288,17 +2700,27 @@ Quer que eu adicione a **tabela de 6 metadados obrigatórios** no `docs/DECISOES
 
 ---
 
-## USER-PRPT-043
+## [USER-PRPT-043]
 
-message time: 2026-12-18 17:16:02
+- Assunto tratado: N/A
+- Palavras-chave: N/A
+- Escopo: N/A
+- Objetivo: N/A
+- Relação com outros IDs: N/A
+- message time: 2026-12-18 17:16:02
 
 *(No content)*
 
 ---
 
-## GEMN-RSPT-043
+## [GEMN-RSPT-043]
 
-message time: 2026-12-18 17:16:02
+- Assunto tratado: Balanço dos testes da Parte 1 de ingestão e recorte e da demanda por marcação rápida de lances para as reuniões da Seleção.
+- Palavras-chave: #ingestão-de-vídeo, #recorte-de-jogo, #testes-automatizados, #validação-com-vídeo-real, #marcação-rápida-de-lances, #Seleção-Brasileira
+- Escopo: Testes relatados, validação de campo pendente, divergência documental e necessidade de recortes rápidos para reuniões.
+- Objetivo: Indicar verificações com vídeo real e prioridades para a próxima etapa de marcação.
+- Relação com outros IDs: Complementa [GEMN-RSPT-041](#gemn-rspt-041) com pendências de uso real e retoma a divergência descrita em [GEMN-RSPT-042](#gemn-rspt-042).
+- message time: 2026-12-18 17:16:02
 
 Fechamento da semana de **12 a 18 de dezembro de 2026**: a **Parte 1 (Ingestão, Player e Recorte)** está implementada e validada no repositório do VS Code (11 testes automatizados e 11 blocos documentais passando), enquanto a **frente metodológica da Seleção** avançou em paralelo com as reuniões de 17/12 (goleiras e centrais) e evidenciou a necessidade imediata da **Parte 2 (marcação de lances e recortes rápidos)**.
 
@@ -2338,9 +2760,14 @@ Comparação direta entre o repositório atual (`cepraea-video-analise`) e a esp
 
 ---
 
-## USER-PRPT-044
+## [USER-PRPT-044]
 
-message time: 2026-12-24 13:56:17
+- Assunto tratado: Auditoria da arquitetura Qt/Web, dos critérios para escolher a tecnologia, do portal das atletas e da precisão de corte com FFmpeg.
+- Palavras-chave: #auditoria-de-arquitetura, #Qt, #ADR-002, #portal-das-atletas, #FFmpeg, #precisão-de-corte
+- Escopo: Critérios de decisão, estação e portal, diagramas, validação de intervalo, licenças e precisão do recorte.
+- Objetivo: Identificar inconsistências, limites das provas e decisões necessárias para escolher a arquitetura.
+- Relação com outros IDs: Aprofunda a avaliação das alternativas levantada em [GEMN-RSPT-020](#gemn-rspt-020). Seus achados são tratados em [GEMN-RSPT-044](#gemn-rspt-044) e incorporados à especificação de [GEMN-RSPT-047](#gemn-rspt-047).
+- message time: 2026-12-24 13:56:17
 
 Ao analisar o capitulo 3 em [SRC-016] spec-v3-sistema-analise-video, cheguei ao seguinte veredicto:
 
@@ -2437,9 +2864,14 @@ O corte sem recodificar não é preciso no quadro, porque só corta em quadros-c
 
 ---
 
-## GEMN-RSPT-044
+## [GEMN-RSPT-044]
 
-message time: 2026-12-24 13:56:17
+- Assunto tratado: Recomendações da auditoria para a estação web local com SQLite, o portal com Drive à época e a recodificação precisa dos clipes das atletas.
+- Palavras-chave: #auditoria-de-arquitetura, #estação-web-local, #SQLite, #Google-Drive, #portal-das-atletas, #recodificação-de-clipes
+- Escopo: Critérios de comparação, proposta de estação web local, uso do Drive à época, derivados e precisão de corte.
+- Objetivo: Priorizar correções da especificação e recomendar escolhas para a estação e a entrega às atletas.
+- Relação com outros IDs: Responde a [USER-PRPT-044](#user-prpt-044). A recomendação de usar o Drive é recusada em [USER-PRPT-045](#user-prpt-045).
+- message time: 2026-12-24 13:56:17
 
 A auditoria está tecnicamente muito firme — e dois achados dela batem diretamente com o código atual do repositório: o `validateInterval(startSec, endSec)` em `src/js/utils.js` realmente não recebe a duração da fonte (**I1**), e a divergência de nomes entre `t_in`/`t_out` (`CLAUDE.md`) e `tempo_inicio_segundos` (`DATA_CONTRACTS.md`) também está lá (**I8**).
 
@@ -2492,17 +2924,27 @@ Com o seu "ok" (ou ajuste em qualquer um dos 4 pontos), eu já atualizo o `docs/
 
 ---
 
-## USER-PRPT-045
+## [USER-PRPT-045]
 
-message time: 2026-12-24 14:00:02
+- Assunto tratado: Exclusão do Google Drive e pedido para identificar o bloqueio à escolha das tecnologias do sistema de vídeo.
+- Palavras-chave: #exclusão-do-Google-Drive, #escolha-da-arquitetura, #armazenamento-de-vídeo, #sistema-de-análise-de-vídeo
+- Escopo: Exclusão do serviço do projeto e identificação do bloqueio para definir a estação e o portal.
+- Objetivo: Fixar a restrição de armazenamento e entender o que ainda impede a escolha das tecnologias.
+- Relação com outros IDs: Revoga a escolha de [USER-PRPT-032](#user-prpt-032) e rejeita o uso do Drive recomendado em [GEMN-RSPT-044](#gemn-rspt-044).
+- message time: 2026-12-24 14:00:02
 
 Não vou usar Google Drive nesse projeto. Qual é o problema para definir es stack?
 
 ---
 
-## GEMN-RSPT-045
+## [GEMN-RSPT-045]
 
-message time: 2026-12-24 14:00:02
+- Assunto tratado: Separação da escolha da tecnologia da estação local e da hospedagem do portal das atletas após a exclusão do Google Drive.
+- Palavras-chave: #estação-local, #Qt, #aplicação-web-local, #exclusão-do-Google-Drive, #hospedagem-do-portal, #plano-gratuito-externo
+- Escopo: Estação web ou desktop e opções de portal com notebook ligado, plano gratuito externo ou entrega direta de arquivos.
+- Objetivo: Identificar a decisão do portal que permanecia aberta após a retirada do Drive.
+- Relação com outros IDs: Responde a [USER-PRPT-045](#user-prpt-045), revisa a proposta de [GEMN-RSPT-044](#gemn-rspt-044) e oferece a alternativa selecionada em [USER-PRPT-046](#user-prpt-046).
+- message time: 2026-12-24 14:00:02
 
 Registrado: **Google Drive fora do projeto** (nem para acervo, nem para distribuição).
 
@@ -2533,17 +2975,27 @@ Para fechar essa trava agora: na entrega dos clipes para as atletas, você prefe
 
 ---
 
-## USER-PRPT-046
+## [USER-PRPT-046]
 
-message time: 2026-12-24 14:02:39
+- Assunto tratado: Escolha de um plano gratuito externo para hospedar a entrega de clipes às atletas.
+- Palavras-chave: #plano-gratuito-externo, #hospedagem, #entrega-de-clipes, #portal-das-atletas
+- Escopo: Alternativa de hospedagem escolhida para a entrega de clipes às atletas.
+- Objetivo: Autorizar a consideração de um serviço externo gratuito para viabilizar o portal.
+- Relação com outros IDs: Seleciona a opção de [GEMN-RSPT-045](#gemn-rspt-045). A combinação de serviços é proposta em [GEMN-RSPT-046](#gemn-rspt-046).
+- message time: 2026-12-24 14:02:39
 
 assumir um free tier externo
 
 ---
 
-## GEMN-RSPT-046
+## [GEMN-RSPT-046]
 
-message time: 2026-12-24 14:02:39
+- Assunto tratado: Proposta de estação web local com SQLite e FFmpeg e de portal das atletas com Cloudflare R2 para clipes e Supabase para autenticação e dados.
+- Palavras-chave: #estação-web-local, #SQLite, #FFmpeg, #Cloudflare-R2, #Supabase, #autenticação, #retenção-de-clipes
+- Escopo: Estação web local com SQLite e FFmpeg, Cloudflare R2 para clipes, Supabase para identidade e dados e regras de retenção.
+- Objetivo: Traduzir a escolha de um plano externo gratuito em uma arquitetura proposta e explicitar as condições operacionais citadas.
+- Relação com outros IDs: Desenvolve a opção escolhida em [USER-PRPT-046](#user-prpt-046), responde aos pontos de [GEMN-RSPT-045](#gemn-rspt-045) e fundamenta a especificação de [GEMN-RSPT-047](#gemn-rspt-047).
+- message time: 2026-12-24 14:02:39
 
 Com a decisão de **assumir um free tier externo** (sem Google Drive), a arquitetura fica finalmente destravada — e os números atuais mostram exatamente qual combinação funciona sem estourar cota de vídeo.
 
@@ -2580,9 +3032,14 @@ Se você aprovar essa stack (**Estação:** `server.py` + HTML/JS + SQLite + FFm
 
 ---
 
-## USER-PRPT-047
+## [USER-PRPT-047]
 
-message time: 2026-12-24 14:09:30
+- Assunto tratado: Pedido de especificação do fluxo de análise de vídeo e entrega de clipes com a arquitetura sugerida e o modelo ANMS fornecido.
+- Palavras-chave: #ANMS, #especificação-do-fluxo-de-vídeo, #arquitetura-proposta, #entrega-de-clipes, #critérios-de-aceitação
+- Escopo: Uso do modelo de especificação fornecido para descrever o fluxo e seus critérios de aceitação.
+- Objetivo: Formalizar a solução em uma especificação que possa orientar o desenvolvimento e a validação.
+- Relação com outros IDs: Pede a formalização da proposta de [GEMN-RSPT-046](#gemn-rspt-046), observadas as escolhas de [USER-PRPT-045](#user-prpt-045) e [USER-PRPT-046](#user-prpt-046).
+- message time: 2026-12-24 14:09:30
 
 utilize o template abaixo, de acrodo com as regras e instruções, parar especificar o fluxo com a stack sugerida.
 
@@ -2910,9 +3367,14 @@ Feature: Chauffeur Mode
 
 ---
 
-## GEMN-RSPT-047
+## [GEMN-RSPT-047]
 
-message time: 2026-12-24 14:09:30
+- Assunto tratado: Especificação ANMS v4.0 da ingestão, marcação, geração de derivados e entrega de clipes autorizados no portal das atletas.
+- Palavras-chave: #ANMS-v4-0, #ingestão-de-vídeo, #marcação-de-lances, #clipes-derivados, #portal-das-atletas, #critérios-de-aceitação, #Cloudflare-R2-e-Supabase
+- Escopo: Fundação, requisitos, arquitetura, critérios de aceitação, estratégia de testes e princípios de projeto.
+- Objetivo: Materializar o fluxo proposto em uma especificação para orientar implementação e validação.
+- Relação com outros IDs: Atende a [USER-PRPT-047](#user-prpt-047), consolida a proposta de [GEMN-RSPT-046](#gemn-rspt-046) e incorpora achados da auditoria de [USER-PRPT-044](#user-prpt-044).
+- message time: 2026-12-24 14:09:30
 
 # ANMS — CEPRAEA Beach Pro: Fluxo de Análise de Vídeo e Portal das Atletas
 
@@ -3350,17 +3812,27 @@ Se aprovar este `SPEC-ANMS-001 v4.0`, o próximo passo direto no código é atua
 
 ---
 
-## USER-PRPT-048
+## [USER-PRPT-048]
 
-message time: 2026-12-24 14:11:30
+- Assunto tratado: Confirmação solicitada sobre o salvamento dos downloads do YouTube na pasta do Google Drive usada pelo motor local.
+- Palavras-chave: #downloads-do-YouTube, #Google-Drive, #pasta-de-destino, #motor-local, #código-em-uso
+- Escopo: Gravação dos vídeos do YouTube na pasta do Google Drive e sua relação com o plano recém-especificado.
+- Objetivo: Confirmar o destino efetivamente usado naquele momento.
+- Relação com outros IDs: Confronta o fluxo de [GEMN-RSPT-034](#gemn-rspt-034) com o destino previsto em [GEMN-RSPT-047](#gemn-rspt-047). [GEMN-RSPT-048](#gemn-rspt-048) distingue os dois estados.
+- message time: 2026-12-24 14:11:30
 
 os videos já nao estão sendo baixados do youtube e sendo salvos em G:/Google Drive/Vídeos?
 
 ---
 
-## GEMN-RSPT-048
+## [GEMN-RSPT-048]
 
-message time: 2026-12-24 14:11:30
+- Assunto tratado: Esclarecimento sobre o destino dos downloads no Google Drive no código em uso e sobre o armazenamento local dos vídeos originais previsto na especificação v4.0.
+- Palavras-chave: #downloads-do-YouTube, #server-py, #Google-Drive, #vídeos-originais-locais, #clipes-derivados, #especificação-v4-0
+- Escopo: Caminho do Drive informado para o código em uso, armazenamento local de originais previsto e publicação de derivados.
+- Objetivo: Esclarecer a diferença entre o funcionamento relatado naquele momento e o plano da especificação.
+- Relação com outros IDs: Responde a [USER-PRPT-048](#user-prpt-048), retoma o fluxo de [GEMN-RSPT-034](#gemn-rspt-034) e delimita o alcance da especificação de [GEMN-RSPT-047](#gemn-rspt-047).
+- message time: 2026-12-24 14:11:30
 
 **Sim — no código que ainda está no seu VS Code, eles continuam salvando em `G:\Meu Drive\CEPRAEA\Videos`** (`/mnt/g/Meu Drive/CEPRAEA/Videos` no WSL), exatamente como no teste que você concluiu em 12/12.
 
